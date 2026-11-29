@@ -589,7 +589,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbxZZuzv5VtXG_JmMMTQdFaKJv6z3Kuw7A6_Th1-yI51hfZsMtt92J9FcsYNYpeEdtHO/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbz2WO6hQpDA7nh-q5vGj4I7MNMqdXQfIys-AmrkhXv3ZAzwK6cG8veLBYilK37961fx/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'Our Shop',
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
@@ -773,8 +773,9 @@ function alsoH(i){const w=(SITE&&SITE.also)||{};if(w.on===false||!SITE)return'';
 let acctTab='o';
 function stTxt(no,at){const s=myStat[no];if(!s)return Date.now()-(+at||0)>2*864e5?'Closed':'Checking…';if(s.ob)return'Outbid';return s.s==='Pending'?'Waiting for review':s.s==='Accepted'?(s.dl==='To ship'?'To ship':s.dl==='Shipped'?'On the way':s.dl==='Delivered'?'Delivered':'Accepted'):s.s==='Denied'?'Denied':String(s.s||'')}
 let lastChk=0;
-function stepsH(no){const s=myStat[no];if(!s)return'';if(s.s==='Denied')return'<div class="st5 no">Not accepted</div>';const idx=s.s!=='Accepted'?0:s.dl==='To ship'?2:s.dl==='Shipped'?3:s.dl==='Delivered'?4:1,L=['Waiting','Accepted','To ship','On the way','Delivered'];return'<ol class="st5">'+L.map((l,k)=>'<li class="'+(k<idx?'done':k===idx?'now':'')+'"><i></i><span>'+l+'</span></li>').join('')+'</ol>'+(s.s==='Accepted'&&(s.c||s.t)?'<div class="note2">'+(s.c?'Courier: '+esc(s.c):'')+(s.t?(s.c?' \u00b7 ':'')+'Tracking: '+esc(s.t):'')+'</div>':'')}
-setInterval(()=>{if(document.hidden)return;const a=document.getElementById('acct');if(a&&a.classList.contains('on'))loadMyBids()},20000);
+function stepsH(no){const s=myStat[no];if(!s)return'';if(s.s==='Denied')return'<div class="st5 no">Not accepted</div>';
+  return s.s==='Accepted'?'<div class="note2">Accepted! '+(/^OFR-/.test(no)?'We may accept other offers too, so the item goes to the first buyer who pays. ':'')+'For payment, shipping and any questions, please message us on '+(FB?'<a href="'+esc(FB)+'" target="_blank" rel="noopener">Facebook</a>':'Facebook')+'.</div>':''}
+
 function acctOpen(){acctTab='o';$('#acct').classList.add('on');document.body.style.overflow='hidden';acctDraw();badgeDraw();loadMyBids()}
 function acctClose(){$('#acct').classList.remove('on');if(!$('#sheet').classList.contains('on'))document.body.style.overflow=''}
 function acctDraw(){const a=$('#acct');if(!a||!a.classList.contains('on'))return;
@@ -784,7 +785,7 @@ function acctDraw(){const a=$('#acct');if(!a||!a.classList.contains('on'))return
     h+=L.length?L.map(r=>{const d=r.at?new Date(r.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
       if(r.k==='o'){const its=(r.x.items||[]),sm=its.slice(0,2).map(t=>esc(t.t)+(t.q>1?' x '+t.q:'')).join(', ')+(its.length>2?' +'+(its.length-2)+' more':'');return'<div class="oi"><div class="r1"><span>Order '+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,sm,r.x.total?money(r.x.total):''].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}
       const it=byId(r.x.item),nm=it?[it.brand,it.title].filter(Boolean).join(' '):'Item '+r.x.item;return'<div class="oi"><div class="r1"><span>'+(String(r.no).indexOf('OFR-')===0?'Offer ':'Bid ')+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,esc(nm),money(r.x.amt)].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}).join(''):'<p class="note2">No orders, bids or offers from this phone yet.</p>';
-    h+='<label>Have an order, bid or offer code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,#ddd)"><b>Cannot see your order?</b><label>Your name<input id="fnN" value="'+esc(cust.name||'')+'"></label><label>Phone number, or your Facebook / Instagram link<input id="fnC" value="'+esc(cust.phone||cust.acct||'')+'"></label><button type="button" class="btn sm" style="margin-top:8px" data-a="find">Find my orders</button></div><p class="note2">This list updates by itself. <span id="acChk"></span> Only the status is shown here. We will message you about payment and shipping after we accept an order.</p>'}
+    h+='<label>Have an order, bid or offer code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,#ddd)"><b>Cannot see your order?</b><label>Your name<input id="fnN" value="'+esc(cust.name||'')+'"></label><label>Phone number, or your Facebook / Instagram link<input id="fnC" value="'+esc(cust.phone||cust.acct||'')+'"></label><button type="button" class="btn sm" style="margin-top:8px" data-a="find">Find my orders</button></div><p class="note2">Reopen this page to check again. <span id="acChk"></span> Only the status is shown here. We will message you about payment and shipping after we accept an order.</p>'}
   else{h+='<label>Name<input id="apN" value="'+esc(cust.name||'')+'" autocomplete="name"></label><label>Contact number<input id="apP" value="'+esc(cust.phone||'')+'" inputmode="tel" autocomplete="tel"></label><label>Where do you message us?<select id="apF"><option'+(cust.plat==='Instagram'?'':' selected')+'>Facebook</option><option'+(cust.plat==='Instagram'?' selected':'')+'>Instagram</option></select></label><label>Your Facebook or Instagram account<input id="apA" value="'+esc(cust.acct||'')+'"></label><label>Complete address<textarea id="apD" rows="3">'+esc(cust.addr||'')+'</textarea></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn sm" data-a="save">Save details</button><button type="button" class="btn sm g" data-a="wipe">Clear saved details</button></div><p class="note2">Saved only on this phone. It fills in your next order for you.</p>'}
   $('#acctPn').innerHTML=h}
 function paintClosed(){let b=document.getElementById('closedBar');if(!b){b=document.createElement('div');b.id='closedBar';b.setAttribute('role','status');b.style.cssText='background:#b91c1c;color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));text-align:center;font-weight:600;font-size:14px;line-height:1.4';document.body.insertBefore(b,document.body.firstChild)}
@@ -981,14 +982,14 @@ function loadMyBids(){
 /* alert badge: counts orders whose status changed since the customer last opened My orders */
 const SKEY='shop-seen';let seen={};try{seen=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
 window._base=window._base||[];
-const stKey=no=>{const s=myStat[no];return s?[s.s,s.ob?1:0,s.dl||''].join('|'):''};
+const stKey=no=>{const s=myStat[no];return s?[s.s,s.ob?1:0,s.dl||'',s.ap?1:0,s.sx?1:0].join('|'):''};
 (function(){const c=document.createElement('style');c.textContent='#acctBtn{position:relative}#acctBtn.nw::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;background:#d33;color:#fff;border-radius:9px;font-size:10px;font-weight:700;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}';document.head.appendChild(c)})();
 function badgeDraw(){const b=document.getElementById('acctBtn'),a=document.getElementById('acct');if(!b)return;const open=!!(a&&a.classList.contains('on'));
   Object.keys(myStat).forEach(k=>{if(open||window._base.indexOf(k)>-1)seen[k]=stKey(k)});window._base=window._base.filter(k=>!myStat[k]);
   try{localStorage.setItem(SKEY,JSON.stringify(seen))}catch(e){}
-  const n=open?0:Object.keys(myStat).filter(k=>(seen[k]===undefined?'Pending|0|':seen[k])!==stKey(k)).length;
+  const n=open?0:Object.keys(myStat).filter(k=>(seen[k]===undefined?'Pending|0||0|0':seen[k])!==stKey(k)).length;
   b.dataset.n=n;b.classList.toggle('nw',n>0);b.title=n?n+' update'+(n>1?'s':'')+' on your orders':'My orders'}
-setInterval(()=>{if(!document.hidden)loadMyBids()},60000);setTimeout(loadMyBids,3000);
+setTimeout(loadMyBids,3000);
 function findMine(){const n=($('#fnN')||{}).value||'',c=(($('#fnC')||{}).value||'').trim();
   if(n.trim().length<2||c.length<5)return toast('Type your name and your phone number or account link');
   if(!liveURL)return;const ph=/^[\d\s+()-]{7,}$/.test(c),fn='fnd'+Date.now(),sc=document.createElement('script');let done=false;

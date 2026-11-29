@@ -397,6 +397,22 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .crow .cf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
 .crow .p{font:800 20px var(--hd)}
 .rm{width:auto;height:40px;padding:0 16px;border-radius:999px;background:transparent;border:1.5px solid #c0392b;color:#c0392b;font:700 14px var(--bd)}
+
+.giftbox{border:2px dashed #16a34a;border-radius:var(--r,16px);padding:12px 14px;margin:12px 0;display:grid;gap:6px;background:color-mix(in srgb,#16a34a 8%,var(--card))}
+.giftbox.lock{border-color:var(--ln);background:var(--card)}.giftbox span{color:var(--mu);font-size:14px}
+.giftbox .gl{display:grid;gap:8px;margin-top:4px}.giftbox .gb{border:1.5px solid #16a34a;background:var(--card);color:var(--tx);border-radius:12px;padding:10px 12px;font:600 14px var(--bd);text-align:left;cursor:pointer}
+.offbox{border-color:#7c3aed}
+
+.giftban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 14px;padding:12px 14px;border:2px dashed #16a34a;border-radius:var(--r,16px);background:color-mix(in srgb,#16a34a 9%,var(--card));color:var(--tx);cursor:pointer;font-family:var(--bd)}
+.giftban .gi{font-size:26px}.giftban .gt{flex:1;display:grid;gap:2px}.giftban b{font:700 15.5px var(--bd)}.giftban small{color:var(--mu);font-size:12.5px}.giftban .go{font-weight:700;font-size:13.5px;white-space:nowrap}
+.gbar{height:10px;border-radius:99px;background:var(--fill);overflow:hidden}.gbar i{display:block;height:100%;background:#16a34a;border-radius:99px;transition:width .3s}
+
+.st5{list-style:none;display:flex;margin:12px 0 2px;padding:0}.st5.no{display:block;color:#b42318;font-weight:700;font-size:13px}
+.st5 li{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;text-align:center;font-size:10.5px;color:var(--mu);font-weight:600;line-height:1.15}
+.st5 li::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:3px;background:var(--ln);z-index:0}.st5 li:first-child::before{display:none}
+.st5 li.done::before,.st5 li.now::before{background:#16a34a}
+.st5 i{width:17px;height:17px;border-radius:50%;background:var(--ln);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ln);position:relative;z-index:1}
+.st5 li.done i{background:#16a34a;box-shadow:0 0 0 1px #16a34a}.st5 li.now i{background:#fff;border:5px solid #16a34a;box-shadow:0 0 0 1px #16a34a}.st5 li.now,.st5 li.done{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -442,6 +458,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
       <p id="meta"></p>
     </div>
 
+    <div id="giftBan"></div>
     <div id="aucDash" class="aucdash" style="display:none" aria-live="polite"></div>
     <div class="tools">
       <div class="chips" id="chips"></div>
@@ -475,6 +492,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
     <div class="empty" id="cartEmpty" style="display:none"><b>Your cart is empty</b><span id="cartEmptyTx">Tap Add to cart on any item you like.</span><div class="cta" style="justify-content:center"><a class="btn" href="#shop">Browse items</a></div></div>
     <h3 class="sh" id="cartH1" style="display:none"><i>1</i>Review your items</h3>
     <div id="cartList"></div>
+    <div id="giftBox"></div>
     <div class="tot" id="cartTot"></div>
     <div class="panel form" id="orderForm">
       <h3 class="sh"><i>2</i>Enter your details</h3>
@@ -571,7 +589,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbxcJgUNos943FQBzNxc2Vi-xDPO68mWNFMex7n6NFmMGTsFz8XuUfRIzoxo5Ww0odRY/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbxZZuzv5VtXG_JmMMTQdFaKJv6z3Kuw7A6_Th1-yI51hfZsMtt92J9FcsYNYpeEdtHO/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'Our Shop',
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
@@ -598,6 +616,8 @@ var CONFIG={
     ['Wait for the result.','When the auction ends, the highest accepted bid wins and we will message you. Then pay by GCash.']
   ],
   notes:[
+    'Free gift: when the other items in your cart reach the minimum shown, you can add 1 free gift to your order. It unlocks in your cart.',
+    'Offers: items marked Make an offer have a guide price. Send your best offer, there is no timer. We review every offer, may accept more than one, and the item stays open until it is sold.',
     'Tip: save your details once in the account icon (Profile) so you do not have to type them again on every order.',
     'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Orders and bids without the image are rejected.',
     'Choose Facebook or Instagram and paste your profile link (or type your username) exactly, so we can find you. Orders also need an active contact number. Bids do not need a phone number or address; we only ask the winner for those.',
@@ -622,7 +642,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.query
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- data ---------- */
-let D,demo,CUR,STORE,OWNER,LOGO,FB,IG,TAG,STEPS,NOTES,TERMS,items,ini,liveURL='',liveState='';
+let D,demo,CUR,STORE,OWNER,LOGO,FB,IG,TAG,STEPS,NOTES,TERMS,items,ini,liveURL='',liveState='',GIVE=1000;
 const ACCENTS={blue:['#2563eb','#60a5fa'],purple:['#7c3aed','#a78bfa'],rose:['#e11d48','#fb7185'],orange:['#ea580c','#fb923c'],teal:['#0f766e','#2dd4bf']};
 function applyAccent(k){let e=document.getElementById('accCss');const a=ACCENTS[k];if(!a){if(e)e.remove();return}if(!e){e=document.createElement('style');e.id='accCss';document.head.appendChild(e)}e.textContent=':root{--ac:'+a[0]+';--onac:#fff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ac:'+a[1]+';--onac:#111}}:root[data-theme=dark]{--ac:'+a[1]+';--onac:#111}'}
 let CLOSED=false,CLOSEDMSG='',POP=null,SOLDAMT=true,SITE=null;
@@ -641,6 +661,7 @@ function setData(src){
   STEPS=(CONFIG.useAppSteps&&D.steps&&D.steps.length?D.steps:CONFIG.steps);
   NOTES=(CONFIG.useAppSteps&&D.notes&&D.notes.length?D.notes:CONFIG.notes);
   TERMS=(D.terms&&D.terms.length?D.terms:CONFIG.terms);
+  GIVE=(D.give&&+D.give.min>=0)?+D.give.min:1000;
   items=D.items.filter(showSt);
   ini=(STORE.match(/[A-Za-z0-9]+/g)||['S']).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 }
@@ -697,11 +718,11 @@ const HT={fb:'Open Facebook, go to your profile, tap the three dots, then Copy l
 function platOf(id){const b=document.querySelector('#'+id+' [aria-checked=true]');return b?b.dataset.p:'fb'}
 function setPlat(id,p){p=p==='ig'?'ig':'fb';const w=document.getElementById(id);if(!w)return;
   w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.p===p?'true':'false'));
-  const inp=document.getElementById(id==='cPlat'?'cTel':'bTel'),hint=document.getElementById(id==='cPlat'?'cTelH':'bTelH');
+  const inp=document.getElementById(id==='cPlat'?'cTel':id==='oPlat'?'oTel':'bTel'),hint=document.getElementById(id==='cPlat'?'cTelH':id==='oPlat'?'oTelH':'bTelH');
   if(inp)inp.placeholder=PH[p];if(hint)hint.textContent=HT[p]}
-const hideErr=()=>['cErr','bErr'].forEach(k=>{const x=document.getElementById(k);if(x)x.style.display='none'});
+const hideErr=()=>['cErr','bErr','oErr'].forEach(k=>{const x=document.getElementById(k);if(x)x.style.display='none'});
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;setPlat(b.parentNode.id,b.dataset.p);hideErr()});
-document.addEventListener('input',e=>{if(e.target.closest('#orderForm,#bidBox'))hideErr();if(e.target.id==='bAmt'){makeBid.any=false;const w=$('#bWarn');if(w)w.style.display='none'}});
+document.addEventListener('input',e=>{if(e.target.closest('#orderForm,#bidBox,#offBox2'))hideErr();if(e.target.id==='bAmt'){makeBid.any=false;const w=$('#bWarn');if(w)w.style.display='none'}});
 
 /* ---------- saved items ---------- */
 let saved=[];try{saved=JSON.parse(localStorage.getItem('shop-saved')||'[]')}catch(e){}
@@ -750,17 +771,20 @@ function alsoH(i){const w=(SITE&&SITE.also)||{};if(w.on===false||!SITE)return'';
   const L=items.filter(x=>x.id!==i.id&&stOf(x)!=='sold'&&showSt(x)).sort((a,b)=>(b.category===i.category)-(a.category===i.category)).slice(0,n);if(!L.length)return'';
   return'<div class="also"><h3>'+esc(w.title||'You may also like')+'</h3><div class="ag">'+L.map(x=>{const im=x.thumb||(x.photos&&x.photos[0]);return'<button type="button" class="ac" data-also="'+esc(x.id)+'"><div class="im">'+(im&&!LITE?'<img loading="lazy"'+ia(im,320)+' alt="">':'')+'</div><b>'+esc([x.brand,x.title].filter(Boolean).join(' '))+'</b><span>'+ptText(x,0)+'</span></button>'}).join('')+'</div></div>'}
 let acctTab='o';
-function stTxt(no,at){const s=myStat[no];if(!s)return Date.now()-(+at||0)>2*864e5?'Closed':'Checking…';if(s.ob)return'Outbid';return s.s==='Pending'?'Waiting for review':s.s==='Accepted'?'Accepted':s.s==='Denied'?'Denied':String(s.s||'')}
-function acctOpen(){acctTab='o';$('#acct').classList.add('on');document.body.style.overflow='hidden';acctDraw();loadMyBids()}
+function stTxt(no,at){const s=myStat[no];if(!s)return Date.now()-(+at||0)>2*864e5?'Closed':'Checking…';if(s.ob)return'Outbid';return s.s==='Pending'?'Waiting for review':s.s==='Accepted'?(s.dl==='To ship'?'To ship':s.dl==='Shipped'?'On the way':s.dl==='Delivered'?'Delivered':'Accepted'):s.s==='Denied'?'Denied':String(s.s||'')}
+let lastChk=0;
+function stepsH(no){const s=myStat[no];if(!s)return'';if(s.s==='Denied')return'<div class="st5 no">Not accepted</div>';const idx=s.s!=='Accepted'?0:s.dl==='To ship'?2:s.dl==='Shipped'?3:s.dl==='Delivered'?4:1,L=['Waiting','Accepted','To ship','On the way','Delivered'];return'<ol class="st5">'+L.map((l,k)=>'<li class="'+(k<idx?'done':k===idx?'now':'')+'"><i></i><span>'+l+'</span></li>').join('')+'</ol>'+(s.s==='Accepted'&&(s.c||s.t)?'<div class="note2">'+(s.c?'Courier: '+esc(s.c):'')+(s.t?(s.c?' \u00b7 ':'')+'Tracking: '+esc(s.t):'')+'</div>':'')}
+setInterval(()=>{if(document.hidden)return;const a=document.getElementById('acct');if(a&&a.classList.contains('on'))loadMyBids()},20000);
+function acctOpen(){acctTab='o';$('#acct').classList.add('on');document.body.style.overflow='hidden';acctDraw();badgeDraw();loadMyBids()}
 function acctClose(){$('#acct').classList.remove('on');if(!$('#sheet').classList.contains('on'))document.body.style.overflow=''}
 function acctDraw(){const a=$('#acct');if(!a||!a.classList.contains('on'))return;
   const L=myOrds.map(x=>({k:'o',no:x.no,at:+x.at||0,x:x})).concat(myBids.map(x=>({k:'b',no:x.no,at:+x.at||0,x:x}))).sort((p,q)=>q.at-p.at);
-  let h='<div class="hd2"><h3>My account</h3><button type="button" class="btn sm g" data-a="x">Close</button></div><div class="tabs"><button type="button" class="btn sm'+(acctTab==='o'?'':' g')+'" data-a="o">Orders'+(L.length?' ('+L.length+')':'')+'</button><button type="button" class="btn sm'+(acctTab==='p'?'':' g')+'" data-a="p">Profile</button></div>';
+  let h='<div class="hd2"><h3>My account</h3><button type="button" class="btn sm g" data-a="x">Close</button></div><div class="tabs"><button type="button" class="btn sm'+(acctTab==='o'?'':' g')+'" data-a="o">My orders'+(L.length?' ('+L.length+')':'')+'</button><button type="button" class="btn sm'+(acctTab==='p'?'':' g')+'" data-a="p">Profile</button></div>';
   if(acctTab==='o'){
     h+=L.length?L.map(r=>{const d=r.at?new Date(r.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
-      if(r.k==='o'){const its=(r.x.items||[]),sm=its.slice(0,2).map(t=>esc(t.t)+(t.q>1?' x '+t.q:'')).join(', ')+(its.length>2?' +'+(its.length-2)+' more':'');return'<div class="oi"><div class="r1"><span>Order '+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,sm,r.x.total?money(r.x.total):''].filter(Boolean).join(' · ')+'</div></div>'}
-      const it=byId(r.x.item),nm=it?[it.brand,it.title].filter(Boolean).join(' '):'Item '+r.x.item;return'<div class="oi"><div class="r1"><span>Bid '+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,esc(nm),money(r.x.amt)].filter(Boolean).join(' · ')+'</div></div>'}).join(''):'<p class="note2">No orders or bids from this phone yet.</p>';
-    h+='<label>Have an order or bid code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><p class="note2">Only the status is shown here. We will message you about payment and shipping after we accept an order.</p>'}
+      if(r.k==='o'){const its=(r.x.items||[]),sm=its.slice(0,2).map(t=>esc(t.t)+(t.q>1?' x '+t.q:'')).join(', ')+(its.length>2?' +'+(its.length-2)+' more':'');return'<div class="oi"><div class="r1"><span>Order '+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,sm,r.x.total?money(r.x.total):''].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}
+      const it=byId(r.x.item),nm=it?[it.brand,it.title].filter(Boolean).join(' '):'Item '+r.x.item;return'<div class="oi"><div class="r1"><span>'+(String(r.no).indexOf('OFR-')===0?'Offer ':'Bid ')+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,esc(nm),money(r.x.amt)].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}).join(''):'<p class="note2">No orders, bids or offers from this phone yet.</p>';
+    h+='<label>Have an order, bid or offer code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,#ddd)"><b>Cannot see your order?</b><label>Your name<input id="fnN" value="'+esc(cust.name||'')+'"></label><label>Phone number, or your Facebook / Instagram link<input id="fnC" value="'+esc(cust.phone||cust.acct||'')+'"></label><button type="button" class="btn sm" style="margin-top:8px" data-a="find">Find my orders</button></div><p class="note2">This list updates by itself. <span id="acChk"></span> Only the status is shown here. We will message you about payment and shipping after we accept an order.</p>'}
   else{h+='<label>Name<input id="apN" value="'+esc(cust.name||'')+'" autocomplete="name"></label><label>Contact number<input id="apP" value="'+esc(cust.phone||'')+'" inputmode="tel" autocomplete="tel"></label><label>Where do you message us?<select id="apF"><option'+(cust.plat==='Instagram'?'':' selected')+'>Facebook</option><option'+(cust.plat==='Instagram'?' selected':'')+'>Instagram</option></select></label><label>Your Facebook or Instagram account<input id="apA" value="'+esc(cust.acct||'')+'"></label><label>Complete address<textarea id="apD" rows="3">'+esc(cust.addr||'')+'</textarea></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn sm" data-a="save">Save details</button><button type="button" class="btn sm g" data-a="wipe">Clear saved details</button></div><p class="note2">Saved only on this phone. It fills in your next order for you.</p>'}
   $('#acctPn').innerHTML=h}
 function paintClosed(){let b=document.getElementById('closedBar');if(!b){b=document.createElement('div');b.id='closedBar';b.setAttribute('role','status');b.style.cssText='background:#b91c1c;color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));text-align:center;font-weight:600;font-size:14px;line-height:1.4';document.body.insertBefore(b,document.body.firstChild)}
@@ -796,7 +820,7 @@ function showPage(p){
 function paintBar(){const b=document.getElementById('cartBar');if(!b)return;const c=window.cartSum||{pcs:0,tot:0},on=c.pcs>0&&curPage!=='cart';b.style.display=on?'':'none';document.body.classList.toggle('hasbar',on);if(on)b.innerHTML='<span class="cn"><i class="cb2">'+c.pcs+'</i>View cart · '+c.pcs+(c.pcs>1?' items':' item')+'</span><b>'+money(c.tot)+' ›</b>'}
 
 /* ---------- filters + list ---------- */
-const F={q:'',cat:'',size:'',sort:'new',stock:'',saved:false,auc:false};
+const F={q:'',cat:'',size:'',sort:'new',stock:'',saved:false,auc:false,gift:false};
 /* Lite mode: no grid photos, one photo per item until the buyer asks for more. Starts on for Data Saver or 2G. */
 let LITE=false;try{const v=localStorage.getItem('shop-lite'),cn=navigator.connection||{};LITE=v==='1'||(v===null&&(!!cn.saveData||/^(slow-2g|2g)$/.test(cn.effectiveType||'')))}catch(e){}
 const LITE_OPEN={};let SOLDN=40;
@@ -821,15 +845,18 @@ function filtered(){
     if(F.cat&&i.category!==F.cat)return false;
     if(F.size&&String(i.size)!==F.size)return false;
     if(F.auc&&(stOf(i)!=='auction'||(F.auc!==true&&aucKey(i)!==F.auc)))return false; if(F.stock&&(F.stock==='in')!==inSt(i))return false;
+    if(F.gift&&stOf(i)!=='give')return false;
     if(F.saved&&!isSaved(i.id))return false;
     if(q.length){const h=[i.title,i.brand,i.category,i.size,i.condition,i.id].join(' ').toLowerCase();if(!q.every(w=>h.indexOf(w)>-1))return false}
     return true});
-  const rk=i=>({available:0,auction:1,reserved:2,sold:3})[stOf(i)];r.sort((a,b)=>rk(a)-rk(b)||AUCSORT(a,b)||SOLDSORT(a,b)||(F.sort==='lo'?a.price-b.price:F.sort==='hi'?b.price-a.price:String(b.added||'').localeCompare(String(a.added||''))));
+  const rk=i=>({available:0,give:0,offer:0,auction:1,reserved:2,sold:3})[stOf(i)];r.sort((a,b)=>rk(a)-rk(b)||AUCSORT(a,b)||SOLDSORT(a,b)||(F.sort==='lo'?a.price-b.price:F.sort==='hi'?b.price-a.price:String(b.added||'').localeCompare(String(a.added||''))));
   return r}
 const isNew=i=>{const t=Date.parse(i.added);return t&&Date.now()-t<=7*864e5&&Date.now()>=t};
 const heartSVG='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-9.3-9.1A5.4 5.4 0 0 1 12 6.3a5.4 5.4 0 0 1 9.3 5.1C19 16.1 12 20.5 12 20.5z"/></svg>';
-function drawGrid(){ paintDash();
-  const r=filtered(),active=F.q||F.cat||F.size||F.stock||F.saved||F.auc;
+function paintGiftBan(){const e=$('#giftBan');if(!e)return;const G=items.filter(i=>stOf(i)==='give');if(!G.length||CLOSED){e.innerHTML='';if(F.gift){F.gift=false}return}
+  e.innerHTML='<button type="button" class="giftban" id="giftBanBtn"><span class="gi">\ud83c\udf81</span><span class="gt"><b>Free gift with '+(GIVE>0?money(GIVE)+' purchase':'any purchase')+'</b><small>'+(F.gift?'Showing free gifts only. Tap to see everything.':'Tap to see the free gift'+(G.length>1?'s':'')+'.')+'</small></span><span class="go">'+(F.gift?'Show all':'See ›')+'</span></button>'}
+function drawGrid(){ paintDash();paintGiftBan();
+  const r=filtered(),active=F.q||F.cat||F.size||F.stock||F.saved||F.auc||F.gift;
   $('#count').textContent=r.length+' item'+(r.length===1?'':'s')+(items.length!==r.length?' of '+items.length:'');
   $('#clear').style.display=active?'':'none';
   $('#empty').style.display=r.length?'none':'block';
@@ -852,18 +879,19 @@ $('#size').addEventListener('change',e=>{F.size=e.target.value;drawGrid()});
 function inSt(i){const t=stOf(i);return t!=='sold'&&t!=='reserved'}
 $('#seg').onclick=e=>{const b=e.target.closest('button[data-stock]');if(!b)return;F.stock=b.dataset.stock;sync();$('#clear').style.display=(F.q||F.cat||F.size||F.stock||F.saved||F.auc)?'':'none'};
 $('#tgSaved').onclick=()=>{F.saved=!F.saved;sync()};
+$('#giftBan').addEventListener('click',e=>{if(e.target.closest('#giftBanBtn')){F.gift=!F.gift;sync();if(F.gift){try{$('#grid').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}}});
 $('#acctBtn').onclick=acctOpen;$('#acctOv').onclick=acctClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#acct').classList.contains('on'))acctClose()});
 $('#acctPn').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
   if(a==='x')acctClose();else if(a==='o'||a==='p'){acctTab=a;acctDraw()}
   else if(a==='save'){cust={name:$('#apN').value.trim(),phone:$('#apP').value.trim(),plat:$('#apF').value,acct:$('#apA').value.trim(),addr:$('#apD').value.trim()};try{localStorage.setItem(UK,JSON.stringify(cust))}catch(x){}toast('Details saved on this phone')}
   else if(a==='wipe'){cust={};try{localStorage.removeItem(UK)}catch(x){}acctDraw();toast('Saved details cleared')}
-  else if(a==='clr'){myOrds=[];myBids=[];saveOrds();saveMy();acctDraw()}
-  else if(a==='add'){const v=String($('#acCode').value||'').trim().toUpperCase();if(!/^(ORD|BID)-[0-9A-Z-]{4,30}$/.test(v)){toast('That code does not look right');return}if(myOrds.some(x=>x.no===v)||myBids.some(x=>x.no===v)){toast('Already in your list');return}if(v.indexOf('BID-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now()});else myOrds.push({no:v,at:Date.now(),total:0,items:[]});saveOrds();saveMy();acctDraw();loadMyBids()}});
+  else if(a==='find')findMine();else if(a==='clr'){myOrds=[];myBids=[];saveOrds();saveMy();acctDraw()}
+  else if(a==='add'){const v=String($('#acCode').value||'').trim().toUpperCase();if(!/^(ORD|BID|OFR)-[0-9A-Z-]{4,30}$/.test(v)){toast('That code does not look right');return}if(myOrds.some(x=>x.no===v)||myBids.some(x=>x.no===v)){toast('Already in your list');return}if(v.indexOf('BID-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now()});else if(v.indexOf('OFR-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now(),k:'o'});else myOrds.push({no:v,at:Date.now(),total:0,items:[]});saveOrds();saveMy();acctDraw();loadMyBids()}});
 $('#tgLite').onclick=()=>{LITE=!LITE;try{localStorage.setItem('shop-lite',LITE?'1':'0')}catch(e){}sync();paintSite();toast(LITE?'Lite mode on. Photos load only when you ask.':'Lite mode off.')};
 $('#moreSoldBtn').onclick=()=>{SOLDN+=40;drawGrid()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-litemore]');if(b){LITE_OPEN[b.dataset.litemore]=1;openItem(b.dataset.litemore,false)}const ao=e.target.closest('[data-also]');if(ao)openItem(ao.dataset.also)});
-$('#clear').onclick=()=>{Object.assign(F,{q:'',cat:'',size:'',stock:'',saved:false,auc:false});$('#q').value='';$('#size').value='';sync()};
+$('#clear').onclick=()=>{Object.assign(F,{q:'',cat:'',size:'',stock:'',saved:false,auc:false,gift:false});$('#q').value='';$('#size').value='';sync()};
 $('#grid').addEventListener('click',e=>{
   const ad=e.target.closest('.addq');if(ad){if(ad.dataset.o){openItem(ad.dataset.o);return}if(inCart(ad.dataset.a))setHash('cart');else addCart(ad.dataset.a);return}
   const h=e.target.closest('.heart');if(h){toggleSaved(h.dataset.h);return}
@@ -886,7 +914,7 @@ function openItem(id,push){
    '<div class="det"><h2>'+esc(name)+'</h2><div class="pr"><span class="big"'+''+'>'+ptText(i,1)+'</span><span class="st '+stCls(i)+'">'+stLabel(i)+'</span></div>'+
    (flaw?'<div class="flaw"><b>Flaws:</b> '+flaw+'</div>':'')+
    '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
-   aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+'<div class="order"'+(stOf(i)==='auction'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i);
+   aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i);
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#shPn').scrollTop=0;
   if(push!==false)setHash('item-'+encodeURIComponent(i.id));
   wireSheet(ph);
@@ -900,7 +928,7 @@ function wireSheet(ph){
   if($('#th'))$('#th').addEventListener('click',e=>{const t=e.target.closest('img');if(t)go(+t.dataset.k)});
   cs.addEventListener('click',e=>{const t=e.target.closest('img');if(t)openFS(ph,+t.dataset.k)});
   if($('#xb'))$('#xb').onclick=()=>openFS(ph,curK);
-  paintAdd();fillBid();tickCd();
+  paintAdd();fillBid();fillOff();tickCd();
 }
 function closeItem(){$('#sheet').classList.remove('on');document.body.style.overflow='';cur=null;if(/^#item-/.test(location.hash))setHash('shop')}
 $('#shBk').addEventListener('click',closeItem);
@@ -919,7 +947,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- item status: available, auction, reserved, sold ---------- */
 function stOf(i){return i.st||(i.res?'reserved':'available')}
-function canBuy(i){return stOf(i)==='available'}
+function canBuy(i){const t=stOf(i);return t==='available'||t==='give'}
 function soldOn(){const c=CONFIG.show||{},d=(D&&D.show)||{};return c.sold!==false&&d.sold!==false}
 function showSt(i){const t=stOf(i),c=CONFIG.show||{},d=(D&&D.show)||{};
   if(t==='sold')return c.sold!==false&&d.sold!==false;
@@ -928,10 +956,11 @@ function showSt(i){const t=stOf(i),c=CONFIG.show||{},d=(D&&D.show)||{};
   return true}
 const fmtDT=ms=>new Date(ms).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const hiOn=i=>!!(i.auc&&i.auc.hi>0&&(CONFIG.show||{}).bid!==false);
-function ptText(i,big){const t=stOf(i);if(t==='sold')return i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
-function badgeH(i){const t=stOf(i);return t==='sold'?'<span class="bdg sold">Sold</span>':t==='reserved'?'<span class="bdg res">Reserved</span>':t==='auction'?'<span class="bdg auc">In auction</span>':(stOf(i)==='available'&&(i.qty>1||(i.sn&&soldOn()))?'<span class="bdg">'+i.qty+' left</span>':'')+(i.sn&&soldOn()&&stOf(i)!=='sold'?'<span class="bdg sold">'+i.sn+' sold</span>':'')}
-const stCls=i=>({sold:'sold',reserved:'res',auction:'auc'})[stOf(i)]||'';
-const stLabel=i=>({sold:'Sold',reserved:'Reserved',auction:'In auction'})[stOf(i)]||(i.qty>1||(i.sn&&soldOn())?'Available · '+i.qty+' left'+(i.sn&&soldOn()?' · '+i.sn+' sold':''):'Available');
+const hiOffOn=i=>!!(i.off&&i.off.hi>0&&(CONFIG.show||{}).bid!==false);
+function ptText(i,big){const t=stOf(i);if(t==='give')return'FREE';if(t==='offer'){const o=i.off||{};return hiOffOn(i)?(big?'':'Offer ')+money(o.hi):(big?'':'Guide ')+money(o.g||i.price)}if(t==='sold')return i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
+function badgeH(i){const t=stOf(i);if(t==='give')return'<span class="bdg">Free gift</span>';if(t==='offer')return'<span class="bdg auc">Make an offer</span>';return t==='sold'?'<span class="bdg sold">Sold</span>':t==='reserved'?'<span class="bdg res">Reserved</span>':t==='auction'?'<span class="bdg auc">In auction</span>':(stOf(i)==='available'&&(i.qty>1||(i.sn&&soldOn()))?'<span class="bdg">'+i.qty+' left</span>':'')+(i.sn&&soldOn()&&stOf(i)!=='sold'?'<span class="bdg sold">'+i.sn+' sold</span>':'')}
+const stCls=i=>({sold:'sold',reserved:'res',auction:'auc',offer:'auc'})[stOf(i)]||'';
+const stLabel=i=>({sold:'Sold',reserved:'Reserved',auction:'In auction',give:'Free gift',offer:'Open to offers'})[stOf(i)]||(i.qty>1||(i.sn&&soldOn())?'Available · '+i.qty+' left'+(i.sn&&soldOn()?' · '+i.sn+' sold':''):'Available');
 /* ---------- my bids on this device: so a bidder can see what happened to them ---------- */
 const MK='shop-bids';let myBids=[],myStat={};
 const OKEY='shop-ords';let myOrds=[];try{myOrds=JSON.parse(localStorage.getItem(OKEY)||'[]');if(!Array.isArray(myOrds))myOrds=[]}catch(e){myOrds=[]}
@@ -943,12 +972,33 @@ function loadMyBids(){
   if(!liveURL||(!myBids.length&&!myOrds.length))return;
   const fn='bidSt'+Date.now(),sc=document.createElement('script');let done=false;
   const end=()=>{if(done)return;done=true;sc.remove();try{delete window[fn]}catch(e){}};
-  window[fn]=r=>{if(done)return;end();const st=(r&&r.st)||{},was=JSON.stringify(myStat);myStat=st;
+  window[fn]=r=>{if(done)return;end();const st=(r&&r.st)||{},was=JSON.stringify(myStat);myStat=st;lastChk=Date.now();const ce=document.getElementById('acChk');if(ce)ce.textContent='Checked '+new Date(lastChk).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.';
     const keep=myBids.filter(x=>st[x.no]||Date.now()-(+x.at||0)<120000);if(keep.length!==myBids.length){myBids=keep;saveMy()}
-    if(JSON.stringify(myStat)!==was){refreshAuc();acctDraw()}};
+    if(JSON.stringify(myStat)!==was){refreshAuc();acctDraw()}badgeDraw()};
   sc.onerror=end;setTimeout(end,15000);
   sc.src=liveURL+(liveURL.indexOf('?')>-1?'&':'?')+'action=bidstatus&nos='+encodeURIComponent(myBids.concat(myOrds).slice(-20).map(x=>x.no).join(','))+'&callback='+fn+'&t='+Date.now();
   document.head.appendChild(sc)}
+/* alert badge: counts orders whose status changed since the customer last opened My orders */
+const SKEY='shop-seen';let seen={};try{seen=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+window._base=window._base||[];
+const stKey=no=>{const s=myStat[no];return s?[s.s,s.ob?1:0,s.dl||''].join('|'):''};
+(function(){const c=document.createElement('style');c.textContent='#acctBtn{position:relative}#acctBtn.nw::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;background:#d33;color:#fff;border-radius:9px;font-size:10px;font-weight:700;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}';document.head.appendChild(c)})();
+function badgeDraw(){const b=document.getElementById('acctBtn'),a=document.getElementById('acct');if(!b)return;const open=!!(a&&a.classList.contains('on'));
+  Object.keys(myStat).forEach(k=>{if(open||window._base.indexOf(k)>-1)seen[k]=stKey(k)});window._base=window._base.filter(k=>!myStat[k]);
+  try{localStorage.setItem(SKEY,JSON.stringify(seen))}catch(e){}
+  const n=open?0:Object.keys(myStat).filter(k=>(seen[k]===undefined?'Pending|0|':seen[k])!==stKey(k)).length;
+  b.dataset.n=n;b.classList.toggle('nw',n>0);b.title=n?n+' update'+(n>1?'s':'')+' on your orders':'My orders'}
+setInterval(()=>{if(!document.hidden)loadMyBids()},60000);setTimeout(loadMyBids,3000);
+function findMine(){const n=($('#fnN')||{}).value||'',c=(($('#fnC')||{}).value||'').trim();
+  if(n.trim().length<2||c.length<5)return toast('Type your name and your phone number or account link');
+  if(!liveURL)return;const ph=/^[\d\s+()-]{7,}$/.test(c),fn='fnd'+Date.now(),sc=document.createElement('script');let done=false;
+  const end=()=>{if(done)return;done=true;sc.remove();try{delete window[fn]}catch(e){}};
+  window[fn]=r=>{if(done)return;end();if(!r||r.error){toast(r&&r.error==='busy'?'Please try again in a minute':'Could not search right now');return}
+    let add=0;(r.found||[]).forEach(x=>{if(myOrds.some(y=>y.no===x.no)||myBids.some(y=>y.no===x.no))return;add++;window._base.push(x.no);
+      if(x.no.indexOf('ORD-')===0)myOrds.push({no:x.no,at:x.at,total:0,items:[{t:x.sum,q:1}]});else myBids.push({no:x.no,item:x.item||'',amt:+x.amt||0,at:x.at,k:x.no.indexOf('OFR-')===0?'o':undefined})});
+    saveOrds();saveMy();toast(add?add+' found and added':'Nothing new found. Please check the details you typed.');acctDraw();loadMyBids()};
+  sc.onerror=end;setTimeout(end,15000);
+  sc.src=liveURL+(liveURL.indexOf('?')>-1?'&':'?')+'action=findorders&name='+encodeURIComponent(n.trim())+'&'+(ph?'phone=':'acct=')+encodeURIComponent(c)+'&callback='+fn+'&t='+Date.now();document.head.appendChild(sc)}
 const waitTop=i=>{const a=i.auc||{};return Math.max(0,...(Array.isArray(a.wait)?a.wait:[]).map(x=>+x.a||0))};
 const bidHint=i=>{const w=waitTop(i),a=i.auc||{};return w>0&&w>(+a.hi||0)?'A '+money(w)+' bid is waiting. Bid above it to be sure.':''};
 function myBidState(x,i){const a=i.auc||{},s=(myStat[x.no]||{}),hi=+a.hi||0,open=!(a.e&&a.e<=Date.now());
@@ -956,18 +1006,18 @@ function myBidState(x,i){const a=i.auc||{},s=(myStat[x.no]||{}),hi=+a.hi||0,open
   if(s.s==='Denied')return s.ob?['Outbid','no']:['Not accepted','no'];
   if(s.s==='Pending'&&hiOn(i)&&hi>=x.amt)return['Outbid','no'];
   return['Waiting','wt']}
-function myBidsHTML(i){const L=myBids.filter(x=>String(x.item)===String(i.id));if(!L.length)return'';const a=i.auc||{};let lost=false;
+function myBidsHTML(i){const L=myBids.filter(x=>x.k!=='o'&&String(x.item)===String(i.id));if(!L.length)return'';const a=i.auc||{};let lost=false;
   const rows=L.slice().reverse().map(x=>{const st=myBidState(x,i);if(st[1]==='no')lost=true;return'<li><span><b>'+money(x.amt)+'</b> <em class="'+st[1]+'">'+st[0]+'</em></span><span class="t">'+esc(fmtDT(x.at))+'</span></li>'}).join('');
   return'<div class="mine"><div class="mut">Your bids on this item</div><ul class="bl">'+rows+'</ul>'+(lost&&!(a.e&&a.e<=Date.now())?'<div class="mut" style="font-size:12.5px;margin-top:4px">Your bid did not win. You can still bid higher before bidding ends.</div>':'')+'</div>'}
 const topAcc=a=>{let t=null;(Array.isArray(a.bids)?a.bids:[]).forEach(x=>{if(!t||x.a>t.a||(x.a===t.a&&(x.t||0)<(t.t||0)))t=x});return t};
-const isMine=(i,r)=>myBids.some(x=>{if(String(x.item)!==String(i.id)||+x.amt!==+r.a)return false;const s=(myStat[x.no]||{}).s;return r.k?(!s||s==='Pending'):(!s||s==='Accepted')});
+const isMine=(i,r)=>myBids.some(x=>{if(x.k==='o'||String(x.item)!==String(i.id)||+x.amt!==+r.a)return false;const s=(myStat[x.no]||{}).s;return r.k?(!s||s==='Pending'):(!s||s==='Accepted')});
 function bidList(a,i){const top=topAcc(a),A=(Array.isArray(a.bids)?a.bids:[]).map(x=>({w:x.w,a:x.a,t:x.t,k:0,top:x===top})),W=(Array.isArray(a.wait)?a.wait:[]).map(x=>({w:x.w,a:x.a,t:x.t,k:1})),L=A.concat(W).sort((x,y)=>(y.a-x.a)||(x.k-y.k)||((y.t||0)-(x.t||0)));if(!L.length)return'';
   return'<div class="mut" style="margin-top:8px">All bids ('+L.length+')</div><ul class="bl">'+L.map(x=>'<li><span><b>'+money(x.a)+'</b> \u00b7 '+esc(x.w||'')+(i&&isMine(i,x)?' <em class="me">You</em>':'')+(x.k?' <em class="wt">Waiting</em>':x.top?' <em class="ok">Highest</em>':' <em class="no">Outbid</em>')+'</span><span class="t">'+(x.t?esc(fmtDT(x.t)):'')+'</span></li>').join('')+'</ul>'+(W.length?'<div class="mut" style="font-size:12.5px;margin-top:4px">Waiting bids count only after our team accepts them.</div>':'')}
 function aucBox(i){if(stOf(i)!=='auction')return'';const a=i.auc||{},n=Date.now();let when='';
   if(a.e&&a.e<=n)when='Bidding has ended. Results coming soon.';else if(a.s&&n<a.s)when='Bidding starts '+fmtDT(a.s)+' and ends '+fmtDT(a.e);else if(a.e)when='Bidding ends '+fmtDT(a.e)+'<br>Time left: <span class="cdn" data-e="'+a.e+'"></span>';
   const tp=topAcc(a),bid=hiOn(i)?'<div class="mut">Highest bid so far</div><div class="hb">'+money(a.hi)+(tp&&tp.w&&+tp.a===+a.hi?' <span class="by">by '+esc(tp.w)+(isMine(i,{a:tp.a,k:0})?' (you)':'')+'</span>':'')+'</div>':(a.sb>0?'<div class="mut">Starting bid</div><div class="hb">'+money(a.sb)+'</div>':'');
   return'<div class="aucbox"><b>In auction'+(a.n?' · photo #'+a.n+' in our post':'')+'</b>'+(bid?'<div style="margin-top:6px">'+bid+'</div>':'')+bidList(a,i)+myBidsHTML(i)+(a.inc>0?'<div class="mut">Each new bid goes up by '+money(a.inc)+'</div>':'')+(when?'<div style="margin-top:6px">'+(/<span/.test(when)?when:esc(when))+'</div>':'')+'</div>'}
-function orderNote(i){const t=stOf(i);return t==='sold'?'This item has been sold.':t==='reserved'?'This item is reserved for another buyer. Check back later in case it becomes available.':t==='auction'?'This item is in an auction, so it cannot be added to the cart. Place your bid on our Facebook page and include the item code '+esc(i.id)+'.':'Add it to your cart, enter your details, then send us your order image. '+(stockOf(i)>1?'You can choose how many you want, up to what we have in stock.':'This item is one of a kind.')}
+function orderNote(i){const t=stOf(i);if(t==='give')return'This is a free gift. It unlocks when the other items in your cart reach '+money(GIVE)+'. Add it to your cart, then send your order as usual.';if(t==='offer')return'Send us your best offer. Our team reviews every offer.';return t==='sold'?'This item has been sold.':t==='reserved'?'This item is reserved for another buyer. Check back later in case it becomes available.':t==='auction'?'This item is in an auction, so it cannot be added to the cart. Place your bid on our Facebook page and include the item code '+esc(i.id)+'.':'Add it to your cart, enter your details, then send us your order image. '+(stockOf(i)>1?'You can choose how many you want, up to what we have in stock.':'This item is one of a kind.')}
 
 /* ---------- bidding: bid form, live countdown, bid image ---------- */
 function fmtLeft(ms){if(ms<=0)return'Ended';const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60;return(d?d+'d ':'')+(d||h?h+'h ':'')+m+'m '+x+'s'}
@@ -990,7 +1040,7 @@ function bidForm(i){const a=i.auc||{},n=Date.now();
    '<p class="note" style="margin:10px 0 0"><b>Please note:</b> our team reviews every bid first. A bid counts, and shows as the highest bid, only after we accept it. After you place your bid, <b>save the image and send it to our official Facebook page before bidding ends</b> as proof of your bid.</p>'+
    '<div id="bSlip" style="display:none"><p style="margin:10px 0 6px;font-weight:700" id="bTx"></p><img id="bImg" alt="Your bid image"><div class="cta"><a class="btn" id="bSave" download="bid.png">Save image</a><button type="button" class="btn g" id="bShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p><div class="cta">'+(FB?'<a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a>':'')+(IG?'<a class="btn g" href="'+esc(IG)+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div></div></div>'}
 function fillBid(){if(!$('#bName'))return;const c=(typeof cust==='object'&&cust)||{};$('#bName').value=c.name||'';$('#bTel').value=c.acct||'';setPlat('bPlat',c.plat)}
-function refreshAuc(){if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='auction')return;cur=i;const e=document.querySelector('.aucbox');if(e){e.outerHTML=aucBox(i);tickCd()}const am=$('#bAmt');if(am){am.placeholder=minBid(i);am.min=minBid(i)}const bh=$('#bHint');if(bh)bh.textContent=bidHint(i)}
+function refreshAuc(){refreshOff();if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='auction')return;cur=i;const e=document.querySelector('.aucbox');if(e){e.outerHTML=aucBox(i);tickCd()}const am=$('#bAmt');if(am){am.placeholder=minBid(i);am.min=minBid(i)}const bh=$('#bHint');if(bh)bh.textContent=bidHint(i)}
 $('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-bk]');if(q){const i=cur&&byId(cur.id);if(!i)return;$('#bAmt').value=minBid(i)+(+q.dataset.bk)*(+(i.auc||{}).inc||0);$('#bName').scrollIntoView({behavior:'smooth',block:'center'});return}
   const rz=e.target.closest('#bRaise');if(rz){$('#bAmt').value=rz.dataset.v;$('#bWarn').style.display='none';makeBid.any=false;$('#bName').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(e.target.closest('#bAny')){makeBid.any=true;$('#bWarn').style.display='none';makeBid();return}
@@ -1057,6 +1107,48 @@ async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we c
   }catch(e){toast('Could not make the image. Please try again.')}
   if(!o.saved){btn.disabled=false;btn.textContent=lbl}else{setTimeout(()=>{btn.disabled=false;btn.textContent=lbl},4000)}}
 let bidURL='';
+/* ---------- offers: a guide price, anyone can send an offer, no timer ---------- */
+function offTime(ms){return ms?esc(fmtDT(ms)):''}
+const myOffers=i=>myBids.filter(x=>x.k==='o'&&String(x.item)===String(i.id));
+function myOfferState(x){const s=(myStat[x.no]||{}).s;return s==='Accepted'?['Accepted','ok']:s==='Denied'?['Not accepted','no']:['Waiting','wt']}
+function offList(i){const o=i.off||{},L=Array.isArray(o.list)?o.list.slice():[];if(!L.length||(CONFIG.show||{}).bid===false)return'';const mine=myOffers(i);
+  return'<div class="mut" style="margin-top:8px">All offers ('+L.length+')</div><ul class="bl">'+L.map(x=>'<li><span><b>'+money(x.a)+'</b> \u00b7 '+esc(x.w||'')+(mine.some(m=>+m.amt===+x.a)?' <em class="me">You</em>':'')+(x.k?' <em class="wt">Waiting</em>':' <em class="ok">Accepted</em>')+'</span><span class="t">'+offTime(x.t)+'</span></li>').join('')+'</ul><div class="mut" style="font-size:12.5px;margin-top:4px">Waiting offers count only after our team accepts them.</div>'}
+function myOffersHTML(i){const L=myOffers(i);if(!L.length)return'';return'<div class="mine"><div class="mut">Your offers on this item</div><ul class="bl">'+L.slice().reverse().map(x=>{const st=myOfferState(x);return'<li><span><b>'+money(x.amt)+'</b> <em class="'+st[1]+'">'+st[0]+'</em></span><span class="t">'+esc(fmtDT(x.at))+'</span></li>'}).join('')+'</ul></div>'}
+function offBox(i){if(stOf(i)!=='offer')return'';const o=i.off||{},g=+o.g||+i.price||0;
+  return'<div class="aucbox offbox"><b>Open to offers</b><div style="margin-top:6px"><div class="mut">Guide price</div><div class="hb">'+money(g)+'</div></div>'+(hiOffOn(i)?'<div style="margin-top:8px"><div class="mut">Highest offer so far</div><div class="hb">'+money(o.hi)+'</div></div>':'')+offList(i)+myOffersHTML(i)+'<div class="mut" style="margin-top:8px">No timer. Send your best offer any time. The item stays available until it is sold.</div></div>'}
+function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Math.round(x/5)*5),opts=[[g,'Guide price'],[r5(g*.9),'10% off'],[r5(g*.8),'20% off']];
+  if(CLOSED)return'<div class="order"><h3>Offers are paused</h3><p class="note" style="margin:6px 0 0">'+esc(CLOSEDMSG||'The shop is closed right now. Please check back soon.')+'</p></div>';
+  return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>. Our team reviews every offer.</span></div><div><b>3</b><span>We message you if it is accepted.</span></div></div>'+
+   '<div class="cta">'+opts.map((x,k)=>'<button type="button" class="btn'+(k?' g':'')+'" data-ok="'+x[0]+'">'+money(x[0])+' <small style="opacity:.7">'+x[1]+'</small></button>').join('')+'</div>'+
+   '<div class="form"><label for="oAmt">Your offer ('+esc(CUR)+')</label><input id="oAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="'+g+'">'+
+   '<label for="oName">Full name</label><input id="oName" autocomplete="name">'+
+   '<label id="oPlatL">Your social account (so we can find you)</label><div class="seg" id="oPlat" role="radiogroup" aria-labelledby="oPlatL"><button type="button" role="radio" aria-checked="true" data-p="fb">Facebook</button><button type="button" role="radio" aria-checked="false" data-p="ig">Instagram</button></div><input id="oTel" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Facebook or Instagram link or username" style="margin-top:8px"><p class="hint" id="oTelH"></p>'+
+   '<input id="oWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
+   '<p class="er" id="oErr" role="alert"></p><div class="cta"><button type="button" class="btn" id="oMk">'+(ordersOn()?'Send my offer':'Offers need our live shop')+'</button></div></div>'+
+   '<div id="oDone" style="display:none" class="warnbox"></div>'+
+   '<p class="note" style="margin:10px 0 0"><b>Please note:</b> an offer is not a purchase. It counts, and shows in the list above, only after our team accepts it. We may accept more than one offer. The item stays open until it is sold.</p></div>'}
+function fillOff(){if(!$('#oName'))return;const c=(typeof cust==='object'&&cust)||{};$('#oName').value=c.name||'';$('#oTel').value=c.acct||'';setPlat('oPlat',c.plat)}
+function refreshOff(){if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='offer')return;cur=i;const e=document.querySelector('.offbox');if(e)e.outerHTML=offBox(i)}
+async function makeOffer(){if(CLOSED){toast('The shop is closed right now, so we cannot take offers.');return}
+  const i=cur&&byId(cur.id),er=$('#oErr');if(!i||stOf(i)!=='offer'){toast('This item is no longer open to offers.');return}
+  const amt=Math.round(+$('#oAmt').value),nm=$('#oName').value.trim(),tl=$('#oTel').value.trim(),pf=platOf('oPlat'),ac=normAcct(pf,tl);
+  const bad=!ordersOn()?'Offers need our live shop. Please message us on Facebook.':!(amt>0)?'Please tap an amount or type your offer.':amt>10000000?'Please type a valid offer.':nm.length<2?'Please enter your full name.':ac.err||'';
+  er.style.display=bad?'block':'none';er.textContent=bad;if(bad)return;
+  cust=Object.assign({},cust,{name:nm,acct:tl,plat:pf});try{localStorage.setItem(UK,JSON.stringify(cust))}catch(e){}
+  const btn=$('#oMk');btn.disabled=true;btn.textContent='Sending your offer…';
+  const r=await sendOrder({type:'offer',name:nm,plat:pf,acct:tl,item:i.id,amt:amt},'oWeb');
+  if(!r.ok){const m=ordFail(r);er.style.display='block';er.textContent=m;btn.disabled=false;btn.textContent='Send my offer';return}
+  myBids.push({no:r.no,item:String(i.id),amt:amt,at:Date.now(),k:'o'});saveMy();btn.textContent='Offer sent ✓';
+  const dn=$('#oDone');dn.style.display='';dn.innerHTML='<b>Offer received: '+esc(r.no)+'</b><br>Our team will review it and message you on '+(pf==='ig'?'Instagram':'Facebook')+'. You can check the status in My account.'+(FB?'<div class="cta"><a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a></div>':'');
+  try{dn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  setTimeout(()=>loadLive(true),800);setTimeout(loadMyBids,1500);setTimeout(()=>{btn.disabled=false;btn.textContent='Send my offer'},4000)}
+$('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-ok]');if(q){$('#oAmt').value=q.dataset.ok;$('#oName').scrollIntoView({behavior:'smooth',block:'center'});return}if(e.target.closest('#oMk'))makeOffer()});
+function giftBoxH(){const G=items.filter(i=>stOf(i)==='give');if(!G.length)return'';const mx=giftMax(),have=giftN(),sub=paidSub(),pct=GIVE>0?Math.min(100,Math.round(sub/GIVE*100)):(hasPaid()?100:0),bar='<div class="gbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>';
+  if(mx<1)return'<div class="giftbox lock"><b>\ud83c\udf81 Free gift</b>'+bar+'<span>'+(GIVE>0?'Add '+money(Math.max(0,GIVE-sub))+' more in other items':'Add any item')+' to unlock 1 free gift'+(G.length>1?' (choose from '+G.length+')':'')+'.</span></div>';
+  const av=G.filter(i=>!inCart(i.id));
+  return'<div class="giftbox"><b>\ud83c\udf81 Free gift unlocked</b>'+bar+'<span>'+(have<mx?'Pick 1 free gift. Tap to add:':'Your free gift is in your cart.')+'</span>'+(have<mx&&av.length?'<div class="gl">'+av.map(i=>'<button type="button" class="gb" data-gift="'+esc(i.id)+'">+ '+esc([i.brand,i.title].filter(Boolean).join(' '))+'</button>').join('')+'</div>':'')+'</div>'}
+$('#giftBox').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(b)addCart(b.dataset.gift)});
+
 
 /* ---------- send orders and bids to the shop owner ---------- */
 const PAGE_T0=Date.now();
@@ -1070,6 +1162,7 @@ async function sendOrder(p,hpId){
 function ordFail(r){
   if(r.error==='stock'){const L=r.items||[];L.forEach(x=>{const k=cIdx(x.id);if(k>-1)cart[k].q=Math.max(1,Math.min(cart[k].q,+x.left||1))});saveCart();cartChanged();return 'Sorry, we only have '+L.map(x=>x.left+' left of '+(x.t||x.id)).join(', ')+'. We lowered your quantity. Please check your cart and try again.'}
   if(r.error==='taken'){const ids=r.ids||[];cart=cart.filter(x=>ids.indexOf(x.id)<0);saveCart();cartChanged();return 'Sorry, '+(ids.length>1?'some items were':'an item was')+' just taken ('+ids.join(', ')+'). '+(ids.length>1?'They were':'It was')+' removed from your cart. Please check it and try again.'}
+  if(r.error==='gift'){const mx=+r.max||0;if(canPrune()){let extra=giftN()-mx;const keep=[];for(let k=cart.length-1;k>=0;k--){if(extra>0&&isGift(byId(cart[k].id))){extra--;continue}keep.unshift(cart[k])}cart=keep;saveCart();cartChanged()}return 'A free gift needs '+money(r.min)+' in other items, and it is 1 gift per order. We updated your cart. Please check it and try again.'}
   if(r.error==='low'){refreshAuc();return 'Your bid must be at least '+money(r.min)+'. Please raise it and try again.'}
   if(r.error==='ended')return 'Bidding has ended or has not started yet.';
   if(r.error==='limit')return 'You already have requests waiting for our review. Please wait for our team, or message us on Facebook.';
@@ -1090,13 +1183,16 @@ const cIdx=id=>cart.findIndex(x=>x.id===String(id)),inCart=id=>cIdx(id)>-1,qIn=i
 const sheetQty=(q,mx)=>'<div class="qty"><button type="button" data-sq="-1" aria-label="Fewer"'+(q<=1?' disabled':'')+'>\u2212</button><span>'+q+'</span><button type="button" data-sq="1" aria-label="More"'+(q>=mx?' disabled':'')+'>+</button></div>';
 const cartQty=(i,q)=>'<div class="qty"><button type="button" data-cq="'+esc(i.id)+'" data-d="-1" aria-label="Fewer"'+(q<=1?' disabled':'')+'>\u2212</button><span>'+q+'</span><button type="button" data-cq="'+esc(i.id)+'" data-d="1" aria-label="More"'+(q>=stockOf(i)?' disabled':'')+'>+</button></div>';
 const canPrune=()=>liveState==='done'||!liveURL;
-function setQty(id,q,say){const i=byId(id);if(!i||!canBuy(i))return;q=Math.min(stockOf(i),Math.max(0,Math.floor(+q||0)));const k=cIdx(id);if(q<1){if(k>-1)cart.splice(k,1)}else if(k>-1)cart[k].q=q;else cart.push({id:String(id),q:q});saveCart();if(say)toast(q>1?q+' in your cart':'Added to your cart');cartChanged()}
-function addCart(id){if(CLOSED){toast('The shop is closed right now.');return}const i=byId(id);if(!i||!canBuy(i)||inCart(id))return;setQty(id,1,1)}
+function setQty(id,q,say){const i=byId(id);if(!i||!canBuy(i))return;q=Math.min(stockOf(i),Math.max(0,Math.floor(+q||0)));if(stOf(i)==='give')q=Math.min(q,1);const k=cIdx(id);if(q<1){if(k>-1)cart.splice(k,1)}else if(k>-1)cart[k].q=q;else cart.push({id:String(id),q:q});saveCart();if(say)toast(q>1?q+' in your cart':'Added to your cart');cartChanged()}
+const isGift=i=>!!i&&stOf(i)==='give',paidSub=()=>cart.reduce((a,x)=>{const i=byId(x.id);return a+(i&&!isGift(i)?(+i.price||0)*x.q:0)},0),hasPaid=()=>cart.some(x=>{const i=byId(x.id);return i&&!isGift(i)}),giftN=()=>cart.filter(x=>isGift(byId(x.id))).length,giftMax=()=>hasPaid()&&paidSub()>=GIVE?1:0;
+function addCart(id){if(CLOSED){toast('The shop is closed right now.');return}const i=byId(id);if(!i||!canBuy(i)||inCart(id))return;if(isGift(i)&&giftN()>=giftMax()){toast(giftMax()?'You can have 1 free gift per order.':'Spend '+money(GIVE)+' on other items to unlock a free gift.',5000);return}setQty(id,1,1)}
 function delCart(id){cart=cart.filter(x=>x.id!==String(id));saveCart();cartChanged()}
 function cartChanged(){const b=$('#mk');if(b){b.disabled=false;delete b.dataset.busy}paintCart();drawGrid();paintAdd()}
-function addBtn(i){const t=stOf(i);if(CLOSED&&t!=='sold')return'<button type="button" class="addq" disabled>Shop closed</button>';if(t==='sold')return'<button type="button" class="addq" disabled>Sold</button>';if(t==='reserved')return'<button type="button" class="addq" disabled>Reserved</button>';if(t==='auction')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Place a bid</button>';const c=inCart(i.id);return '<button type="button" class="addq'+(c?' in':'')+'" data-a="'+esc(i.id)+'"'+(i.res?' disabled':'')+'>'+(i.res?'Reserved':c?'In cart'+(qIn(i.id)>1?' ('+qIn(i.id)+')':'')+' ✓ View cart':'Add to cart')+'</button>'}
+function addBtn(i){const t=stOf(i);if(CLOSED&&t!=='sold')return'<button type="button" class="addq" disabled>Shop closed</button>';if(t==='sold')return'<button type="button" class="addq" disabled>Sold</button>';if(t==='reserved')return'<button type="button" class="addq" disabled>Reserved</button>';if(t==='auction')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Place a bid</button>';if(t==='offer')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Make an offer</button>';if(t==='give'&&!inCart(i.id)&&giftN()>=giftMax())return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Free with '+(GIVE>0?money(GIVE)+' spend':'any purchase')+'</button>';const c=inCart(i.id);return '<button type="button" class="addq'+(c?' in':'')+'" data-a="'+esc(i.id)+'"'+(i.res?' disabled':'')+'>'+(i.res?'Reserved':c?'In cart'+(qIn(i.id)>1?' ('+qIn(i.id)+')':'')+' ✓ View cart':t==='give'?'Add free gift':'Add to cart')+'</button>'}
 function paintAdd(){const w=$('#addw');if(!w||!cur)return;
   const t=stOf(cur);if(t==='sold'||t==='reserved'||CLOSED){w.innerHTML='<button type="button" class="btn" disabled style="opacity:.5">'+(t==='sold'?'Sold':t==='reserved'?'Reserved':'Shop closed')+'</button>';return}
+  if(t==='offer'){w.innerHTML='';return}
+  if(t==='give'){const have=qIn(cur.id);w.innerHTML=have?'<a class="btn" href="#cart">View cart ('+cartPcs()+')</a><button type="button" class="btn g" id="rmC">Remove</button>':giftN()<giftMax()?'<button type="button" class="btn" id="addC">Add free gift</button>':'<button type="button" class="btn" disabled style="opacity:.6">'+(GIVE>0?'Spend '+money(GIVE)+' to unlock':'Buy any item to unlock')+'</button><p class="note" style="margin:8px 0 0;width:100%">Your other items so far: '+money(paidSub())+'. Add items from the shop, then come back for your gift.</p>';const a=$('#addC'),r=$('#rmC');if(a)a.onclick=()=>addCart(cur.id);if(r)r.onclick=()=>delCart(cur.id);return}
   if(t==='auction'){w.innerHTML=(FB?'<a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Bid on Facebook</a>':'')+(IG?'<a class="btn g" href="'+esc(IG)+'" target="_blank" rel="noopener">Instagram</a>':'');return}
   const mx=stockOf(cur),have=qIn(cur.id);if(paintAdd.id!==cur.id){paintAdd.id=cur.id;paintAdd.q=have||1}paintAdd.q=Math.max(1,Math.min(mx,paintAdd.q||1));
   const sel=mx>1?'<div class="qrow"><span>Quantity</span>'+sheetQty(paintAdd.q,mx)+'<small>'+mx+' in stock</small></div>':'';
@@ -1105,6 +1201,7 @@ function paintAdd(){const w=$('#addw');if(!w||!cur)return;
   w.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{paintAdd.q=Math.max(1,Math.min(mx,paintAdd.q+(+b.dataset.sq)));paintAdd()})}
 function paintCart(){
   if(canPrune()){let low=0;const k=cart.filter(x=>{const i=byId(x.id);return i&&canBuy(i)});k.forEach(x=>{const mx=stockOf(byId(x.id));if(x.q>mx){x.q=mx;low=1}});if(k.length!==cart.length)toast('Some items in your cart were sold or reserved, so they were removed.');else if(low)toast('Some quantities were lowered because our stock changed.');if(k.length!==cart.length||low){cart=k;saveCart()}}
+  if(canPrune()&&giftN()>giftMax()){let extra=giftN()-giftMax();const keep=[];for(let k=cart.length-1;k>=0;k--){if(extra>0&&isGift(byId(cart[k].id))){extra--;continue}keep.unshift(cart[k])}cart=keep;saveCart();toast('A free gift was removed. It needs '+money(GIVE)+' in other items, and it is 1 gift per order.',5000)}
   const L2=cart.map(x=>({i:byId(x.id),q:x.q})).filter(x=>x.i),n=L2.length,pcs=L2.reduce((a,x)=>a+x.q,0),tot=L2.reduce((a,x)=>a+(+x.i.price||0)*x.q,0);
   const b=$('#cartN');b.textContent=cartPcs();b.style.display=cart.length?'':'none';$('#cartT').innerHTML=cart.length?'<i class="tb">'+cartPcs()+'</i>':'';$('#cartT').parentNode.classList.toggle('has',!!cart.length);
   $('#cartSub').textContent=n?'Check your items, then fill in your details.':'';
@@ -1113,7 +1210,8 @@ function paintCart(){
   ['cartList','cartTot','orderForm','cartH1','cartSteps'].forEach(k=>$('#'+k).style.display=n?'':'none');window.cartSum={pcs:pcs,tot:tot};paintBar();
   if(!n)$('#slip').style.display='none';
   $('#cartList').innerHTML=L2.map(({i,q})=>{const im=i.thumb||(i.photos&&i.photos[0])||'';
-    return '<div class="crow">'+(im?'<img'+ia(im,200)+' alt="">':'<div class="none"></div>')+'<div class="i"><b>'+esc([i.brand,i.title].filter(Boolean).join(' '))+'</b><span>'+esc([i.size&&'Size '+i.size,'Code '+i.id].filter(Boolean).join(' · '))+'</span>'+(stockOf(i)>1?'<div class="q2">'+cartQty(i,q)+'<em>'+(q>1?money(i.price)+' each · ':'')+stockOf(i)+' in stock</em></div>':'')+'<div class="cf"><div class="p">'+money((+i.price||0)*q)+'</div><button type="button" class="rm" data-rm="'+esc(i.id)+'" aria-label="Remove from cart">Remove</button></div></div></div>'}).join('');
+    return '<div class="crow">'+(im?'<img'+ia(im,200)+' alt="">':'<div class="none"></div>')+'<div class="i"><b>'+esc([i.brand,i.title].filter(Boolean).join(' '))+'</b><span>'+esc([i.size&&'Size '+i.size,'Code '+i.id].filter(Boolean).join(' · '))+'</span>'+(stockOf(i)>1&&!isGift(i)?'<div class="q2">'+cartQty(i,q)+'<em>'+(q>1?money(i.price)+' each · ':'')+stockOf(i)+' in stock</em></div>':'')+'<div class="cf"><div class="p">'+(isGift(i)?'FREE gift':money((+i.price||0)*q))+'</div><button type="button" class="rm" data-rm="'+esc(i.id)+'" aria-label="Remove from cart">Remove</button></div></div></div>'}).join('');
+  $('#giftBox').innerHTML=n?giftBoxH():'';
   $('#cartTot').innerHTML='<div class="r"><span>Items ('+pcs+')</span><b>'+money(tot)+'</b></div><div class="r"><span>Shipping</span><b>To be confirmed</b></div><div class="r"><span>Total</span><b class="gt">'+money(tot)+'</b></div><p class="note" style="margin:6px 0 0">Shipping fee is added after our team confirms your address.</p>';
   [['#fbSlip',FB],['#igSlip',IG]].forEach(x=>{const a=$(x[0]);if(x[1]){a.href=x[1];a.style.display=''}else a.style.display='none'});
   if(!$('#cName').value)$('#cName').value=cust.name||'';if(!$('#cPhone').value)$('#cPhone').value=cust.phone||'';if(!$('#cAddr').value)$('#cAddr').value=cust.addr||'';if(!$('#cTel').value)$('#cTel').value=cust.acct||'';if(!paintCart.pl){paintCart.pl=1;setPlat('cPlat',cust.plat)}const mkb=$('#mk');if(mkb&&!mkb.dataset.busy){mkb.textContent=ordersOn()?'Place my order':'Create my order image'}
@@ -1154,7 +1252,7 @@ async function makeSlip(){if(CLOSED){toast('The shop is closed right now, so we 
   const d=new Date(),p=n=>String(n).padStart(2,'0'),ymd=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
   const o={store:STORE,cur:CUR,name:nm,phone:ph,addr:ad,pl:PL[pf],tel:shortAcct(ac.url),date:ymd+' '+p(d.getHours())+':'+p(d.getMinutes()),
     no:'ORD-'+ymd.slice(2).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),saved:false,
-    rows:L2.map(({i,q})=>({t:[i.brand,i.title].filter(Boolean).join(' ')+(q>1?'  x '+q:''),m:[i.size&&'Size '+i.size,'Code '+i.id,q>1&&q+' x '+money(i.price)].filter(Boolean).join(' · '),q:q,p:(+i.price||0)*q})),
+    rows:L2.map(({i,q})=>({t:[i.brand,i.title].filter(Boolean).join(' ')+(isGift(i)?' (FREE gift)':'')+(q>1?'  x '+q:''),m:[i.size&&'Size '+i.size,'Code '+i.id,q>1&&q+' x '+money(i.price)].filter(Boolean).join(' · '),q:q,p:(+i.price||0)*q})),
     total:L2.reduce((a,x)=>a+(+x.i.price||0)*x.q,0)};
   const btn=$('#mk');
   if(ordersOn()){

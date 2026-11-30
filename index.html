@@ -589,7 +589,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbx0SPrg046d2sFX9vUVfsuluohafZnYSZG3HYEkRzUq5z8IqghZnTxeT9mu77IZ1dZg/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbwi1MWhH_mx9s1qkLzHAsk2eCWy1AVlBz6ofim2U1iWgMl52xaI82tU5DQH3xHkqRU/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'Our Shop',
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
@@ -959,7 +959,7 @@ function showSt(i){const t=stOf(i),c=CONFIG.show||{},d=(D&&D.show)||{};
 const fmtDT=ms=>new Date(ms).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const hiOn=i=>!!(i.auc&&i.auc.hi>0&&(CONFIG.show||{}).bid!==false);
 const hiOffOn=i=>!!(i.off&&i.off.hi>0&&(CONFIG.show||{}).bid!==false);
-function ptText(i,big){const t=stOf(i);if(t==='give')return'FREE';if(t==='offer'){const o=i.off||{};return hiOffOn(i)?(big?'':'Offer ')+money(o.hi):(big?'':'Guide ')+money(o.g||i.price)}if(t==='sold')return i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
+function ptText(i,big){const t=stOf(i);if(t==='give'||(t==='reserved'&&i.free))return'FREE';if(t==='offer'){const o=i.off||{};return hiOffOn(i)?(big?'':'Offer ')+money(o.hi):(big?'':'Guide ')+money(o.g||i.price)}if(t==='sold')return i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
 function badgeH(i){const t=stOf(i);if(t==='give')return'<span class="bdg">Free gift</span>';if(t==='offer')return'<span class="bdg auc">Make an offer</span>';return t==='sold'?'<span class="bdg sold">Sold</span>':t==='reserved'?'<span class="bdg res">Reserved</span>':t==='auction'?'<span class="bdg auc">In auction</span>':(stOf(i)==='available'&&(i.qty>1||(i.sn&&soldOn()))?'<span class="bdg">'+i.qty+' left</span>':'')+(i.sn&&soldOn()&&stOf(i)!=='sold'?'<span class="bdg sold">'+i.sn+' sold</span>':'')}
 const stCls=i=>({sold:'sold',reserved:'res',auction:'auc',offer:'auc'})[stOf(i)]||'';
 const stLabel=i=>({sold:'Sold',reserved:'Reserved',auction:'In auction',give:'Free gift',offer:'Open to offers'})[stOf(i)]||(i.qty>1||(i.sn&&soldOn())?'Available · '+i.qty+' left'+(i.sn&&soldOn()?' · '+i.sn+' sold':''):'Available');

@@ -510,7 +510,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
       <img id="slipImg" alt="Your order with total and delivery details">
       <div class="cta"><a class="btn" id="slipSave" download="order.png">Save image</a><button type="button" class="btn g" id="slipShare" style="display:none">Share image</button></div>
       <p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p>
-      <div class="order"><h3>Last step: send us the photo as proof</h3>
+      <div class="order"><h3>Last step: send us the image (recommended)</h3>
         <p style="margin:0 0 6px" id="slipTx">Send the saved image to our official Facebook page or Instagram. Your name, contact number, address, account, items and total are already inside the image. Our team will confirm availability, shipping fee and payment.</p>
         <div class="cta"><a class="btn" id="fbSlip" target="_blank" rel="noopener" style="display:none">Open Facebook</a><a class="btn" id="igSlip" target="_blank" rel="noopener" style="display:none">Open Instagram</a></div>
       </div>
@@ -594,8 +594,8 @@ var CONFIG={
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
   useAppSteps:true,
-  popup:{on:true,title:'Please read our guide first',intro:'It takes less than a minute and helps your order or bid get accepted.',
-    points:['Fill out your profile first: tap the account icon at the top, open Profile, and save your name, contact number, complete address and Facebook or Instagram account. It fills in your orders for you.','Choose your items and enter your name, contact number, complete address, and your Facebook or Instagram account. To bid, you only need your name and your Facebook or Instagram account.','Save the order or bid image that appears after you send.','Send the image to our page on Messenger. For bids, you can comment the image on the item post instead. Without the image, we cannot accept your order or bid.','Pay by GCash only after we confirm your order.'],
+  popup:{on:true,title:'Please read our guide first',intro:'It takes less than a minute and helps your order, bid or offer get accepted.',
+    points:['Fill out your profile first: tap the account icon at the top, open Profile, and save your name, contact number, complete address and Facebook or Instagram account. It fills in your orders for you.','Choose your items and enter your name, contact number, complete address, and your Facebook or Instagram account. To bid or make an offer, you only need your name and your Facebook or Instagram account.','Save the order, bid or offer image that appears after you send.','Send the image to our page on Messenger. For bids, you can comment the image on the item post instead. A bid without the image cannot be counted. For orders and offers, the image is optional but helps us find you faster.','Check My orders (the account icon) to see if yours is Accepted. Then please message us on Facebook for payment and shipping.','Pay by GCash only after we confirm. Offers are not held, so the item goes to the first buyer who pays.'],
     tick:'I have read the guide',button:'Continue to shop',link:'Read the full guide'},
   show:{sold:true,reserved:true,auction:true,bid:true},
   steps:[
@@ -604,7 +604,7 @@ var CONFIG={
     ['Add the items you want to your cart.','Tap Add to cart on each item you like. Most pieces are one of a kind. If an item has more than one piece, choose how many you want, up to what we have in stock.'],
     ['Enter your details.','Open your cart, then type your name, contact number and complete address. Choose Facebook or Instagram and paste your profile link so we can find you.'],
     ['Create and save your order image.','Tap Create my order image, then save it to your phone.'],
-    ['Send the image to our Facebook page on Messenger.','Send it as soon as you can. Orders without the image cannot be accepted.'],
+    ['Send the image to our Facebook page on Messenger.','Send it as soon as you can. It helps us find your order faster, but your order is still recorded without it.'],
     ['Wait for our confirmation.','We will confirm availability, the shipping fee and your total.'],
     ['Pay by GCash.','Pay only after we confirm your order. We ship once your payment is received.'],
     ['#Bidding',''],
@@ -613,13 +613,13 @@ var CONFIG={
     ['Create and save your bid image.','Tap the button to create your bid image, then save it to your phone.'],
     ['Comment the image on the Facebook post of that item.','Post it under the photo of the item you are bidding on, so everyone can see the bids. A bid without the image will not be counted.'],
     ['Or send it on Messenger instead.','If you prefer not to comment in public, send the image to our page on Messenger as soon as you can. We will record your bid.'],
-    ['Wait for the result.','When the auction ends, the highest accepted bid wins and we will message you. Then pay by GCash.']
+    ['Wait for the result.','When the auction ends, the highest accepted bid wins. Check My orders, then message us on Facebook for payment and shipping.']
   ],
   notes:[
     'Free gift: when the other items in your cart reach the minimum shown, you can add 1 free gift to your order. It unlocks in your cart.',
     'Offers: items marked Make an offer have a guide price. Send your best offer, there is no timer. We review every offer, may accept more than one, and the item stays open until it is sold.',
     'Tip: save your details once in the account icon (Profile) so you do not have to type them again on every order.',
-    'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Orders and bids without the image are rejected.',
+    'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Bids without the image are rejected. For orders and offers, the image is recommended but not required.',
     'Choose Facebook or Instagram and paste your profile link (or type your username) exactly, so we can find you. Orders also need an active contact number. Bids do not need a phone number or address; we only ask the winner for those.',
     'Most items are one of a kind. When the stock is gone, it is gone.',
     'Items marked Reserved are on hold for another buyer and cannot be added to the cart.',
@@ -785,7 +785,7 @@ function acctDraw(){const a=$('#acct');if(!a||!a.classList.contains('on'))return
     h+=L.length?L.map(r=>{const d=r.at?new Date(r.at).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
       if(r.k==='o'){const its=(r.x.items||[]),sm=its.slice(0,2).map(t=>esc(t.t)+(t.q>1?' x '+t.q:'')).join(', ')+(its.length>2?' +'+(its.length-2)+' more':'');return'<div class="oi"><div class="r1"><span>Order '+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,sm,r.x.total?money(r.x.total):''].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}
       const it=byId(r.x.item),nm=it?[it.brand,it.title].filter(Boolean).join(' '):'Item '+r.x.item;return'<div class="oi"><div class="r1"><span>'+(String(r.no).indexOf('OFR-')===0?'Offer ':'Bid ')+esc(r.no)+'</span><span class="stb">'+esc(stTxt(r.no,r.at))+'</span></div><div class="r2">'+[d,esc(nm),money(r.x.amt)].filter(Boolean).join(' · ')+'</div>'+stepsH(r.no)+'</div>'}).join(''):'<p class="note2">No orders, bids or offers from this phone yet.</p>';
-    h+='<label>Have an order, bid or offer code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,#ddd)"><b>Cannot see your order?</b><label>Your name<input id="fnN" value="'+esc(cust.name||'')+'"></label><label>Phone number, or your Facebook / Instagram link<input id="fnC" value="'+esc(cust.phone||cust.acct||'')+'"></label><button type="button" class="btn sm" style="margin-top:8px" data-a="find">Find my orders</button></div><p class="note2">Reopen this page to check again. <span id="acChk"></span> Only the status is shown here. We will message you about payment and shipping after we accept an order.</p>'}
+    h+='<label>Have an order, bid or offer code? Add it here to check its status<input id="acCode" autocapitalize="characters"></label><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn sm" data-a="add">Check status</button>'+(L.length?'<button type="button" class="btn sm g" data-a="clr">Clear list</button>':'')+'</div><div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--bd,#ddd)"><b>Cannot see your order?</b><label>Your name<input id="fnN" value="'+esc(cust.name||'')+'"></label><label>Phone number, or your Facebook / Instagram link<input id="fnC" value="'+esc(cust.phone||cust.acct||'')+'"></label><button type="button" class="btn sm" style="margin-top:8px" data-a="find">Find my orders</button></div><p class="note2">Reopen this page to check again. <span id="acChk"></span> Only the status is shown here. After it says Accepted, please message us on Facebook for payment and shipping.</p>'}
   else{h+='<label>Name<input id="apN" value="'+esc(cust.name||'')+'" autocomplete="name"></label><label>Contact number<input id="apP" value="'+esc(cust.phone||'')+'" inputmode="tel" autocomplete="tel"></label><label>Where do you message us?<select id="apF"><option'+(cust.plat==='Instagram'?'':' selected')+'>Facebook</option><option'+(cust.plat==='Instagram'?' selected':'')+'>Instagram</option></select></label><label>Your Facebook or Instagram account<input id="apA" value="'+esc(cust.acct||'')+'"></label><label>Complete address<textarea id="apD" rows="3">'+esc(cust.addr||'')+'</textarea></label><div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn sm" data-a="save">Save details</button><button type="button" class="btn sm g" data-a="wipe">Clear saved details</button></div><p class="note2">Saved only on this phone. It fills in your next order for you.</p>'}
   $('#acctPn').innerHTML=h}
 function paintClosed(){let b=document.getElementById('closedBar');if(!b){b=document.createElement('div');b.id='closedBar';b.setAttribute('role','status');b.style.cssText='background:#b91c1c;color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));text-align:center;font-weight:600;font-size:14px;line-height:1.4';document.body.insertBefore(b,document.body.firstChild)}
@@ -1055,7 +1055,7 @@ function bidDraw(g,o,W,H,img){
   g.fillStyle='#fff';g.fillRect(0,0,W,H||5000);g.strokeStyle='#d4d4d8';g.lineWidth=2;g.beginPath();g.moveTo(P,132);g.lineTo(W-P,132);g.stroke();
   g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#18181b';
   let sz=36;font(700,sz);while(g.measureText(o.store).width>W-2*P-280&&sz>20){sz-=2;font(700,sz)}
-  g.fillText(o.store,P,64);font(500,20);g.fillStyle='#52525b';g.fillText('BID FORM',P,102);
+  g.fillText(o.store,P,64);font(500,20);g.fillStyle='#52525b';g.fillText(o.kind==='offer'?'OFFER FORM':'BID FORM',P,102);
   g.textAlign='right';font(700,22);g.fillStyle='#18181b';g.fillText(o.no,W-P,64);font(500,19);g.fillStyle='#52525b';g.fillText(o.made,W-P,102);g.textAlign='left';
   let y=176;
   const lab=t=>{font(700,16);g.fillStyle='#27272a';g.fillText(t,P,y);y+=16};
@@ -1067,12 +1067,12 @@ function bidDraw(g,o,W,H,img){
   font(700,26);g.fillStyle='#15201f';wrap(o.title,W-2*P-ix).forEach(t=>{g.fillText(t,P+ix,ty);ty+=32});
   font(500,18);g.fillStyle='#6b7a78';g.fillText(o.meta,P+ix,ty+4);ty+=34;
   y=Math.max(img?top+256:0,ty)+16;rule();
-  lab('YOUR BID');y+=52;font(800,56);g.fillStyle='#27272a';g.fillText(fmt(o.amt),P,y);y+=34;
-  font(500,19);g.fillStyle='#6b7a78';g.fillText(o.hi>0?'Highest bid when you made this: '+fmt(o.hi)+'  ·  each bid goes up '+fmt(o.inc):(o.sb>0?'Starting bid '+fmt(o.sb)+'  ·  no bids yet when you made this':'No bids yet when you made this'),P,y);y+=34;
-  g.strokeStyle='#a1a1aa';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,146);g.fillStyle='#27272a';font(700,16);g.fillText('BIDDING ENDS',P+22,y+34);font(700,26);g.fillText(o.ends,P+22,y+66);
-  font(500,18);g.fillText('Time left when this image was made:',P+22,y+94);font(800,30);g.fillText(o.left,P+22,y+124);y+=146+34;
-  rule();lab('BIDDER');y+=18;field('Name',o.name);field(o.pl||'Account',o.tel);y+=14;
-  font(500,18);const note=wrap(o.saved?'Our team will review your bid first. Please send this image to our official Facebook page before bidding ends as proof of your bid. Your bid counts, and shows as the highest bid, only after we accept it. Your address is only asked from the winner.':'Please send this image to our official Facebook page before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.',W-2*P-40);
+  lab(o.kind==='offer'?'YOUR OFFER':'YOUR BID');y+=52;font(800,56);g.fillStyle='#27272a';g.fillText(fmt(o.amt),P,y);y+=34;
+  font(500,19);g.fillStyle='#6b7a78';g.fillText(o.kind==='offer'?('Guide price '+fmt(o.g)+'  ·  no timer, the item stays open until it is sold'):o.hi>0?'Highest bid when you made this: '+fmt(o.hi)+'  ·  each bid goes up '+fmt(o.inc):(o.sb>0?'Starting bid '+fmt(o.sb)+'  ·  no bids yet when you made this':'No bids yet when you made this'),P,y);y+=34;
+  if(o.kind!=='offer'){g.strokeStyle='#a1a1aa';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,146);g.fillStyle='#27272a';font(700,16);g.fillText('BIDDING ENDS',P+22,y+34);font(700,26);g.fillText(o.ends,P+22,y+66);
+  font(500,18);g.fillText('Time left when this image was made:',P+22,y+94);font(800,30);g.fillText(o.left,P+22,y+124);y+=146+34;}
+  rule();lab(o.kind==='offer'?'BUYER':'BIDDER');y+=18;field('Name',o.name);field(o.pl||'Account',o.tel);y+=14;
+  font(500,18);const note=wrap(o.kind==='offer'?'Our team reviews every offer. Sending this image to our official Facebook page is optional, but it helps us find your offer faster. An offer is not a purchase. It counts only after we accept it. We may accept more than one offer, so the item goes to the first buyer who pays.':o.saved?'Our team will review your bid first. Please send this image to our official Facebook page before bidding ends as proof of your bid. Your bid counts, and shows as the highest bid, only after we accept it. Your address is only asked from the winner.':'Please send this image to our official Facebook page before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.',W-2*P-40);
   const bh=note.length*26+36;g.strokeStyle='#d4d4d8';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,bh);g.fillStyle='#15201f';font(500,18);note.forEach((t,k)=>g.fillText(t,P+20,y+30+k*26));
   return y+bh+P}
 async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we cannot take bids.');return}
@@ -1119,17 +1119,32 @@ function offBox(i){if(stOf(i)!=='offer')return'';const o=i.off||{},g=+o.g||+i.pr
   return'<div class="aucbox offbox"><b>Open to offers</b><div style="margin-top:6px"><div class="mut">Guide price</div><div class="hb">'+money(g)+'</div></div>'+(hiOffOn(i)?'<div style="margin-top:8px"><div class="mut">Highest offer so far</div><div class="hb">'+money(o.hi)+'</div></div>':'')+offList(i)+myOffersHTML(i)+'<div class="mut" style="margin-top:8px">No timer. Send your best offer any time. The item stays available until it is sold.</div></div>'}
 function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Math.round(x/5)*5),opts=[[g,'Guide price'],[r5(g*.9),'10% off'],[r5(g*.8),'20% off']];
   if(CLOSED)return'<div class="order"><h3>Offers are paused</h3><p class="note" style="margin:6px 0 0">'+esc(CLOSEDMSG||'The shop is closed right now. Please check back soon.')+'</p></div>';
-  return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>. Our team reviews every offer.</span></div><div><b>3</b><span>We message you if it is accepted.</span></div></div>'+
+  return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>, then save the image and send it to our Facebook page if you can. Our team reviews every offer.</span></div><div><b>3</b><span>Check My orders. If it says Accepted, please message us on Facebook.</span></div></div>'+
    '<div class="cta">'+opts.map((x,k)=>'<button type="button" class="btn'+(k?' g':'')+'" data-ok="'+x[0]+'">'+money(x[0])+' <small style="opacity:.7">'+x[1]+'</small></button>').join('')+'</div>'+
    '<div class="form"><label for="oAmt">Your offer ('+esc(CUR)+')</label><input id="oAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="'+g+'">'+
    '<label for="oName">Full name</label><input id="oName" autocomplete="name">'+
    '<label id="oPlatL">Your social account (so we can find you)</label><div class="seg" id="oPlat" role="radiogroup" aria-labelledby="oPlatL"><button type="button" role="radio" aria-checked="true" data-p="fb">Facebook</button><button type="button" role="radio" aria-checked="false" data-p="ig">Instagram</button></div><input id="oTel" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Facebook or Instagram link or username" style="margin-top:8px"><p class="hint" id="oTelH"></p>'+
    '<input id="oWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
    '<p class="er" id="oErr" role="alert"></p><div class="cta"><button type="button" class="btn" id="oMk">'+(ordersOn()?'Send my offer':'Offers need our live shop')+'</button></div></div>'+
-   '<div id="oDone" style="display:none" class="warnbox"></div>'+
+   '<div id="oDone" style="display:none" class="warnbox"></div>'+'<div id="oSlip" style="display:none"><p style="margin:10px 0 6px;font-weight:700">Optional but recommended: save this image and send it to our official Facebook page so we can find your offer faster.</p><img id="oImg" alt="Your offer image"><div class="cta"><a class="btn" id="oSave" download="offer.png">Save image</a><button type="button" class="btn g" id="oShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p></div>'+
    '<p class="note" style="margin:10px 0 0"><b>Please note:</b> an offer is not a purchase. It counts, and shows in the list above, only after our team accepts it. We may accept more than one offer. The item stays open until it is sold.</p></div>'}
 function fillOff(){if(!$('#oName'))return;const c=(typeof cust==='object'&&cust)||{};$('#oName').value=c.name||'';$('#oTel').value=c.acct||'';setPlat('oPlat',c.plat)}
 function refreshOff(){if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='offer')return;cur=i;const e=document.querySelector('.offbox');if(e)e.outerHTML=offBox(i)}
+let offURL=null;
+async function offImg(i,amt,nm,pf,ac,no){try{
+  const n=Date.now(),d=new Date(n),p2=x=>String(x).padStart(2,'0'),ymd=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  const o={kind:'offer',store:STORE,cur:CUR,name:nm,pl:PL[pf],tel:shortAcct(ac.url),amt:amt,g:+((i.off||{}).g)||+i.price||0,brand:i.brand||'',title:i.title||'',meta:[i.size&&'Size '+i.size,'Item code '+i.id,(i.w&&i.l)?i.w+' × '+i.l+' in':''].filter(Boolean).join(' · '),saved:true,made:ymd+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds()),no:no};
+  try{await document.fonts.load('700 20px "DM Sans"');await document.fonts.load('500 20px "DM Sans"')}catch(e){}
+  let img=null;try{img=await loadImg(photoURL((i.photos&&i.photos[0])||i.thumb))}catch(e){}
+  const W=900,S=2,build=im=>{const cv=document.createElement('canvas'),H=bidDraw(cv.getContext('2d'),o,W,0,im);cv.width=W*S;cv.height=H*S;const g=cv.getContext('2d');g.scale(S,S);bidDraw(g,o,W,H,im);return cv};
+  const toBlob=cv=>new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')}catch(e){rej(e)}});
+  let bl;try{bl=await toBlob(build(img))}catch(e){bl=await toBlob(build(null))}
+  if(offURL)URL.revokeObjectURL(offURL);offURL=URL.createObjectURL(bl);
+  const f=new File([bl],'offer-'+no+'.png',{type:'image/png'}),im=$('#oImg'),sv=$('#oSave'),sh=$('#oShare');if(!im)return;
+  im.src=offURL;sv.href=offURL;sv.download='offer-'+no+'.png';
+  sh.style.display=(navigator.canShare&&navigator.canShare({files:[f]}))?'':'none';sh.onclick=()=>navigator.share({files:[f],title:'My offer '+no}).catch(()=>{});
+  $('#oSlip').style.display='';
+}catch(e){}}
 async function makeOffer(){if(CLOSED){toast('The shop is closed right now, so we cannot take offers.');return}
   const i=cur&&byId(cur.id),er=$('#oErr');if(!i||stOf(i)!=='offer'){toast('This item is no longer open to offers.');return}
   const amt=Math.round(+$('#oAmt').value),nm=$('#oName').value.trim(),tl=$('#oTel').value.trim(),pf=platOf('oPlat'),ac=normAcct(pf,tl);
@@ -1140,8 +1155,9 @@ async function makeOffer(){if(CLOSED){toast('The shop is closed right now, so we
   const r=await sendOrder({type:'offer',name:nm,plat:pf,acct:tl,item:i.id,amt:amt},'oWeb');
   if(!r.ok){const m=ordFail(r);er.style.display='block';er.textContent=m;btn.disabled=false;btn.textContent='Send my offer';return}
   myBids.push({no:r.no,item:String(i.id),amt:amt,at:Date.now(),k:'o'});saveMy();btn.textContent='Offer sent ✓';
-  const dn=$('#oDone');dn.style.display='';dn.innerHTML='<b>Offer received: '+esc(r.no)+'</b><br>Our team will review it and message you on '+(pf==='ig'?'Instagram':'Facebook')+'. You can check the status in My account.'+(FB?'<div class="cta"><a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a></div>':'');
+  const dn=$('#oDone');dn.style.display='';dn.innerHTML='<b>Offer received: '+esc(r.no)+'</b><br>Our team will review it. You can check the status in My account. Once it says Accepted, please message us on Facebook. We have recorded your offer. You can also save the image below and send it to our Facebook page. It helps us find your offer faster.'+(FB?'<div class="cta"><a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a></div>':'');
   try{dn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  offImg(i,amt,nm,pf,ac,r.no);
   setTimeout(()=>loadLive(true),800);setTimeout(loadMyBids,1500);setTimeout(()=>{btn.disabled=false;btn.textContent='Send my offer'},4000)}
 $('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-ok]');if(q){$('#oAmt').value=q.dataset.ok;$('#oName').scrollIntoView({behavior:'smooth',block:'center'});return}if(e.target.closest('#oMk'))makeOffer()});
 function giftBoxH(){const G=items.filter(i=>stOf(i)==='give');if(!G.length)return'';const mx=giftMax(),have=giftN(),sub=paidSub(),pct=GIVE>0?Math.min(100,Math.round(sub/GIVE*100)):(hasPaid()?100:0),bar='<div class="gbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>';
@@ -1241,7 +1257,7 @@ function slipDraw(g,o,W,H){
   rule();
   const tr=(l,v,big)=>{font(big?700:500,big?30:20);g.fillStyle=big?'#18181b':'#15201f';g.fillText(l,P,y);g.textAlign='right';g.fillText(v,W-P,y);g.textAlign='left';y+=big?0:34};
   tr('Items total',fmt(o.total));tr('Shipping','To be confirmed');y+=8;tr('TOTAL',fmt(o.total),1);y+=36;
-  font(500,18);const note=wrap(o.saved?'Our team will review your order first. Please send this image to our official Facebook page as proof that you ordered. Your order is confirmed only after we accept it, then we will message you the shipping fee and payment details.':'Please send this image to our official Facebook page or Instagram to place your order. Our team will confirm availability, the shipping fee and payment with you.',W-2*P-40);
+  font(500,18);const note=wrap(o.saved?'Our team will review your order first. Sending this image to our official Facebook page is optional, but it helps us find your order faster. Your order is confirmed only after we accept it, then please message us on Facebook for the shipping fee and payment details.':'Please send this image to our official Facebook page or Instagram to place your order. Our team will confirm availability, the shipping fee and payment with you.',W-2*P-40);
   const bh=note.length*26+36;g.strokeStyle='#d4d4d8';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,bh);g.fillStyle='#15201f';font(500,18);note.forEach((t,k)=>g.fillText(t,P+20,y+30+k*26));
   return y+bh+P}
 async function makeSlip(){if(CLOSED){toast('The shop is closed right now, so we cannot take orders.');return}
@@ -1264,7 +1280,7 @@ async function makeSlip(){if(CLOSED){toast('The shop is closed right now, so we 
     myOrds.push({no:r.no,at:Date.now(),total:+o.total||0,items:L2.map(x=>({t:[x.i.brand,x.i.title].filter(Boolean).join(' ').slice(0,60),q:x.q}))});saveOrds();setTimeout(loadMyBids,1500);
     btn.textContent='Order sent ✓';
     $('#slipH').textContent='Order received: '+o.no;
-    $('#slipTx').textContent='Our team will review your order first. Please save this image and send it to our official Facebook page as proof that you ordered. Your order is confirmed only after we accept it. We will then message you the shipping fee and payment details.';
+    $('#slipTx').textContent='Our team will review your order first. You can also save this image and send it to our official Facebook page. It helps us find your order faster. Your order is confirmed only after we accept it. Then please message us on Facebook for the shipping fee and payment details.';
   }else{$('#slipH').textContent='Your order image is ready'}
   try{await document.fonts.load('700 20px "DM Sans"');await document.fonts.load('500 20px "DM Sans"')}catch(e){}
   const W=900,S=2,cv=document.createElement('canvas'),H=slipDraw(cv.getContext('2d'),o,W);

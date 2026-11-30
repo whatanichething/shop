@@ -589,7 +589,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbz2WO6hQpDA7nh-q5vGj4I7MNMqdXQfIys-AmrkhXv3ZAzwK6cG8veLBYilK37961fx/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbx0SPrg046d2sFX9vUVfsuluohafZnYSZG3HYEkRzUq5z8IqghZnTxeT9mu77IZ1dZg/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'Our Shop',
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
@@ -616,7 +616,7 @@ var CONFIG={
     ['Wait for the result.','When the auction ends, the highest accepted bid wins. Check My orders, then message us on Facebook for payment and shipping.']
   ],
   notes:[
-    'Free gift: when the other items in your cart reach the minimum shown, you can add 1 free gift to your order. It unlocks in your cart.',
+    'Free gift: when the other items in your cart reach the minimum shown, you can add 1 free gift to your order. It unlocks in your cart. Free gifts are offered only sometimes and only while stock lasts, so please do not count on one. Only items in your cart count, so bids and offers do not count toward the minimum.',
     'Offers: items marked Make an offer have a guide price. Send your best offer, there is no timer. We review every offer, may accept more than one, and the item stays open until it is sold.',
     'Tip: save your details once in the account icon (Profile) so you do not have to type them again on every order.',
     'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Bids without the image are rejected. For orders and offers, the image is recommended but not required.',
@@ -774,7 +774,7 @@ let acctTab='o';
 function stTxt(no,at){const s=myStat[no];if(!s)return Date.now()-(+at||0)>2*864e5?'Closed':'Checking…';if(s.ob)return'Outbid';return s.s==='Pending'?'Waiting for review':s.s==='Accepted'?(s.dl==='To ship'?'To ship':s.dl==='Shipped'?'On the way':s.dl==='Delivered'?'Delivered':'Accepted'):s.s==='Denied'?'Denied':String(s.s||'')}
 let lastChk=0;
 function stepsH(no){const s=myStat[no];if(!s)return'';if(s.s==='Denied')return'<div class="st5 no">Not accepted</div>';
-  return s.s==='Accepted'?'<div class="note2">Accepted! '+(/^OFR-/.test(no)?'We may accept other offers too, so the item goes to the first buyer who pays. ':'')+'For payment, shipping and any questions, please message us on '+(FB?'<a href="'+esc(FB)+'" target="_blank" rel="noopener">Facebook</a>':'Facebook')+'.</div>':''}
+  return s.s==='Accepted'?'<div class="note2">Accepted! '+(/^OFR-/.test(no)?'We may accept other offers too, so the item goes to the first buyer who pays. ':'')+'For payment, shipping and any questions, please message us on '+(FB?'<a href="'+esc(FB)+'" target="_blank" rel="noopener">Facebook</a>':'Facebook')+'.</div>'+(FB?'<a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener" href="'+esc(msUrl())+'" data-a="msg" data-no="'+esc(no)+'">Message us on Facebook</a>':''):''}
 
 function acctOpen(){acctTab='o';$('#acct').classList.add('on');document.body.style.overflow='hidden';acctDraw();badgeDraw();loadMyBids()}
 function acctClose(){$('#acct').classList.remove('on');if(!$('#sheet').classList.contains('on'))document.body.style.overflow=''}
@@ -818,7 +818,8 @@ function showPage(p){
   $$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
   if(curPage!==p){try{window.scrollTo(0,0)}catch(e){}}curPage=p;if(p==='cart')paintCart();paintBar();
 }
-function paintBar(){const b=document.getElementById('cartBar');if(!b)return;const c=window.cartSum||{pcs:0,tot:0},on=c.pcs>0&&curPage!=='cart';b.style.display=on?'':'none';document.body.classList.toggle('hasbar',on);if(on)b.innerHTML='<span class="cn"><i class="cb2">'+c.pcs+'</i>View cart · '+c.pcs+(c.pcs>1?' items':' item')+'</span><b>'+money(c.tot)+' ›</b>'}
+function paintBar(){const b=document.getElementById('cartBar');if(!b)return;const c=window.cartSum||{pcs:0,tot:0},on=c.pcs>0&&curPage!=='cart';b.style.display=on?'':'none';document.body.classList.toggle('hasbar',on);let gp='';if(on){const ga=items.some(i=>isGift(i)&&canBuy(i)),ps=paidSub();if(ga&&ps>0)gp='<small style="display:block;font-weight:600;opacity:.8;font-size:12px">'+(giftMax()>0?'Free gift unlocked, while available':'Add '+money(Math.max(0,GIVE-ps))+' more to unlock a free gift, while available')+'</small>'}
+  if(on)b.innerHTML='<span class="cn"><i class="cb2">'+c.pcs+'</i><span>View cart · '+c.pcs+(c.pcs>1?' items':' item')+gp+'</span></span><b>'+money(c.tot)+' ›</b>'}
 
 /* ---------- filters + list ---------- */
 const F={q:'',cat:'',size:'',sort:'new',stock:'',saved:false,auc:false,gift:false};
@@ -887,7 +888,7 @@ $('#acctPn').addEventListener('click',e=>{const t=e.target.closest('[data-a]');i
   if(a==='x')acctClose();else if(a==='o'||a==='p'){acctTab=a;acctDraw()}
   else if(a==='save'){cust={name:$('#apN').value.trim(),phone:$('#apP').value.trim(),plat:$('#apF').value,acct:$('#apA').value.trim(),addr:$('#apD').value.trim()};try{localStorage.setItem(UK,JSON.stringify(cust))}catch(x){}toast('Details saved on this phone')}
   else if(a==='wipe'){cust={};try{localStorage.removeItem(UK)}catch(x){}acctDraw();toast('Saved details cleared')}
-  else if(a==='find')findMine();else if(a==='clr'){myOrds=[];myBids=[];saveOrds();saveMy();acctDraw()}
+  else if(a==='msg')msgCopy(t.dataset.no);else if(a==='find')findMine();else if(a==='clr'){myOrds=[];myBids=[];saveOrds();saveMy();acctDraw()}
   else if(a==='add'){const v=String($('#acCode').value||'').trim().toUpperCase();if(!/^(ORD|BID|OFR)-[0-9A-Z-]{4,30}$/.test(v)){toast('That code does not look right');return}if(myOrds.some(x=>x.no===v)||myBids.some(x=>x.no===v)){toast('Already in your list');return}if(v.indexOf('BID-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now()});else if(v.indexOf('OFR-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now(),k:'o'});else myOrds.push({no:v,at:Date.now(),total:0,items:[]});saveOrds();saveMy();acctDraw();loadMyBids()}});
 $('#tgLite').onclick=()=>{LITE=!LITE;try{localStorage.setItem('shop-lite',LITE?'1':'0')}catch(e){}sync();paintSite();toast(LITE?'Lite mode on. Photos load only when you ask.':'Lite mode off.')};
 $('#moreSoldBtn').onclick=()=>{SOLDN+=40;drawGrid()};
@@ -907,7 +908,7 @@ function openItem(id,push){
   const name=[i.brand,i.title].filter(Boolean).join(' ');
   const flaw=i.issue&&i.issue!=='None'?esc(i.issue):'';
   $('#shPn').innerHTML=
-   '<div class="sh-top"><span>Item code <b>'+esc(i.id)+'</b></span><button type="button" class="x" id="shX" aria-label="Close">✕</button></div>'+
+   '<div class="sh-top"><span>Item code <b>'+esc(i.id)+'</b></span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="btn sm g" id="shShare">Share</button><button type="button" class="x" id="shX" aria-label="Close">✕</button></span></div>'+
    '<div class="body"><div class="gal"><div class="car"><div class="cs" id="cs">'+(ph.length?ph.map((p,k)=>'<img'+(k?' loading="lazy"':'')+ia(p,LITE?640:1000)+' alt="'+esc(i.title)+' photo '+(k+1)+'" data-k="'+k+'">').join(''):'<div class="none">No photo yet</div>')+'</div>'+
      (ph.length>1?'<span class="cn" id="cn">1 / '+ph.length+'</span><button type="button" class="nv l" id="cl" aria-label="Previous photo">‹</button><button type="button" class="nv r" id="cr" aria-label="Next photo">›</button>':'')+
      (ph.length?'<button type="button" class="xb" id="xb" aria-label="View full size"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>':'')+'</div>'+
@@ -1130,6 +1131,14 @@ function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Mat
    '<p class="note" style="margin:10px 0 0"><b>Please note:</b> an offer is not a purchase. It counts, and shows in the list above, only after our team accepts it. We may accept more than one offer. The item stays open until it is sold.</p></div>'}
 function fillOff(){if(!$('#oName'))return;const c=(typeof cust==='object'&&cust)||{};$('#oName').value=c.name||'';$('#oTel').value=c.acct||'';setPlat('oPlat',c.plat)}
 function refreshOff(){if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='offer')return;cur=i;const e=document.querySelector('.offbox');if(e)e.outerHTML=offBox(i)}
+/* message us: opens Messenger and copies a ready message to paste */
+function msUrl(){const f=String(FB||'');let m=f.match(/[?&]id=(\d+)/);if(m)return 'https://m.me/'+m[1];m=f.match(/facebook\.com\/(?:p\/)?([^\/?#]+)/i);return m&&!/^(profile\.php|pages|people)$/i.test(m[1])?'https://m.me/'+m[1]:f}
+function msgCopy(no){const k=/^BID-/.test(no)?'bid':/^OFR-/.test(no)?'offer':'order',tx='Hi! My '+k+' '+no+' is Accepted. Can you send me the payment and shipping details?';
+  try{navigator.clipboard.writeText(tx).then(()=>toast('Message copied. Paste it in Messenger.',4000),()=>toast('Please tell us your code '+no,4000))}catch(e){toast('Please tell us your code '+no,4000)}}
+/* share an item link */
+function shareItem(){if(!cur)return;const u=location.href.split('#')[0]+'#item-'+encodeURIComponent(cur.id),nm=[cur.brand,cur.title].filter(Boolean).join(' ');
+  if(navigator.share)navigator.share({title:nm,text:nm+' ('+cur.id+')',url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u,6000))}catch(e){toast(u,6000)}}}
+document.getElementById('shPn').addEventListener('click',e=>{if(e.target.closest('#shShare'))shareItem()});
 let offURL=null;
 async function offImg(i,amt,nm,pf,ac,no){try{
   const n=Date.now(),d=new Date(n),p2=x=>String(x).padStart(2,'0'),ymd=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());

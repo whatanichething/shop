@@ -589,7 +589,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbyJeIa-Zrtwx8QRwvVLzlovd5FPZ8Kt1c_msTqH4Q9KEKG40h6HSQuM78WxyxNfiyU/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbyg9ZOvHXGgJVa4IIsNmfIWN-NrwjJm3MvGZ87aFVQ66_2nemSaRYJDkPxTI93UdjQ/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'Our Shop',
   tagline:'Preloved finds, one of a kind',
   currency:'₱',
@@ -621,7 +621,7 @@ var CONFIG={
     'Tip: save your details once in the account icon (Profile) so you do not have to type them again on every order.',
     'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Bids without the image are rejected. For orders and offers, the image is recommended but not required.',
     'Choose Facebook or Instagram and paste your profile link (or type your username) exactly, so we can find you. Orders also need an active contact number. Bids do not need a phone number or address; we only ask the winner for those.',
-    'Most items are one of a kind. When the stock is gone, it is gone.',
+    'Most items are one of a kind. When the stock is gone, it is gone.\nWidth is pit to pit, laid flat. Length is from the top of the shoulder to the hem.',
     'Items marked Reserved are on hold for another buyer and cannot be added to the cart.',
     'The total does not include shipping. We will confirm the shipping fee after you send your order.',
     'Pay by GCash only after we confirm your order.',
@@ -870,7 +870,7 @@ function drawGrid(){ paintDash();paintGiftBan();
     return '<div class="card'+(stOf(i)==='reserved'?' res':stOf(i)==='sold'?' sold':'')+'"><button type="button" class="open" data-id="'+esc(i.id)+'" aria-label="View '+esc([i.brand,i.title].filter(Boolean).join(' '))+', '+ptText(i)+'"><div class="ph">'+(im&&!LITE?'<img loading="lazy"'+ia(im,stOf(i)==='sold'?240:380)+' alt="">':'<div class="none">'+(im?'Photo hidden to save data':'No photo')+'</div>')+
       '<div class="bd">'+badgeH(i)+'</div>'+
       (n>1?'<span class="np">'+n+' photos</span>':'')+'<span class="pt">'+ptText(i)+'</span></div>'+
-      '<div class="ci"><div class="br">'+esc(i.brand||'')+'</div><div class="ti">'+esc(i.title)+'</div><div class="mt">'+esc([i.size&&'Size '+i.size,(i.w&&i.l)?i.w+' × '+i.l+' in':'',i.condition].filter(Boolean).join(' · '))+'</div></div></button>'+
+      '<div class="ci"><div class="br">'+esc(i.brand||'')+'</div><div class="ti">'+esc(i.title)+'</div><div class="mt">'+esc([i.size&&'Size '+i.size,(i.w&&i.l)?i.w+' × '+i.l+' in':'',i.condition,i.cr&&'Color '+i.cr].filter(Boolean).join(' · '))+'</div></div></button>'+
       '<button type="button" class="heart" data-h="'+esc(i.id)+'" aria-pressed="'+sv+'" aria-label="'+(sv?'Remove from saved':'Save item')+'">'+heartSVG+'</button>'+addBtn(i)+'</div>'}).join('');
 }
 function sync(){drawChips();drawGrid();$('#tgSaved').setAttribute('aria-pressed',F.saved);document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stock===F.stock));$('#tgLite').setAttribute('aria-pressed',LITE)}
@@ -915,7 +915,7 @@ function openItem(id,push){
      (ph.length>1?'<div class="thumbs" id="th">'+ph.map((p,k)=>'<img loading="lazy"'+ia(p,160)+' data-k="'+k+'" class="'+(k?'':'on')+'" alt="">').join('')+'</div>':'')+(phAll.length>ph.length?'<button type="button" class="btn" data-litemore="'+esc(i.id)+'" style="margin:10px 0;width:100%">Load all '+phAll.length+' photos</button>':'')+'</div>'+
    '<div class="det"><h2>'+esc(name)+'</h2><div class="pr"><span class="big"'+''+'>'+ptText(i,1)+'</span><span class="st '+stCls(i)+'">'+stLabel(i)+'</span></div>'+
    (flaw?'<div class="flaw"><b>Flaws:</b> '+flaw+'</div>':'')+
-   '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
+   '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Color',esc(i.cr||''))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
    aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i);
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#shPn').scrollTop=0;
   if(push!==false)setHash('item-'+encodeURIComponent(i.id));

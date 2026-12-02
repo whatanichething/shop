@@ -480,6 +480,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
     </div>
     <div class="cnt"><span id="count"></span><button type="button" id="clear" style="display:none">Clear filters</button></div>
     <div class="grid" id="grid"></div>
+    <div id="moreItems" style="display:none;text-align:center;margin:18px 0"><button type="button" class="btn" id="moreItemsBtn"></button></div>
     <div id="moreSold" style="display:none;text-align:center;margin:18px 0"><button type="button" class="btn" id="moreSoldBtn"></button></div>
     <div class="empty" id="empty" style="display:none"><b>Nothing here yet</b><span id="emptyTx">No items match. Try another search or category.</span></div>
   </section>
@@ -825,10 +826,11 @@ function paintBar(){const b=document.getElementById('cartBar');if(!b)return;cons
 const F={q:'',cat:'',size:'',sort:'new',stock:'',saved:false,auc:false,gift:false};
 /* Lite mode: no grid photos, one photo per item until the buyer asks for more. Starts on for Data Saver or 2G. */
 let LITE=false;try{const v=localStorage.getItem('shop-lite'),cn=navigator.connection||{};LITE=v==='1'||(v===null&&(!!cn.saveData||/^(slow-2g|2g)$/.test(cn.effectiveType||'')))}catch(e){}
-const LITE_OPEN={};let SOLDN=40;
+const LITE_OPEN={};let SOLDN=40,AVN=40,lastSig='';
 const aucKey=i=>i.auc?String(i.auc.id||('e'+i.auc.e)):'';
 const AUCSORT=(a,b)=>stOf(a)==='auction'&&stOf(b)==='auction'?((a.auc&&a.auc.e||0)-(b.auc&&b.auc.e||0)):0;
 const SOLDSORT=(a,b)=>stOf(a)==='sold'&&stOf(b)==='sold'&&F.sort==='new'?String(b.sd||'').localeCompare(String(a.sd||'')):0;
+function moreItems(n){const m=$('#moreItems');if(!m)return;if(n>AVN){m.style.display='';$('#moreItemsBtn').textContent='Show '+Math.min(40,n-AVN)+' more ('+(n-AVN)+' left)'}else m.style.display='none'}
 function moreSold(n){const m=$('#moreSold');if(!m)return;if(n>SOLDN){m.style.display='';$('#moreSoldBtn').textContent='Show more sold items ('+(n-SOLDN)+' more)'}else m.style.display='none'}
 let cats=[],sizes=[];
 function paintFilters(){
@@ -864,7 +866,8 @@ function drawGrid(){ paintDash();paintGiftBan();
   $('#empty').style.display=r.length?'none':'block';
   $('#empty b').textContent=liveState==='loading'?'Loading items':liveState==='fail'?'Could not load items':'Nothing here yet';
   $('#emptyTx').textContent=liveState==='loading'?'Getting the latest items. One moment.':liveState==='fail'?'Please check your internet connection and refresh the page.':F.saved&&!saved.length?'Tap the heart on an item to save it here.':(items.length?'No items match. Try another search or category.':'No items yet. Please check back soon.');
-  const sdl=r.filter(i=>stOf(i)==='sold'),shown=r.filter(i=>stOf(i)!=='sold').concat(sdl.slice(0,SOLDN));moreSold(sdl.length);
+  const sig=[F.q,F.cat,F.size,F.stock,F.saved,F.auc,F.gift,F.sort].join('|');if(sig!==lastSig){AVN=40;lastSig=sig}
+  const live=r.filter(i=>stOf(i)!=='sold'),sdl=r.filter(i=>stOf(i)==='sold'),allLive=live.length<=AVN,shown=live.slice(0,AVN).concat(allLive?sdl.slice(0,SOLDN):[]);moreSold(allLive?sdl.length:0);moreItems(live.length);
   $('#grid').innerHTML=shown.map(i=>{
     const n=(i.photos||[]).length,im=i.thumb||(i.photos&&i.photos[0])||'',sv=isSaved(i.id);
     return '<div class="card'+(stOf(i)==='reserved'?' res':stOf(i)==='sold'?' sold':'')+'"><button type="button" class="open" data-id="'+esc(i.id)+'" aria-label="View '+esc([i.brand,i.title].filter(Boolean).join(' '))+', '+ptText(i)+'"><div class="ph">'+(im&&!LITE?'<img loading="lazy"'+ia(im,stOf(i)==='sold'?240:380)+' alt="">':'<div class="none">'+(im?'Photo hidden to save data':'No photo')+'</div>')+
@@ -891,7 +894,7 @@ $('#acctPn').addEventListener('click',e=>{const t=e.target.closest('[data-a]');i
   else if(a==='msg')msgCopy(t.dataset.no);else if(a==='find')findMine();else if(a==='clr'){myOrds=[];myBids=[];saveOrds();saveMy();acctDraw()}
   else if(a==='add'){const v=String($('#acCode').value||'').trim().toUpperCase();if(!/^(ORD|BID|OFR)-[0-9A-Z-]{4,30}$/.test(v)){toast('That code does not look right');return}if(myOrds.some(x=>x.no===v)||myBids.some(x=>x.no===v)){toast('Already in your list');return}if(v.indexOf('BID-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now()});else if(v.indexOf('OFR-')===0)myBids.push({no:v,item:'',amt:0,at:Date.now(),k:'o'});else myOrds.push({no:v,at:Date.now(),total:0,items:[]});saveOrds();saveMy();acctDraw();loadMyBids()}});
 $('#tgLite').onclick=()=>{LITE=!LITE;try{localStorage.setItem('shop-lite',LITE?'1':'0')}catch(e){}sync();paintSite();toast(LITE?'Lite mode on. Photos load only when you ask.':'Lite mode off.')};
-$('#moreSoldBtn').onclick=()=>{SOLDN+=40;drawGrid()};
+$('#moreSoldBtn').onclick=()=>{SOLDN+=40;drawGrid()};$('#moreItemsBtn').onclick=()=>{AVN+=40;drawGrid()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-litemore]');if(b){LITE_OPEN[b.dataset.litemore]=1;openItem(b.dataset.litemore,false)}const ao=e.target.closest('[data-also]');if(ao)openItem(ao.dataset.also)});
 $('#clear').onclick=()=>{Object.assign(F,{q:'',cat:'',size:'',stock:'',saved:false,auc:false,gift:false});$('#q').value='';$('#size').value='';sync()};
 $('#grid').addEventListener('click',e=>{
@@ -908,7 +911,7 @@ function openItem(id,push){
   const name=[i.brand,i.title].filter(Boolean).join(' ');
   const flaw=i.issue&&i.issue!=='None'?esc(i.issue):'';
   $('#shPn').innerHTML=
-   '<div class="sh-top"><span>Item code <b>'+esc(i.id)+'</b></span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="btn sm g" id="shShare">Share</button><button type="button" class="x" id="shX" aria-label="Close">✕</button></span></div>'+
+   '<div class="sh-top"><span>Item code <b>'+esc(i.id)+'</b></span><span style="display:flex;gap:8px;align-items:center">'+(push===false&&window._landed!==false?'<button type="button" class="btn sm" id="shHome">Shop</button>':'')+'<button type="button" class="btn sm g" id="shShare">Share</button><button type="button" class="x" id="shX" aria-label="Close">✕</button></span></div>'+
    '<div class="body"><div class="gal"><div class="car"><div class="cs" id="cs">'+(ph.length?ph.map((p,k)=>'<img'+(k?' loading="lazy"':'')+ia(p,LITE?640:1000)+' alt="'+esc(i.title)+' photo '+(k+1)+'" data-k="'+k+'">').join(''):'<div class="none">No photo yet</div>')+'</div>'+
      (ph.length>1?'<span class="cn" id="cn">1 / '+ph.length+'</span><button type="button" class="nv l" id="cl" aria-label="Previous photo">‹</button><button type="button" class="nv r" id="cr" aria-label="Next photo">›</button>':'')+
      (ph.length?'<button type="button" class="xb" id="xb" aria-label="View full size"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>':'')+'</div>'+
@@ -916,7 +919,7 @@ function openItem(id,push){
    '<div class="det"><h2>'+esc(name)+'</h2><div class="pr"><span class="big"'+''+'>'+ptText(i,1)+'</span><span class="st '+stCls(i)+'">'+stLabel(i)+'</span></div>'+
    (flaw?'<div class="flaw"><b>Flaws:</b> '+flaw+'</div>':'')+
    '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Color',esc(i.cr||''))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
-   aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i);
+   aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i)+(push===false&&window._landed!==false?'<div style="padding:14px 16px 28px"><button type="button" class="btn" id="shHome2" style="width:100%">Browse the whole shop</button></div>':'');
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#shPn').scrollTop=0;
   if(push!==false)setHash('item-'+encodeURIComponent(i.id));
   wireSheet(ph);
@@ -932,7 +935,7 @@ function wireSheet(ph){
   if($('#xb'))$('#xb').onclick=()=>openFS(ph,curK);
   paintAdd();fillBid();fillOff();tickCd();
 }
-function closeItem(){$('#sheet').classList.remove('on');document.body.style.overflow='';cur=null;if(/^#item-/.test(location.hash))setHash('shop')}
+function closeItem(){window._landed=false;$('#sheet').classList.remove('on');document.body.style.overflow='';cur=null;if(/^#item-/.test(location.hash))setHash('shop')}
 $('#shBk').addEventListener('click',closeItem);
 
 /* ---------- full-size viewer ---------- */
@@ -1138,7 +1141,16 @@ function msgCopy(no){const k=/^BID-/.test(no)?'bid':/^OFR-/.test(no)?'offer':'or
 /* share an item link */
 function shareItem(){if(!cur)return;const u=location.href.split('#')[0]+'#item-'+encodeURIComponent(cur.id),nm=[cur.brand,cur.title].filter(Boolean).join(' ');
   if(navigator.share)navigator.share({title:nm,text:nm+' ('+cur.id+')',url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u,6000))}catch(e){toast(u,6000)}}}
-document.getElementById('shPn').addEventListener('click',e=>{if(e.target.closest('#shShare'))shareItem()});
+document.getElementById('shPn').addEventListener('click',e=>{if(e.target.closest('#shShare'))shareItem();else if(e.target.closest('#shHome,#shHome2')){closeItem();window.scrollTo(0,0)}});
+/* computers only: the cursor on a card fades to the item's second photo, and back when it leaves */
+(function(){const s=document.createElement('style');s.textContent='.card .ph{position:relative}.card .ph img.h2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease;pointer-events:none}.card .ph img.h2.on{opacity:1}';document.head.appendChild(s)})();
+const HV=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+function hvPh(e,on){if(!HV||LITE)return;const c=e.target.closest('.card');if(!c||c.classList.contains('sold'))return;if(e.relatedTarget&&c.contains(e.relatedTarget))return;
+  const ph=c.querySelector('.ph');if(!ph)return;let im=ph.querySelector('img.h2');
+  if(on){if(!im){const o=c.querySelector('.open'),it=o&&items.filter(x=>String(x.id)===o.dataset.id)[0],p=it&&it.photos&&it.photos[1],f=ph.querySelector('img');if(!p||!f)return;
+      f.insertAdjacentHTML('afterend','<img class="h2"'+ia(p,380)+' alt="">');im=ph.querySelector('img.h2');im.onload=()=>{if(c.matches(':hover'))im.classList.add('on')}}else im.classList.add('on')}
+  else if(im)im.classList.remove('on')}
+$('#grid').addEventListener('mouseover',e=>hvPh(e,true));$('#grid').addEventListener('mouseout',e=>hvPh(e,false));
 let offURL=null;
 async function offImg(i,amt,nm,pf,ac,no){try{
   const n=Date.now(),d=new Date(n),p2=x=>String(x).padStart(2,'0'),ymd=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());

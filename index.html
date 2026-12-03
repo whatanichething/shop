@@ -158,7 +158,9 @@ footer nav a{margin-right:14px;text-decoration:none;font-weight:600}
 .sh-top b{color:var(--tx)}
 .x{width:40px;height:40px;border-radius:50%;border:0;background:var(--fill);font-size:18px}
 .body{display:block}
-@media(min-width:760px){.body{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;padding:16px}.det{padding:0 !important}}
+@media(min-width:760px){.body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;padding:16px}.det{padding:0 !important}}
+.gal,.det,.car,.thumbs{min-width:0;max-width:100%}
+#sheet .pn{overflow-x:hidden}
 .car{position:relative;background:var(--fill)}
 @media(min-width:760px){.car{border-radius:16px;overflow:hidden}}
 .cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-height:72vh}
@@ -413,6 +415,83 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .st5 li.done::before,.st5 li.now::before{background:#16a34a}
 .st5 i{width:17px;height:17px;border-radius:50%;background:var(--ln);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ln);position:relative;z-index:1}
 .st5 li.done i{background:#16a34a;box-shadow:0 0 0 1px #16a34a}.st5 li.now i{background:#fff;border:5px solid #16a34a;box-shadow:0 0 0 1px #16a34a}.st5 li.now,.st5 li.done{color:var(--tx)}
+
+/* ---- item popup polish ---- */
+@media(min-width:760px){
+  .body{align-items:start}
+  .gal{position:sticky;top:76px}
+  .cs{max-height:calc(92vh - 230px)}
+}
+.sh-top{backdrop-filter:blur(8px)}
+.det h2{text-wrap:balance}
+.pr .big{letter-spacing:-.02em}
+.rows .r:nth-child(even){background:color-mix(in srgb,var(--fill) 45%,transparent)}
+.order,.aucbox{box-shadow:0 6px 20px -12px rgba(0,0,0,.35)}
+.order h3{font-size:19px}
+.order .cta .btn{transition:transform .12s,box-shadow .12s}
+.order .cta .btn:hover{transform:translateY(-1px)}
+.order .cta .btn:active{transform:scale(.98)}
+.thumbs img{transition:opacity .15s,transform .15s}
+.thumbs img:hover{opacity:1;transform:translateY(-1px)}
+/* offer sent state */
+#offBox2.sent .ofm,#offBox2.sent .form,#offBox2.sent>.note,#offBox2.sent>h3{display:none}
+#offBox2.sent{border-color:#16a34a}
+.okc{margin:0;padding:16px;border-radius:14px;background:color-mix(in srgb,#16a34a 10%,var(--card));border:1.5px solid #16a34a;animation:up .25s ease-out;scroll-margin-top:84px}
+.okc .okh{display:flex;align-items:center;gap:12px}
+.okc .okic{flex:0 0 38px;height:38px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font:800 20px/1 var(--hd)}
+.okc .okh b{display:block;font:800 19px/1.2 var(--hd)}
+.okc .okh small{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--ln);color:var(--mu);font:600 12.5px var(--bd);letter-spacing:.02em}
+.okc p{margin:12px 0 0;font-size:14.5px;line-height:1.5}
+.okc .okb{display:grid;gap:8px;margin-top:14px}
+.okc .okb .btn{width:100%}
+#oSlip{margin-top:14px;padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}
+#oSlip .sph b{display:block;font:800 16px var(--hd)}
+#oSlip .sph span{display:block;margin-top:2px;color:var(--mu);font-size:13.5px;line-height:1.4}
+#oImg{box-shadow:0 8px 24px -14px rgba(0,0,0,.4)}
+#oSlip .cta{margin-top:10px}#oSlip .cta .btn{flex:1 1 140px}
+
+/* ---- bid + order polish ---- */
+#bidBox.sent .ofm,#bidBox.sent .form,#bidBox.sent>h3{display:none}
+#bidBox.sent{border-color:#16a34a}
+#bSlip{scroll-margin-top:84px}
+#bTx.okc{margin-top:14px}
+.slipc{margin-top:14px;padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--card)}
+.slipc .sph b{display:block;font:800 16px var(--hd)}
+.slipc .sph span{display:block;margin-top:2px;color:var(--mu);font-size:13.5px;line-height:1.4}
+.slipc .cta{margin-top:10px}.slipc .cta .btn{flex:1 1 140px}
+#bImg{box-shadow:0 8px 24px -14px rgba(0,0,0,.4)}
+.okc.plain{background:var(--card);border-color:var(--ln)}
+.okc.plain .okic{background:var(--ink);color:var(--bg)}
+#slip{scroll-margin-top:84px;box-shadow:0 8px 24px -16px rgba(0,0,0,.4)}
+#slip .okc{margin:0 0 4px}
+#slipImg{box-shadow:0 8px 24px -14px rgba(0,0,0,.4);margin-top:14px}
+#slip .cta .btn{flex:1 1 140px}
+#slip .order{box-shadow:none;background:color-mix(in srgb,var(--fill) 55%,var(--card))}
+#slip .order h3{font-size:16px}
+#p-cart.sent #orderForm,#p-cart.sent #cartSteps,#p-cart.sent #giftBox,#p-cart.sent #cartList button{display:none !important}
+#orderForm{box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+#orderForm .cta .btn{width:100%}
+.tot{box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+.crow{transition:box-shadow .15s}.crow:hover{box-shadow:0 6px 18px -12px rgba(0,0,0,.4)}
+
+/* ---- free gift polish ---- */
+.giftban{position:relative;overflow:hidden;border-style:solid;border-width:1.5px;background:linear-gradient(135deg,color-mix(in srgb,#16a34a 16%,var(--card)),color-mix(in srgb,#16a34a 5%,var(--card)));box-shadow:0 8px 22px -16px rgba(22,163,74,.7);transition:transform .15s,box-shadow .15s}
+.giftban:hover{transform:translateY(-1px);box-shadow:0 12px 26px -16px rgba(22,163,74,.8)}
+.giftban:active{transform:scale(.99)}
+.giftban .gi{flex:0 0 44px;height:44px;border-radius:50%;background:var(--card);border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;font-size:22px}
+.giftban b{font:800 16px var(--hd)}
+.giftban .go{padding:6px 14px;border-radius:999px;background:#16a34a;color:#fff}
+.giftbox{border-style:solid;border-width:1.5px;gap:8px;padding:14px 16px;box-shadow:0 8px 22px -18px rgba(22,163,74,.7)}
+.giftbox>b{font:800 17px var(--hd)}
+.giftbox.lock{box-shadow:none}
+.giftbox .gbar{height:12px;background:color-mix(in srgb,#16a34a 14%,var(--fill))}
+.giftbox .gbar i{background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px}
+.giftbox .gl{gap:8px}
+.giftbox .gb{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:12px;transition:background .15s,transform .12s}
+.giftbox .gb:hover{background:color-mix(in srgb,#16a34a 12%,var(--card))}
+.giftbox .gb:active{transform:scale(.98)}
+.crow.gift{border-color:#16a34a;background:color-mix(in srgb,#16a34a 7%,var(--card))}
+.crow.gift .i b::after{content:"FREE GIFT";display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;font:800 10.5px var(--bd);letter-spacing:.06em;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -507,7 +586,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
       <p class="note" style="margin:10px 0 0" id="mkNote">Our team will review your order first. We only use your details for your order.</p>
     </div>
     <div class="panel" id="slip" style="display:none">
-      <h3 id="slipH">Your order image is ready</h3>
+      <div class="okc plain" id="slipOk"><div class="okh"><span class="okic" aria-hidden="true">✓</span><div><b id="slipH">Your order image is ready</b><small id="slipNo" style="display:none"></small></div></div><p id="slipSub"></p></div>
       <img id="slipImg" alt="Your order with total and delivery details">
       <div class="cta"><a class="btn" id="slipSave" download="order.png">Save image</a><button type="button" class="btn g" id="slipShare" style="display:none">Share image</button></div>
       <p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p>
@@ -1034,16 +1113,16 @@ function bidForm(i){const a=i.auc||{},n=Date.now();
   if(a.e&&a.e<=n)return'<div class="order"><h3>Bidding has ended</h3><p class="note" style="margin:6px 0 0">Our team is recording the results. Check back soon.</p></div>';
   if(a.s&&n<a.s)return'<div class="order"><h3>Bidding has not started</h3><p class="note" style="margin:6px 0 0">Bidding starts '+esc(fmtDT(a.s))+'.</p></div>';
   const m=minBid(i),inc=+a.inc||0;
-  return'<div class="order" id="bidBox"><h3>How to bid</h3><div class="steps2"><div><b>1</b><span>Pick your amount, then type your name and choose Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Place my bid</u>. Our team reviews every bid.</span></div><div><b>3</b><span>Save the bid image and send it to our Facebook page as proof.</span></div></div>'+
-   '<p id="bHint" style="margin:10px 0 0;font-weight:700;font-size:14px">'+esc(bidHint(i))+'</p><div class="cta">'+(inc>0?[0,1,2]:[0]).map(k=>'<button type="button" class="btn'+(k?' g':'')+'" data-bk="'+k+'">Bid '+money(m+k*inc)+'</button>').join('')+'</div>'+
-   '<p class="note" style="margin:8px 0 0">Minimum bid '+money(m)+(hiOn(i)?' (highest bid '+money(a.hi)+' + '+money(inc)+')':'')+'. Tap an amount above, or type your own (not lower than the minimum).</p>'+
+  return'<div class="order" id="bidBox"><h3>How to bid</h3><div class="steps2 ofm"><div><b>1</b><span>Pick your amount, then type your name and choose Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Place my bid</u>. Our team reviews every bid.</span></div><div><b>3</b><span>Save the bid image and send it to our Facebook page as proof.</span></div></div>'+
+   '<p id="bHint" class="ofm" style="margin:10px 0 0;font-weight:700;font-size:14px">'+esc(bidHint(i))+'</p><div class="cta ofm">'+(inc>0?[0,1,2]:[0]).map(k=>'<button type="button" class="btn'+(k?' g':'')+'" data-bk="'+k+'">Bid '+money(m+k*inc)+'</button>').join('')+'</div>'+
+   '<p class="note ofm" style="margin:8px 0 0">Minimum bid '+money(m)+(hiOn(i)?' (highest bid '+money(a.hi)+' + '+money(inc)+')':'')+'. Tap an amount above, or type your own (not lower than the minimum).</p>'+
    '<div class="form"><label for="bAmt">Your bid ('+esc(CUR)+')</label><input id="bAmt" type="number" inputmode="numeric" min="'+m+'" step="1" placeholder="'+m+'">'+
    '<label for="bName">Full name</label><input id="bName" autocomplete="name">'+
    '<label id="bPlatL">Your social account (so we can find you)</label><div class="seg" id="bPlat" role="radiogroup" aria-labelledby="bPlatL"><button type="button" role="radio" aria-checked="true" data-p="fb">Facebook</button><button type="button" role="radio" aria-checked="false" data-p="ig">Instagram</button></div><input id="bTel" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Facebook or Instagram link or username" style="margin-top:8px"><p class="hint" id="bTelH"></p>'+
    '<input id="bWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
    '<div class="warnbox" id="bWarn" style="display:none"></div><p class="er" id="bErr" role="alert"></p><div class="cta"><button type="button" class="btn" id="bMk">'+(ordersOn()?'Place my bid':'Save my bid image')+'</button></div></div>'+
-   '<p class="note" style="margin:10px 0 0"><b>Please note:</b> our team reviews every bid first. A bid counts, and shows as the highest bid, only after we accept it. After you place your bid, <b>save the image and send it to our official Facebook page before bidding ends</b> as proof of your bid.</p>'+
-   '<div id="bSlip" style="display:none"><p style="margin:10px 0 6px;font-weight:700" id="bTx"></p><img id="bImg" alt="Your bid image"><div class="cta"><a class="btn" id="bSave" download="bid.png">Save image</a><button type="button" class="btn g" id="bShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p><div class="cta">'+(FB?'<a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a>':'')+(IG?'<a class="btn g" href="'+esc(IG)+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div></div></div>'}
+   '<p class="note ofm" style="margin:10px 0 0"><b>Please note:</b> our team reviews every bid first. A bid counts, and shows as the highest bid, only after we accept it. After you place your bid, <b>save the image and send it to our official Facebook page before bidding ends</b> as proof of your bid.</p>'+
+   '<div id="bSlip" style="display:none"><div class="okc" id="bTx" style="display:none"></div><div class="slipc"><div class="sph"><b>Save your bid slip</b><span>Send it to our official Facebook page before bidding ends as proof of your bid.</span></div><img id="bImg" alt="Your bid image"><div class="cta"><a class="btn" id="bSave" download="bid.png">Save image</a><button type="button" class="btn g" id="bShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p><div class="cta">'+(FB?'<a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a>':'')+(IG?'<a class="btn g" href="'+esc(IG)+'" target="_blank" rel="noopener">Instagram</a>':'')+'</div></div></div></div>'}
 function fillBid(){if(!$('#bName'))return;const c=(typeof cust==='object'&&cust)||{};$('#bName').value=c.name||'';$('#bTel').value=c.acct||'';setPlat('bPlat',c.plat)}
 function refreshAuc(){refreshOff();if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='auction')return;cur=i;const e=document.querySelector('.aucbox');if(e){e.outerHTML=aucBox(i);tickCd()}const am=$('#bAmt');if(am){am.placeholder=minBid(i);am.min=minBid(i)}const bh=$('#bHint');if(bh)bh.textContent=bidHint(i)}
 $('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-bk]');if(q){const i=cur&&byId(cur.id);if(!i)return;$('#bAmt').value=minBid(i)+(+q.dataset.bk)*(+(i.auc||{}).inc||0);$('#bName').scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -1107,11 +1186,12 @@ async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we c
     const fn='bid-'+o.no+'.png',f=new File([bl],fn,{type:'image/png'});
     $('#bImg').src=bidURL;const sv=$('#bSave');sv.href=bidURL;sv.download=fn;
     const sh=$('#bShare');sh.style.display=(navigator.canShare&&navigator.canShare({files:[f]}))?'':'none';sh.onclick=()=>navigator.share({files:[f],title:'My bid '+o.no}).catch(()=>{});
-    const bt=$('#bTx');if(bt)bt.textContent=o.saved?'Bid received: '+o.no+'. Please send this image to our official Facebook page before bidding ends as proof of your bid. It counts once our team accepts it.':'';
+    const bt=$('#bTx');if(bt){if(o.saved){bt.style.display='';bt.innerHTML='<div class="okh"><span class="okic" aria-hidden="true">✓</span><div><b>Bid received</b><small>'+esc(o.no)+'</small></div></div><p>Please send the image below to our official Facebook page <b>before bidding ends</b> as proof. Your bid counts once our team accepts it.</p><div class="okb"><button type="button" class="btn g" id="bAgain">Place another bid</button></div>';const bb=$('#bidBox');if(bb)bb.classList.add('sent')}else{bt.style.display='none';bt.innerHTML=''}}
     $('#bSlip').style.display='';$('#bSlip').scrollIntoView({behavior:'smooth',block:'start'});if(o.saved){setTimeout(()=>loadLive(true),800);setTimeout(loadMyBids,1500)}
   }catch(e){toast('Could not make the image. Please try again.')}
   if(!o.saved){btn.disabled=false;btn.textContent=lbl}else{setTimeout(()=>{btn.disabled=false;btn.textContent=lbl},4000)}}
 let bidURL='';
+$('#shPn').addEventListener('click',e=>{if(!e.target.closest('#bAgain'))return;const bb=$('#bidBox');if(bb)bb.classList.remove('sent');const sl=$('#bSlip');if(sl)sl.style.display='none';const a=$('#bAmt');if(a){a.value='';a.scrollIntoView({behavior:'smooth',block:'center'})}});
 /* ---------- offers: a guide price, anyone can send an offer, no timer ---------- */
 function offTime(ms){return ms?esc(fmtDT(ms)):''}
 const myOffers=i=>myBids.filter(x=>x.k==='o'&&String(x.item)===String(i.id));
@@ -1123,14 +1203,14 @@ function offBox(i){if(stOf(i)!=='offer')return'';const o=i.off||{},g=+o.g||+i.pr
   return'<div class="aucbox offbox"><b>Open to offers</b><div style="margin-top:6px"><div class="mut">Guide price</div><div class="hb">'+money(g)+'</div></div>'+(hiOffOn(i)?'<div style="margin-top:8px"><div class="mut">Highest offer so far</div><div class="hb">'+money(o.hi)+'</div></div>':'')+offList(i)+myOffersHTML(i)+'<div class="mut" style="margin-top:8px">No timer. Send your best offer any time. The item stays available until it is sold.</div></div>'}
 function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Math.round(x/5)*5),opts=[[g,'Guide price'],[r5(g*.9),'10% off'],[r5(g*.8),'20% off']];
   if(CLOSED)return'<div class="order"><h3>Offers are paused</h3><p class="note" style="margin:6px 0 0">'+esc(CLOSEDMSG||'The shop is closed right now. Please check back soon.')+'</p></div>';
-  return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>, then save the image and send it to our Facebook page if you can. Our team reviews every offer.</span></div><div><b>3</b><span>Check My orders. If it says Accepted, please message us on Facebook.</span></div></div>'+
-   '<div class="cta">'+opts.map((x,k)=>'<button type="button" class="btn'+(k?' g':'')+'" data-ok="'+x[0]+'">'+money(x[0])+' <small style="opacity:.7">'+x[1]+'</small></button>').join('')+'</div>'+
+  return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2 ofm"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>, then save the image and send it to our Facebook page if you can. Our team reviews every offer.</span></div><div><b>3</b><span>Check My orders. If it says Accepted, please message us on Facebook.</span></div></div>'+
+   '<div class="cta ofm">'+opts.map((x,k)=>'<button type="button" class="btn'+(k?' g':'')+'" data-ok="'+x[0]+'">'+money(x[0])+' <small style="opacity:.7">'+x[1]+'</small></button>').join('')+'</div>'+
    '<div class="form"><label for="oAmt">Your offer ('+esc(CUR)+')</label><input id="oAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="'+g+'">'+
    '<label for="oName">Full name</label><input id="oName" autocomplete="name">'+
    '<label id="oPlatL">Your social account (so we can find you)</label><div class="seg" id="oPlat" role="radiogroup" aria-labelledby="oPlatL"><button type="button" role="radio" aria-checked="true" data-p="fb">Facebook</button><button type="button" role="radio" aria-checked="false" data-p="ig">Instagram</button></div><input id="oTel" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Facebook or Instagram link or username" style="margin-top:8px"><p class="hint" id="oTelH"></p>'+
    '<input id="oWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
    '<p class="er" id="oErr" role="alert"></p><div class="cta"><button type="button" class="btn" id="oMk">'+(ordersOn()?'Send my offer':'Offers need our live shop')+'</button></div></div>'+
-   '<div id="oDone" style="display:none" class="warnbox"></div>'+'<div id="oSlip" style="display:none"><p style="margin:10px 0 6px;font-weight:700">Optional but recommended: save this image and send it to our official Facebook page so we can find your offer faster.</p><img id="oImg" alt="Your offer image"><div class="cta"><a class="btn" id="oSave" download="offer.png">Save image</a><button type="button" class="btn g" id="oShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p></div>'+
+   '<div id="oDone" style="display:none" class="okc"></div>'+'<div id="oSlip" style="display:none"><div class="sph"><b>Save your offer slip</b><span>Optional, but it helps us find your offer faster. Send it to our official Facebook page.</span></div><img id="oImg" alt="Your offer image"><div class="cta"><a class="btn" id="oSave" download="offer.png">Save image</a><button type="button" class="btn g" id="oShare" style="display:none">Share image</button></div><p class="note" style="margin:10px 0 0">If it does not download, press and hold the image, then choose Save image.</p></div>'+
    '<p class="note" style="margin:10px 0 0"><b>Please note:</b> an offer is not a purchase. It counts, and shows in the list above, only after our team accepts it. We may accept more than one offer. The item stays open until it is sold.</p></div>'}
 function fillOff(){if(!$('#oName'))return;const c=(typeof cust==='object'&&cust)||{};$('#oName').value=c.name||'';$('#oTel').value=c.acct||'';setPlat('oPlat',c.plat)}
 function refreshOff(){if(!cur)return;const i=byId(cur.id);if(!i||stOf(i)!=='offer')return;cur=i;const e=document.querySelector('.offbox');if(e)e.outerHTML=offBox(i)}
@@ -1176,11 +1256,12 @@ async function makeOffer(){if(CLOSED){toast('The shop is closed right now, so we
   const r=await sendOrder({type:'offer',name:nm,plat:pf,acct:tl,item:i.id,amt:amt},'oWeb');
   if(!r.ok){const m=ordFail(r);er.style.display='block';er.textContent=m;btn.disabled=false;btn.textContent='Send my offer';return}
   myBids.push({no:r.no,item:String(i.id),amt:amt,at:Date.now(),k:'o'});saveMy();btn.textContent='Offer sent ✓';
-  const dn=$('#oDone');dn.style.display='';dn.innerHTML='<b>Offer received: '+esc(r.no)+'</b><br>Our team will review it. You can check the status in My account. Once it says Accepted, please message us on Facebook. We have recorded your offer. You can also save the image below and send it to our Facebook page. It helps us find your offer faster.'+(FB?'<div class="cta"><a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a></div>':'');
-  try{dn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  const dn=$('#oDone');dn.style.display='';dn.innerHTML='<div class="okh"><span class="okic" aria-hidden="true">✓</span><div><b>Offer received</b><small>'+esc(r.no)+'</small></div></div><p>Our team will review it. Track it anytime in <b>My account</b>. Once it says <b>Accepted</b>, please message us on Facebook.</p><div class="okb">'+(FB?'<a class="btn" href="'+esc(FB)+'" target="_blank" rel="noopener">Message us on Facebook</a>':'')+'<button type="button" class="btn g" id="oAgain">Make another offer</button></div>';
+  const ob=$('#offBox2');if(ob)ob.classList.add('sent');
+  try{dn.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
   offImg(i,amt,nm,pf,ac,r.no);
   setTimeout(()=>loadLive(true),800);setTimeout(loadMyBids,1500);setTimeout(()=>{btn.disabled=false;btn.textContent='Send my offer'},4000)}
-$('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-ok]');if(q){$('#oAmt').value=q.dataset.ok;$('#oName').scrollIntoView({behavior:'smooth',block:'center'});return}if(e.target.closest('#oMk'))makeOffer()});
+$('#shPn').addEventListener('click',e=>{const q=e.target.closest('[data-ok]');if(q){$('#oAmt').value=q.dataset.ok;$('#oName').scrollIntoView({behavior:'smooth',block:'center'});return}if(e.target.closest('#oMk'))makeOffer();if(e.target.closest('#oAgain')){const ob=$('#offBox2');if(ob)ob.classList.remove('sent');$('#oDone').style.display='none';$('#oSlip').style.display='none';const a=$('#oAmt');if(a){a.value='';a.focus({preventScroll:true});a.scrollIntoView({behavior:'smooth',block:'center'})}}});
 function giftBoxH(){const G=items.filter(i=>stOf(i)==='give');if(!G.length)return'';const mx=giftMax(),have=giftN(),sub=paidSub(),pct=GIVE>0?Math.min(100,Math.round(sub/GIVE*100)):(hasPaid()?100:0),bar='<div class="gbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>';
   if(mx<1)return'<div class="giftbox lock"><b>\ud83c\udf81 Free gift</b>'+bar+'<span>'+(GIVE>0?'Add '+money(Math.max(0,GIVE-sub))+' more in other items':'Add any item')+' to unlock 1 free gift'+(G.length>1?' (choose from '+G.length+')':'')+'.</span></div>';
   const av=G.filter(i=>!inCart(i.id));
@@ -1246,16 +1327,16 @@ function paintCart(){
   $('#cartEmpty').style.display=n?'none':'';
   $('#cartEmptyTx').textContent=!canPrune()&&cart.length?'Loading your items…':'Tap Add to cart on any item you like.';
   ['cartList','cartTot','orderForm','cartH1','cartSteps'].forEach(k=>$('#'+k).style.display=n?'':'none');window.cartSum={pcs:pcs,tot:tot};paintBar();
-  if(!n)$('#slip').style.display='none';
+  if(!n){$('#slip').style.display='none';$('#p-cart').classList.remove('sent')}
   $('#cartList').innerHTML=L2.map(({i,q})=>{const im=i.thumb||(i.photos&&i.photos[0])||'';
-    return '<div class="crow">'+(im?'<img'+ia(im,200)+' alt="">':'<div class="none"></div>')+'<div class="i"><b>'+esc([i.brand,i.title].filter(Boolean).join(' '))+'</b><span>'+esc([i.size&&'Size '+i.size,'Code '+i.id].filter(Boolean).join(' · '))+'</span>'+(stockOf(i)>1&&!isGift(i)?'<div class="q2">'+cartQty(i,q)+'<em>'+(q>1?money(i.price)+' each · ':'')+stockOf(i)+' in stock</em></div>':'')+'<div class="cf"><div class="p">'+(isGift(i)?'FREE gift':money((+i.price||0)*q))+'</div><button type="button" class="rm" data-rm="'+esc(i.id)+'" aria-label="Remove from cart">Remove</button></div></div></div>'}).join('');
+    return '<div class="crow'+(isGift(i)?' gift':'')+'">'+(im?'<img'+ia(im,200)+' alt="">':'<div class="none"></div>')+'<div class="i"><b>'+esc([i.brand,i.title].filter(Boolean).join(' '))+'</b><span>'+esc([i.size&&'Size '+i.size,'Code '+i.id].filter(Boolean).join(' · '))+'</span>'+(stockOf(i)>1&&!isGift(i)?'<div class="q2">'+cartQty(i,q)+'<em>'+(q>1?money(i.price)+' each · ':'')+stockOf(i)+' in stock</em></div>':'')+'<div class="cf"><div class="p">'+(isGift(i)?'FREE gift':money((+i.price||0)*q))+'</div><button type="button" class="rm" data-rm="'+esc(i.id)+'" aria-label="Remove from cart">Remove</button></div></div></div>'}).join('');
   $('#giftBox').innerHTML=n?giftBoxH():'';
   $('#cartTot').innerHTML='<div class="r"><span>Items ('+pcs+')</span><b>'+money(tot)+'</b></div><div class="r"><span>Shipping</span><b>To be confirmed</b></div><div class="r"><span>Total</span><b class="gt">'+money(tot)+'</b></div><p class="note" style="margin:6px 0 0">Shipping fee is added after our team confirms your address.</p>';
   [['#fbSlip',FB],['#igSlip',IG]].forEach(x=>{const a=$(x[0]);if(x[1]){a.href=x[1];a.style.display=''}else a.style.display='none'});
   if(!$('#cName').value)$('#cName').value=cust.name||'';if(!$('#cPhone').value)$('#cPhone').value=cust.phone||'';if(!$('#cAddr').value)$('#cAddr').value=cust.addr||'';if(!$('#cTel').value)$('#cTel').value=cust.acct||'';if(!paintCart.pl){paintCart.pl=1;setPlat('cPlat',cust.plat)}const mkb=$('#mk');if(mkb&&!mkb.dataset.busy){mkb.textContent=ordersOn()?'Place my order':'Create my order image'}
 }
 $('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delCart(b.dataset.rm);return}const c=e.target.closest('[data-cq]');if(c)setQty(c.dataset.cq,qIn(c.dataset.cq)+(+c.dataset.d),0)});
-$('#slipDone').onclick=()=>{cart=[];saveCart();$('#slip').style.display='none';cartChanged();toast('Cart cleared. Thank you!');setHash('shop')};
+$('#slipDone').onclick=()=>{$('#p-cart').classList.remove('sent');cart=[];saveCart();$('#slip').style.display='none';cartChanged();toast('Cart cleared. Thank you!');setHash('shop')};
 
 function slipDraw(g,o,W,H){
   const FN='"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',P=48,fmt=n=>o.cur+(+n||0).toLocaleString('en-PH',{maximumFractionDigits:2});
@@ -1300,9 +1381,9 @@ async function makeSlip(){if(CLOSED){toast('The shop is closed right now, so we 
     o.no=r.no;o.saved=true;if(r.total)o.total=r.total;
     myOrds.push({no:r.no,at:Date.now(),total:+o.total||0,items:L2.map(x=>({t:[x.i.brand,x.i.title].filter(Boolean).join(' ').slice(0,60),q:x.q}))});saveOrds();setTimeout(loadMyBids,1500);
     btn.textContent='Order sent ✓';
-    $('#slipH').textContent='Order received: '+o.no;
+    $('#slipH').textContent='Order received';const sn=$('#slipNo');sn.textContent=o.no;sn.style.display='';$('#slipOk').classList.remove('plain');$('#slipSub').textContent='Our team will review it first. Your order is confirmed only after we accept it.';$('#p-cart').classList.add('sent');
     $('#slipTx').textContent='Our team will review your order first. You can also save this image and send it to our official Facebook page. It helps us find your order faster. Your order is confirmed only after we accept it. Then please message us on Facebook for the shipping fee and payment details.';
-  }else{$('#slipH').textContent='Your order image is ready'}
+  }else{$('#slipH').textContent='Your order image is ready';$('#slipNo').style.display='none';$('#slipOk').classList.add('plain');$('#slipSub').textContent='Send the saved image to our Facebook page or Instagram to place your order.'}
   try{await document.fonts.load('700 20px "DM Sans"');await document.fonts.load('500 20px "DM Sans"')}catch(e){}
   const W=900,S=2,cv=document.createElement('canvas'),H=slipDraw(cv.getContext('2d'),o,W);
   cv.width=W*S;cv.height=H*S;const g=cv.getContext('2d');g.scale(S,S);slipDraw(g,o,W,H);

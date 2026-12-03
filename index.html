@@ -220,7 +220,7 @@ footer nav a{margin-right:14px;text-decoration:none;font-weight:600}
 .aucbox{border:2px solid #6d28d9;border-radius:14px;padding:12px 14px;margin:12px 0}
 .aucbox .hb{font:800 22px var(--hd)}
 .cdn{font-weight:800;font-variant-numeric:tabular-nums}
-#bSlip{margin-top:14px}#bImg{width:100%;border-radius:12px;border:1px solid var(--ln);background:#fff;display:block;margin:10px 0 4px}
+#oSlip{margin-top:14px}#oImg{width:100%;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--ln);background:#fff;display:block;margin:10px 0 4px}#bSlip{margin-top:14px}#bImg{width:100%;border-radius:12px;border:1px solid var(--ln);background:#fff;display:block;margin:10px 0 4px}
 .addq{display:block;width:calc(100% - 20px);margin:0 10px 12px;border:1.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:10px;min-height:40px;font-weight:700;font-size:14px}
 .addq.in{background:var(--ac);color:var(--onac)}
 .addq:disabled{opacity:.55;border-color:var(--ln);color:var(--mu)}
@@ -423,7 +423,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
     <div class="lf">
       <a class="brand" href="#shop" aria-label="Home">
         <span class="logo" id="logo"></span>
-        <span class="bn"><b id="store">Our Shop</b><small id="owner"></small></span>
+        <span class="bn"><b id="store"></b><small id="owner"></small></span>
       </a>
     </div>
     <div class="msgs">
@@ -591,8 +591,8 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
   live:'https://script.google.com/macros/s/AKfycbwumBPDo9uWUYJCQh5WB-KqFz59RBGl7Sms92x7i-JzA4rCo7IXRLxKYNwGZY7NDJba/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
-  store:'Our Shop',
-  tagline:'Preloved finds, one of a kind',
+  store:'',
+  tagline:'',
   currency:'₱',
   useAppSteps:true,
   popup:{on:true,title:'Please read our guide first',intro:'It takes less than a minute and helps your order, bid or offer get accepted.',
@@ -655,7 +655,7 @@ function setData(src){
   }
   applyAccent(D.theme||(window.SHOP_DATA&&window.SHOP_DATA.theme)||'');
   CUR=D.currency||CONFIG.currency||'₱';
-  STORE=D.store||CONFIG.store||'Our Shop';
+  STORE=D.store||CONFIG.store||'';
   OWNER=D.owner||'';LOGO=D.logo||'';FB=D.fb||'';IG=D.ig||'';
   TAG=D.tagline||CONFIG.tagline||'';
   CLOSED=!!D.closed;CLOSEDMSG=String(D.closedMsg||'');POP=D.popup&&typeof D.popup==='object'?Object.assign({},CONFIG.popup||{},D.popup):CONFIG.popup;SOLDAMT=D.soldAmt!==false;SITE=D.site&&typeof D.site==='object'?D.site:null;

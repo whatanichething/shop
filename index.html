@@ -669,7 +669,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbwumBPDo9uWUYJCQh5WB-KqFz59RBGl7Sms92x7i-JzA4rCo7IXRLxKYNwGZY7NDJba/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbxv4ZF6pXcCaUaiceLMm8To97NIphn4ZBJCOSYjwWdlgV_4PUZDNsJxM5H5tjKf40M/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'',
   tagline:'',
   currency:'₱',
@@ -1155,9 +1155,7 @@ function bidDraw(g,o,W,H,img){
   if(o.kind!=='offer'){g.strokeStyle='#a1a1aa';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,146);g.fillStyle='#27272a';font(700,16);g.fillText('BIDDING ENDS',P+22,y+34);font(700,26);g.fillText(o.ends,P+22,y+66);
   font(500,18);g.fillText('Time left when this image was made:',P+22,y+94);font(800,30);g.fillText(o.left,P+22,y+124);y+=146+34;}
   rule();lab(o.kind==='offer'?'BUYER':'BIDDER');y+=18;field('Name',o.name);field(o.pl||'Account',o.tel);y+=14;
-  font(500,18);const note=wrap(o.kind==='offer'?'Our team reviews every offer. Sending this image to our official Facebook page is optional, but it helps us find your offer faster. An offer is not a purchase. It counts only after we accept it. We may accept more than one offer, so the item goes to the first buyer who pays.':o.saved?'Our team will review your bid first. Please send this image to our official Facebook page before bidding ends as proof of your bid. Your bid counts, and shows as the highest bid, only after we accept it. Your address is only asked from the winner.':'Please send this image to our official Facebook page before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.',W-2*P-40);
-  const bh=note.length*26+36;g.strokeStyle='#d4d4d8';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,bh);g.fillStyle='#15201f';font(500,18);note.forEach((t,k)=>g.fillText(t,P+20,y+30+k*26));
-  return y+bh+P}
+  const sl=(typeof D!=='undefined'&&D&&D.slip)||{},mt=o.kind==='offer'?(String(sl.offer||'').trim()||"Send this image to our official Facebook page so we can find your offer fast. An offer is not a purchase. It counts only after we accept it. We may accept more than one offer, so the item goes to the first buyer who pays."):o.saved?(String(sl.bid||'').trim()||"Send this image to our official Facebook page before bidding ends, as proof of your bid. Your bid counts, and shows as the highest bid, only after we accept it. Your address is only asked from the winner."):'Please send this image to our official Facebook page before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.';return impBox(g,y,W,P,String(sl.title||'').trim()||'Important: message us on Facebook',mt,font,wrap)}
 async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we cannot take bids.');return}
   const i=cur&&byId(cur.id),er=$('#bErr');
   if(!i||stOf(i)!=='auction'){toast('This item is no longer in an auction.');return}
@@ -1338,6 +1336,20 @@ function paintCart(){
 $('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delCart(b.dataset.rm);return}const c=e.target.closest('[data-cq]');if(c)setQty(c.dataset.cq,qIn(c.dataset.cq)+(+c.dataset.d),0)});
 $('#slipDone').onclick=()=>{$('#p-cart').classList.remove('sent');cart=[];saveCart();$('#slip').style.display='none';cartChanged();toast('Cart cleared. Thank you!');setHash('shop')};
 
+
+/* big "message us on Facebook" box at the bottom of order / offer / bid images */
+function impBox(g,y,W,P,title,msg,font,wrap){
+  const iw=W-2*P-56,fbt=String(typeof FB!=='undefined'&&FB||'').replace(/^https?:\/\/(www\.)?/i,'').replace(/\/+$/,'');
+  font(800,30);const tl=wrap(String(title).toUpperCase(),iw);
+  font(500,20);const ml=wrap(msg,iw);
+  const bh=34+tl.length*38+8+ml.length*29+(fbt?64:0)+22;
+  g.fillStyle='#18181b';g.fillRect(P,y,W-2*P,bh);
+  g.fillStyle='#ffd54a';g.fillRect(P,y,10,bh);
+  let ty=y+34+22;font(800,30);g.fillStyle='#ffffff';
+  tl.forEach((t,k)=>{g.fillText(t,P+34,ty+k*38)});ty+=tl.length*38+8;
+  font(500,20);g.fillStyle='#e4e4e7';ml.forEach((t,k)=>g.fillText(t,P+34,ty+k*29));ty+=ml.length*29;
+  if(fbt){ty+=22;font(800,26);g.fillStyle='#ffd54a';let f=fbt;while(g.measureText('Facebook: '+f).width>iw&&f.length>8)f=f.slice(0,-1);g.fillText('Facebook: '+f,P+34,ty)}
+  return y+bh+P}
 function slipDraw(g,o,W,H){
   const FN='"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',P=48,fmt=n=>o.cur+(+n||0).toLocaleString('en-PH',{maximumFractionDigits:2});
   const font=(w,s)=>{g.font=w+' '+s+'px '+FN};
@@ -1359,9 +1371,7 @@ function slipDraw(g,o,W,H){
   rule();
   const tr=(l,v,big)=>{font(big?700:500,big?30:20);g.fillStyle=big?'#18181b':'#15201f';g.fillText(l,P,y);g.textAlign='right';g.fillText(v,W-P,y);g.textAlign='left';y+=big?0:34};
   tr('Items total',fmt(o.total));tr('Shipping','To be confirmed');y+=8;tr('TOTAL',fmt(o.total),1);y+=36;
-  font(500,18);const note=wrap(o.saved?'Our team will review your order first. Sending this image to our official Facebook page is optional, but it helps us find your order faster. Your order is confirmed only after we accept it, then please message us on Facebook for the shipping fee and payment details.':'Please send this image to our official Facebook page or Instagram to place your order. Our team will confirm availability, the shipping fee and payment with you.',W-2*P-40);
-  const bh=note.length*26+36;g.strokeStyle='#d4d4d8';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,bh);g.fillStyle='#15201f';font(500,18);note.forEach((t,k)=>g.fillText(t,P+20,y+30+k*26));
-  return y+bh+P}
+  const sl=(typeof D!=='undefined'&&D&&D.slip)||{},mt=o.saved?(String(sl.order||'').trim()||"Send this image to our official Facebook page so we can confirm your order, the shipping fee and your payment. Your order is confirmed only after our team accepts it."):'Please send this image to our official Facebook page or Instagram to place your order. Our team will confirm availability, the shipping fee and payment with you.';return impBox(g,y,W,P,String(sl.title||'').trim()||'Important: message us on Facebook',mt,font,wrap)}
 async function makeSlip(){if(CLOSED){toast('The shop is closed right now, so we cannot take orders.');return}
   const nm=$('#cName').value.trim(),ph=$('#cPhone').value.trim(),ad=$('#cAddr').value.trim().replace(/\s*\n\s*/g,', '),tl=$('#cTel').value.trim(),er=$('#cErr'),pf=platOf('cPlat'),ac=normAcct(pf,tl);
   const bad=nm.length<2?'Please enter your full name.':!phoneOk(ph)?'Please enter a valid contact number.':ad.length<8?'Please enter your complete address.':ac.err||'';

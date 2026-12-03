@@ -492,6 +492,13 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .giftbox .gb:active{transform:scale(.98)}
 .crow.gift{border-color:#16a34a;background:color-mix(in srgb,#16a34a 7%,var(--card))}
 .crow.gift .i b::after{content:"FREE GIFT";display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;font:800 10.5px var(--bd);letter-spacing:.06em;vertical-align:middle}
+
+/* ---- card: no overlaps, buttons line up ---- */
+.np{top:52px;bottom:auto;right:8px;display:inline-flex;align-items:center;gap:4px;font-weight:700;padding:3px 8px}
+.pt{max-width:calc(100% - 20px);white-space:nowrap;font-size:14px}
+.card{display:flex;flex-direction:column}
+.card .open{flex:1 1 auto}
+.addq{width:100%;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -697,7 +704,7 @@ var CONFIG={
   ],
   notes:[
     'Free gift: when the other items in your cart reach the minimum shown, you can add 1 free gift to your order. It unlocks in your cart. Free gifts are offered only sometimes and only while stock lasts, so please do not count on one. Only items in your cart count, so bids and offers do not count toward the minimum.',
-    'Offers: items marked Make an offer have a guide price. Send your best offer, there is no timer. We review every offer, may accept more than one, and the item stays open until it is sold.',
+    'Offers: items marked Make an offer have an asking price. Send your best offer, there is no timer. We review every offer, may accept more than one, and the item stays open until it is sold.',
     'Tip: save your details once in the account icon (Profile) so you do not have to type them again on every order.',
     'Send your order image on Messenger as soon as you can. For bids, comment the bid image on the post of the item, or send it on Messenger. Bids without the image are rejected. For orders and offers, the image is recommended but not required.',
     'Choose Facebook or Instagram and paste your profile link (or type your username) exactly, so we can find you. Orders also need an active contact number. Bids do not need a phone number or address; we only ask the winner for those.',
@@ -951,7 +958,7 @@ function drawGrid(){ paintDash();paintGiftBan();
     const n=(i.photos||[]).length,im=i.thumb||(i.photos&&i.photos[0])||'',sv=isSaved(i.id);
     return '<div class="card'+(stOf(i)==='reserved'?' res':stOf(i)==='sold'?' sold':'')+'"><button type="button" class="open" data-id="'+esc(i.id)+'" aria-label="View '+esc([i.brand,i.title].filter(Boolean).join(' '))+', '+ptText(i)+'"><div class="ph">'+(im&&!LITE?'<img loading="lazy"'+ia(im,stOf(i)==='sold'?240:380)+' alt="">':'<div class="none">'+(im?'Photo hidden to save data':'No photo')+'</div>')+
       '<div class="bd">'+badgeH(i)+'</div>'+
-      (n>1?'<span class="np">'+n+' photos</span>':'')+'<span class="pt">'+ptText(i)+'</span></div>'+
+      (n>1?'<span class="np"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5L5 19"/></svg>'+n+'</span>':'')+'<span class="pt">'+ptText(i)+'</span></div>'+
       '<div class="ci"><div class="br">'+esc(i.brand||'')+'</div><div class="ti">'+esc(i.title)+'</div><div class="mt">'+esc([i.size&&'Size '+i.size,(i.w&&i.l)?i.w+' × '+i.l+' in':'',i.condition,i.cr&&'Color '+i.cr].filter(Boolean).join(' · '))+'</div></div></button>'+
       '<button type="button" class="heart" data-h="'+esc(i.id)+'" aria-pressed="'+sv+'" aria-label="'+(sv?'Remove from saved':'Save item')+'">'+heartSVG+'</button>'+addBtn(i)+'</div>'}).join('');
 }
@@ -1041,8 +1048,8 @@ function showSt(i){const t=stOf(i),c=CONFIG.show||{},d=(D&&D.show)||{};
 const fmtDT=ms=>new Date(ms).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const hiOn=i=>!!(i.auc&&i.auc.hi>0&&(CONFIG.show||{}).bid!==false);
 const hiOffOn=i=>!!(i.off&&i.off.hi>0&&(CONFIG.show||{}).bid!==false);
-function ptText(i,big){const t=stOf(i);if(t==='give'||(t==='reserved'&&i.free))return'FREE';if(t==='offer'){const o=i.off||{};return hiOffOn(i)?(big?'':'Offer ')+money(o.hi):(big?'':'Guide ')+money(o.g||i.price)}if(t==='sold')return i.free?'Claimed':i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
-function badgeH(i){const t=stOf(i);if(t==='give')return'<span class="bdg">Free gift</span>';if(t==='offer')return'<span class="bdg auc">Make an offer</span>';return t==='sold'?'<span class="bdg sold">'+(i.free?'Claimed':'Sold')+'</span>':t==='reserved'?'<span class="bdg res">Reserved</span>':t==='auction'?'<span class="bdg auc">In auction</span>':(stOf(i)==='available'&&(i.qty>1||(i.sn&&soldOn()))?'<span class="bdg">'+i.qty+' left</span>':'')+(i.sn&&soldOn()&&stOf(i)!=='sold'?'<span class="bdg sold">'+i.sn+' sold</span>':'')}
+function ptText(i,big){const t=stOf(i);if(t==='give'||(t==='reserved'&&i.free))return'FREE';if(t==='offer'){const o=i.off||{};return hiOffOn(i)?(big?'':'Offer ')+money(o.hi):(big?'':'Asking ')+money(o.g||i.price)}if(t==='sold')return i.free?'Claimed':i.sp>0&&SOLDAMT?'Sold '+money(i.sp):'Sold';if(t==='auction'){const a=i.auc||{};if(hiOn(i))return(big?'':'Bid ')+money(a.hi);if(a.sb>0)return(big?'':'Start ')+money(a.sb);return'Auction'}return money(i.price)}
+function badgeH(i){const t=stOf(i);if(t==='give')return'<span class="bdg">Free gift</span>';if(t==='offer')return'<span class="bdg auc">Open to offers</span>';return t==='sold'?'<span class="bdg sold">'+(i.free?'Claimed':'Sold')+'</span>':t==='reserved'?'<span class="bdg res">Reserved</span>':t==='auction'?'<span class="bdg auc">In auction</span>':(stOf(i)==='available'&&(i.qty>1||(i.sn&&soldOn()))?'<span class="bdg">'+i.qty+' left</span>':'')+(i.sn&&soldOn()&&stOf(i)!=='sold'?'<span class="bdg sold">'+i.sn+' sold</span>':'')}
 const stCls=i=>({sold:'sold',reserved:'res',auction:'auc',offer:'auc'})[stOf(i)]||'';
 const stLabel=i=>({sold:i.free?'Claimed':'Sold',reserved:'Reserved',auction:'In auction',give:'Free gift',offer:'Open to offers'})[stOf(i)]||(i.qty>1||(i.sn&&soldOn())?'Available · '+i.qty+' left'+(i.sn&&soldOn()?' · '+i.sn+' sold':''):'Available');
 /* ---------- my bids on this device: so a bidder can see what happened to them ---------- */
@@ -1151,7 +1158,7 @@ function bidDraw(g,o,W,H,img){
   font(500,18);g.fillStyle='#6b7a78';g.fillText(o.meta,P+ix,ty+4);ty+=34;
   y=Math.max(img?top+256:0,ty)+16;rule();
   lab(o.kind==='offer'?'YOUR OFFER':'YOUR BID');y+=52;font(800,56);g.fillStyle='#27272a';g.fillText(fmt(o.amt),P,y);y+=34;
-  font(500,19);g.fillStyle='#6b7a78';g.fillText(o.kind==='offer'?('Guide price '+fmt(o.g)+'  ·  no timer, the item stays open until it is sold'):o.hi>0?'Highest bid when you made this: '+fmt(o.hi)+'  ·  each bid goes up '+fmt(o.inc):(o.sb>0?'Starting bid '+fmt(o.sb)+'  ·  no bids yet when you made this':'No bids yet when you made this'),P,y);y+=34;
+  font(500,19);g.fillStyle='#6b7a78';g.fillText(o.kind==='offer'?('Asking price '+fmt(o.g)+'  ·  no timer, the item stays open until it is sold'):o.hi>0?'Highest bid when you made this: '+fmt(o.hi)+'  ·  each bid goes up '+fmt(o.inc):(o.sb>0?'Starting bid '+fmt(o.sb)+'  ·  no bids yet when you made this':'No bids yet when you made this'),P,y);y+=34;
   if(o.kind!=='offer'){g.strokeStyle='#a1a1aa';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,146);g.fillStyle='#27272a';font(700,16);g.fillText('BIDDING ENDS',P+22,y+34);font(700,26);g.fillText(o.ends,P+22,y+66);
   font(500,18);g.fillText('Time left when this image was made:',P+22,y+94);font(800,30);g.fillText(o.left,P+22,y+124);y+=146+34;}
   rule();lab(o.kind==='offer'?'BUYER':'BIDDER');y+=18;field('Name',o.name);field(o.pl||'Account',o.tel);y+=14;
@@ -1190,7 +1197,7 @@ async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we c
   if(!o.saved){btn.disabled=false;btn.textContent=lbl}else{setTimeout(()=>{btn.disabled=false;btn.textContent=lbl},4000)}}
 let bidURL='';
 $('#shPn').addEventListener('click',e=>{if(!e.target.closest('#bAgain'))return;const bb=$('#bidBox');if(bb)bb.classList.remove('sent');const sl=$('#bSlip');if(sl)sl.style.display='none';const a=$('#bAmt');if(a){a.value='';a.scrollIntoView({behavior:'smooth',block:'center'})}});
-/* ---------- offers: a guide price, anyone can send an offer, no timer ---------- */
+/* ---------- offers: an asking price, anyone can send an offer, no timer ---------- */
 function offTime(ms){return ms?esc(fmtDT(ms)):''}
 const myOffers=i=>myBids.filter(x=>x.k==='o'&&String(x.item)===String(i.id));
 function myOfferState(x){const s=(myStat[x.no]||{}).s;return s==='Accepted'?['Accepted','ok']:s==='Denied'?['Not accepted','no']:['Waiting','wt']}
@@ -1198,8 +1205,8 @@ function offList(i){const o=i.off||{},L=Array.isArray(o.list)?o.list.slice():[];
   return'<div class="mut" style="margin-top:8px">All offers ('+L.length+')</div><ul class="bl">'+L.map(x=>'<li><span><b>'+money(x.a)+'</b> \u00b7 '+esc(x.w||'')+(mine.some(m=>+m.amt===+x.a)?' <em class="me">You</em>':'')+(x.k?' <em class="wt">Waiting</em>':' <em class="ok">Accepted</em>')+'</span><span class="t">'+offTime(x.t)+'</span></li>').join('')+'</ul><div class="mut" style="font-size:12.5px;margin-top:4px">Waiting offers count only after our team accepts them.</div>'}
 function myOffersHTML(i){const L=myOffers(i);if(!L.length)return'';return'<div class="mine"><div class="mut">Your offers on this item</div><ul class="bl">'+L.slice().reverse().map(x=>{const st=myOfferState(x);return'<li><span><b>'+money(x.amt)+'</b> <em class="'+st[1]+'">'+st[0]+'</em></span><span class="t">'+esc(fmtDT(x.at))+'</span></li>'}).join('')+'</ul></div>'}
 function offBox(i){if(stOf(i)!=='offer')return'';const o=i.off||{},g=+o.g||+i.price||0;
-  return'<div class="aucbox offbox"><b>Open to offers</b><div style="margin-top:6px"><div class="mut">Guide price</div><div class="hb">'+money(g)+'</div></div>'+(hiOffOn(i)?'<div style="margin-top:8px"><div class="mut">Highest offer so far</div><div class="hb">'+money(o.hi)+'</div></div>':'')+offList(i)+myOffersHTML(i)+'<div class="mut" style="margin-top:8px">No timer. Send your best offer any time. The item stays available until it is sold.</div></div>'}
-function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Math.round(x/5)*5),opts=[[g,'Guide price'],[r5(g*.9),'10% off'],[r5(g*.8),'20% off']];
+  return'<div class="aucbox offbox"><b>Open to offers</b><div style="margin-top:6px"><div class="mut">Asking price</div><div class="hb">'+money(g)+'</div></div>'+(hiOffOn(i)?'<div style="margin-top:8px"><div class="mut">Highest offer so far</div><div class="hb">'+money(o.hi)+'</div></div>':'')+offList(i)+myOffersHTML(i)+'<div class="mut" style="margin-top:8px">No timer. Send your best offer any time. The item stays available until it is sold.</div></div>'}
+function offerForm(i){const o=i.off||{},g=+o.g||+i.price||0,r5=x=>Math.max(5,Math.round(x/5)*5),opts=[[g,'Asking price'],[r5(g*.9),'10% off'],[r5(g*.8),'20% off']];
   if(CLOSED)return'<div class="order"><h3>Offers are paused</h3><p class="note" style="margin:6px 0 0">'+esc(CLOSEDMSG||'The shop is closed right now. Please check back soon.')+'</p></div>';
   return'<div class="order" id="offBox2"><h3>Make an offer</h3><div class="steps2 ofm"><div><b>1</b><span>Type your offer, your name and your Facebook or Instagram.</span></div><div><b>2</b><span>Tap <u>Send my offer</u>, then save the image and send it to our Facebook page if you can. Our team reviews every offer.</span></div><div><b>3</b><span>Check My orders. If it says Accepted, please message us on Facebook.</span></div></div>'+
    '<div class="cta ofm">'+opts.map((x,k)=>'<button type="button" class="btn'+(k?' g':'')+'" data-ok="'+x[0]+'">'+money(x[0])+' <small style="opacity:.7">'+x[1]+'</small></button>').join('')+'</div>'+

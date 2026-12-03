@@ -664,7 +664,7 @@ function setData(src){
   TERMS=(D.terms&&D.terms.length?D.terms:CONFIG.terms);
   GIVE=(D.give&&+D.give.min>=0)?+D.give.min:1000;
   items=D.items.filter(showSt);
-  ini=(STORE.match(/[A-Za-z0-9]+/g)||['S']).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  ini=(STORE.match(/[A-Za-z0-9]+/g)||[]).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 }
 liveURL=(window.SHOP_DATA&&window.SHOP_DATA.live)||CONFIG.live||'';
 if(liveURL)liveState='loading';
@@ -735,7 +735,7 @@ function toggleSaved(id){id=String(id);const k=saved.indexOf(id);k>-1?saved.spli
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- branding and static text ---------- */
-function drawLogo(el){el.innerHTML=LOGO?'<img src="'+esc(LOGO)+'" alt="" data-i="'+esc(ini)+'" onerror="this.parentNode.textContent=this.dataset.i">':esc(ini)}
+function drawLogo(el){el.style.display=(LOGO||ini)?'':'none';el.innerHTML=LOGO?'<img src="'+esc(LOGO)+'" alt="" data-i="'+esc(ini)+'" onerror="this.parentNode.textContent=this.dataset.i">':esc(ini)}
 const stepHTML=(s,i)=>'<li><div class="n">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><span>'+esc(s[1]||'')+'</span></div></li>';
 function stepsHTML(a,mini){let n=0,sec=0,o='';a.forEach(s=>{const t=String(s[0]);if(t.charAt(0)==='#'){n=0;sec++;if(!mini)o+='<li class="hd">'+esc(t.replace(/^#+\s*/,''))+'</li>';return}if(mini&&sec>1)return;o+=stepHTML(s,n++)});return o}
 function safeU(u){u=String(u||'').trim();return /^(https?:\/\/[^\s"'<>]+|[\w\-./%]+)$/i.test(u)?u:''}
@@ -797,7 +797,7 @@ function paintText(){paintClosed();paintSite();
   $('#owner').textContent=OWNER;
   drawLogo($('#logo'));drawLogo($('#logoF'));
   if(LOGO)$('#fav').href=LOGO;
-  $('#h1').textContent=TAG||'Browse our latest finds';
+  $('#h1').textContent=TAG||'';$('#h1').style.display=TAG?'':'none';
   [['#fbHow',FB],['#igHow',IG]].forEach(x=>{const a=$(x[0]);if(!a)return;if(x[1]){a.href=x[1];a.style.display=''}else a.style.display='none'});
   $('#stepsFull').innerHTML=stepsHTML(STEPS,0);
   $('#notesBox').style.display=NOTES.length?'':'none';$('#notes').innerHTML=NOTES.map(n=>'<li>'+esc(n)+'</li>').join('');

@@ -527,7 +527,8 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .was{color:var(--mu);font-weight:500;font-size:.8em;margin-right:6px;text-decoration:line-through}
 .annm span:after{content:"\2022";margin-left:44px;opacity:.55}
 @keyframes annx{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.annm{animation:none;width:auto;justify-content:center}.annm span:nth-child(n+2){display:none}.annm span:after{content:none}}
+/* announcement always scrolls, even when the phone has Reduce Motion on */
+@media(prefers-reduced-motion:reduce){.annm{animation:annx var(--d,50s) linear infinite!important}}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
 .payM{background:var(--fill);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14.5px;line-height:1.5}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
@@ -592,6 +593,23 @@ nav.wrap.tabs{display:none}
 .ch{display:flex;align-items:center;gap:10px}
 .empty .eic{display:block;color:var(--mu);margin-bottom:8px}
 .empty .eic svg{display:inline-block}
+/* ---- item view: full window (no popup) ---- */
+#sheet .bk{background:var(--bg)}
+#sheet .pn,#sheet .pn{top:0!important;bottom:0!important;left:0;right:0;max-width:none!important;max-height:none!important;height:100%;margin:0;border-radius:0!important;animation:none}
+.sh-top{padding:12px clamp(14px,3vw,40px)}
+@media(min-width:900px){
+  #sheet .pn{overflow-y:auto}
+  .body{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:clamp(24px,4vw,64px)!important;padding:24px clamp(14px,3vw,40px) 32px!important;max-width:1500px;margin:0 auto}
+  .gal{position:static!important}
+  .car{background:none;border-radius:0;overflow:visible}
+  .cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;aspect-ratio:auto;max-height:none;scroll-snap-type:none}
+  .cs img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--fill);scroll-snap-align:none}
+  .cs img:first-child{object-fit:contain}
+  .cn,.nv,.xb,.thumbs{display:none!important}
+  .det{position:sticky;top:76px;align-self:start}
+  .also{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,40px) 40px}
+  .also .ag{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
@@ -789,7 +807,7 @@ nav.wrap.tabs{display:none}
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbySsxOTXCKGluM2BOm-Z3ww4dTVeQi0jyu-DS62ISNZZhjAAFx_0n-38Odhli-LZnED/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbwNneQ3s7iKoBIyOMuKsHYGtWIcDZkjuY12r0TkPlHT5dkHDtAhzupEh9i4-Hy5fSyX/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'',
   tagline:'',
   currency:'₱',

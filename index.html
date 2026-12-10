@@ -1161,6 +1161,7 @@ function openItem(id,push){
    '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Color',esc(i.cr||''))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
    endBox(i)+aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i)+(push===false&&window._landed!==false?'<div style="padding:14px 16px 28px"><button type="button" class="btn" id="shHome2" style="width:100%">Browse the whole shop</button></div>':'');
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#shPn').scrollTop=0;
+  checkPage(i.id);
   if(push!==false)setHash('item-'+encodeURIComponent(i.id));
   wireSheet(ph);
 }
@@ -1394,7 +1395,10 @@ function msUrl(){const f=String(FB||'');let m=f.match(/[?&]id=(\d+)/);if(m)retur
 function msgCopy(no){const k=/^BID-/.test(no)?'bid':/^OFR-/.test(no)?'offer':'order',tx='Hi! My '+k+' '+no+' is Accepted. Can you send me the payment and shipping details?';
   try{navigator.clipboard.writeText(tx).then(()=>toast('Message copied. Paste it in Messenger.',4000),()=>toast('Please tell us your code '+no,4000))}catch(e){toast('Please tell us your code '+no,4000)}}
 /* share an item link */
-function shareItem(){if(!cur)return;const u=location.href.split('#')[0]+'#item-'+encodeURIComponent(cur.id),nm=[cur.brand,cur.title].filter(Boolean).join(' ');
+var noPage={};
+function pageUrl(id){return new URL('i/'+String(id).replace(/[^\w-]/g,'_')+'.html',location.href.split('#')[0]).href}
+function checkPage(id){if(!/^https?:/.test(location.protocol))return;fetch(pageUrl(id),{method:'HEAD',cache:'no-store'}).then(r=>{noPage[id]=r.status===404}).catch(()=>{})}
+function shareItem(){if(!cur)return;const u=/^https?:/.test(location.protocol)&&!noPage[cur.id]?pageUrl(cur.id):location.href.split('#')[0]+'#item-'+encodeURIComponent(cur.id),nm=[cur.brand,cur.title].filter(Boolean).join(' ');
   if(navigator.share)navigator.share({title:nm,text:nm+' ('+cur.id+')',url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u,6000))}catch(e){toast(u,6000)}}}
 document.getElementById('shPn').addEventListener('click',e=>{if(e.target.closest('#shShare'))shareItem();else if(e.target.closest('#shHome,#shHome2')){closeItem();window.scrollTo(0,0)}});
 /* computers only: the cursor on a card fades to the item's second photo, and back when it leaves */

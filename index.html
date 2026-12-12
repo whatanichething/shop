@@ -543,11 +543,11 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .mpan{position:absolute;left:0;top:0;bottom:0;width:min(86vw,380px);background:var(--card);color:var(--tx);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .28s ease;padding-top:env(safe-area-inset-top,0px)}
 .menud.on .mpan{transform:none}
 .mtop{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--ln)}
-.mtop b{font:800 18px var(--hd)}
+.mtop b{font:800 16px var(--hd)}
 .mnav{flex:1;overflow:auto;padding:8px 0}
-.mnav>button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;font:400 20px var(--bd);letter-spacing:.06em;text-transform:uppercase;padding:18px 24px;text-align:left;cursor:pointer}
+.mnav>button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;font:400 15px var(--bd);letter-spacing:.06em;text-transform:uppercase;padding:13px 24px;text-align:left;cursor:pointer}
 .msub{padding:0 0 8px}.msub[hidden]{display:none}
-.msub button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--mu);font:500 16px var(--bd);padding:11px 24px 11px 40px;text-align:left;cursor:pointer}
+.msub button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--mu);font:500 14px var(--bd);padding:9px 24px 9px 40px;text-align:left;cursor:pointer}
 .mfoot{background:var(--fill);padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px))}
 .mnav>button .bw{position:relative;display:inline-flex}.mnav>button .bw .cb{top:-8px;right:-10px}
 .mnav>button .ml{display:flex;align-items:center;gap:14px}
@@ -560,7 +560,7 @@ h3.sh,.panel h3.sh{display:flex;align-items:center;gap:10px;font:800 18px var(--
 .ab-box p{margin:0 0 10px;color:var(--mu)}
 .ab-box ul{margin:0 0 12px;padding-left:20px}.ab-box li{margin:6px 0}
 .ab-x{position:absolute;top:10px;right:10px}
-.mfoot .acc{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:600 16px var(--bd);padding:8px 0;cursor:pointer}
+.mfoot .acc{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:500 14px var(--bd);padding:7px 0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.mpan,.mback{transition:none}}
 .payM b{display:block;margin-bottom:2px}
 .lnk{background:none;border:0;padding:0;color:var(--ac);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -610,6 +610,150 @@ nav.wrap.tabs{display:none}
   .also{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,40px) 40px}
   .also .ag{grid-template-columns:repeat(4,1fr)}
 }
+
+/* ---- Prada-style item page and grid ---- */
+.ph{border-radius:0;background:var(--fill)}
+.ci{padding:12px 2px 0}
+.ci .br{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:700;color:var(--mu);margin-bottom:2px}
+.ci .ti{font-size:14px;font-weight:500;line-height:1.35}
+.ci .pp{margin-top:6px;font-size:14px;font-weight:600}
+.ci .mt{font-size:12.5px;margin-top:4px}
+.heart{background:transparent;box-shadow:none}
+.det h2{font:600 19px/1.3 var(--bd);letter-spacing:0}
+.pr .big{font:500 18px var(--bd);letter-spacing:0}
+.rows{background:none;border:0;border-radius:0;border-top:1px solid var(--ln)}
+.rows .r,.rows .r:nth-child(even){background:none}
+.order{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;margin-top:12px}
+.order h3{display:none}
+.order .cta .btn:not(.g),.dtGo{background:var(--ink);color:var(--bg);border-radius:0;text-transform:uppercase;letter-spacing:.05em;font-size:14px;min-height:52px}
+.dtGo{width:100%;margin-top:10px}
+.dots,.dtH,.dtGo{display:none}
+@media(min-width:900px){
+  .cs{gap:4px}
+  .cs img,.cs img:first-child{aspect-ratio:4/5;object-fit:contain;border-radius:0}
+  .det h2{font-size:22px}
+  .dtGo{display:none!important}
+}
+@media(max-width:899px){
+  .body{display:block!important;padding:0!important;max-width:none}
+  .gal{position:static!important}
+  .car{background:none;border-radius:0}
+  .cs{display:block;overflow:visible;aspect-ratio:auto;max-height:none;scroll-snap-type:none}
+  .cs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--fill);margin-bottom:3px;scroll-snap-align:none;scroll-snap-stop:normal}
+  .cn,.nv,.xb,.thumbs{display:none!important}
+  .dots{display:flex;flex-direction:column;gap:11px;position:fixed;left:14px;top:44%;transform:translateY(-50%);z-index:8;pointer-events:none}
+  .dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);box-sizing:border-box}
+  .dots i.on{background:var(--ink)}
+  #shPn.dopen .dots{display:none}
+  .det{position:sticky;bottom:0;z-index:7;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);padding:0 18px calc(env(safe-area-inset-bottom,0px) + 14px)!important}
+  .det.open{max-height:86vh;overflow-y:auto;overscroll-behavior:contain}
+  .dtH{display:block;width:100%;height:40px;border:0;background:none;position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+  .dtH::after{content:"";position:absolute;left:50%;top:17px;width:56px;height:3px;margin-left:-28px;border-radius:3px;background:var(--ink)}
+  .det h2{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+  .dtGo{display:flex}
+  .det.open .dtGo{display:none}
+  .det:not(.open)>:not(.dtH):not(h2):not(.bnl):not(.pr):not(.order):not(.dtGo){display:none}
+}
+
+.also .ac .ab{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:700;color:var(--mu);margin-top:8px}
+.also .ac .ab+b{margin-top:2px}
+#fs .nv{display:flex;align-items:center;justify-content:center;z-index:5;background:rgba(255,255,255,.22);width:44px;height:64px;font-size:30px;line-height:1}
+#fs .nv.l{left:6px}#fs .nv.r{right:6px}
+#shPn.pastgal .dots{display:none!important}
+@media(max-width:899px){.det.open{overscroll-behavior:auto!important}}
+
+/* ---- clean grid like Prada / Ralph Lauren ---- */
+.grid,.grid{gap:2px!important}
+.card{position:relative}
+.pw{position:relative}
+.pw .open{display:block}
+.pw .addq{position:absolute;left:10px;bottom:10px;z-index:3;width:38px;height:38px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.96);color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.pw .addq.in{background:#111;color:#fff}
+.pw .addq:not([data-a]),.pw .addq:disabled{display:none}
+.cr{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;padding:0 10px 14px 12px}
+.cr .open{flex:1 1 auto;min-width:0;text-align:left}
+.cr .ci{padding:12px 0 0}
+.cr .heart{position:static;flex:0 0 auto;margin-top:6px;width:32px;height:32px;border-radius:50%;background:transparent;box-shadow:none;color:var(--tx)}
+.cr .heart[aria-pressed=true]{color:#d6336c}
+.ph,.ph img{border-radius:0}
+
+/* ---- fixes: full-width photos, panel at the true bottom, brand line ---- */
+.bnl{color:var(--mu);font-size:13.5px;margin-top:4px}
+.cs img,.cs img:first-child{aspect-ratio:auto 3/4;height:auto;object-fit:cover}
+.det:not(.open) .st:not(.res):not(.sold):not(.auc){display:none}
+@media(max-width:899px){
+  #sheet .pn{padding-bottom:0!important}
+  .det{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important}
+  .det:not(.open)>:not(.dtH):not(h2):not(.bnl):not(.pr):not(.order):not(.dtGo){display:none}
+  .det:not(.open) .order .note{display:none}
+  .cs img{margin-bottom:2px}
+}
+
+/* ---- horizontal photos, compact panel, no details in grid ---- */
+.ci .mt{display:none}
+.det:not(.open)>.order:not(.ordc){display:none}
+@media(max-width:899px){
+  .gal{position:relative!important}
+  .cs{display:flex!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory!important;aspect-ratio:auto!important;height:calc(100svh - 300px);min-height:380px;max-height:none!important}
+  .cs img,.cs img:first-child{flex:0 0 100%;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;margin:0!important;scroll-snap-align:center!important;scroll-snap-stop:always!important}
+  .dots{position:absolute;top:12px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:8px;padding:7px 11px;border-radius:999px;background:rgba(0,0,0,.4);z-index:4}
+  .dots i{border-color:#fff}
+  .dots i.on{background:#fff}
+}
+
+/* ---- vertical photos again, details panel open by default ---- */
+@media(max-width:899px){
+  .gal{position:static!important}
+  .cs{display:block!important;overflow:visible!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important;scroll-snap-type:none!important}
+  .cs img,.cs img:first-child{display:block;flex:none;width:100%!important;height:auto!important;aspect-ratio:auto 3/4!important;object-fit:cover!important;margin:0 0 2px!important;scroll-snap-align:none!important}
+  .dots{position:fixed;top:26%;left:14px;right:auto;transform:none;flex-direction:column;gap:11px;padding:0;background:none;border-radius:0;z-index:5}
+  .dots i{border-color:#111;background:rgba(255,255,255,.65)}
+  .dots i.on{background:#111}
+  #shPn.dopen .dots{display:flex}
+  .det.open{max-height:78vh}
+}
+
+/* ---- equal, clean grid ---- */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 8px!important;align-items:stretch}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:32px 12px!important}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.card{min-width:0;width:100%;height:100%}
+.pw{width:100%}
+.ph{aspect-ratio:4/5!important;width:100%;overflow:hidden}
+.ph>img:not(.h2){position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.cr{flex:1 1 auto;padding:0 0 4px 2px!important;gap:2px;align-items:flex-start}
+.cr .open{display:block;min-width:0;width:100%}
+.cr .ci{display:flex;flex-direction:column;height:100%;padding:10px 0 0!important;min-width:0}
+.ci .br{min-height:15px;line-height:15px;font-size:11px!important;margin:0 0 3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .ti{font-size:13.5px!important;line-height:1.35!important;min-height:calc(2*1.35em);-webkit-line-clamp:2;overflow:hidden;word-break:break-word;margin:0}
+.ci .pp{margin-top:auto!important;padding-top:6px;font-size:13.5px!important;display:flex;flex-wrap:wrap;gap:0 7px;align-items:baseline}
+.cr .heart{margin-top:4px!important;width:30px!important;height:30px!important}
+
+/* ---- header: search by menu, wishlist by cart ---- */
+.bar .hbl{display:flex;align-items:center;gap:0}
+#tgSaved{position:relative;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;width:42px;height:42px;padding:0;border-radius:50%}
+#tgSaved .cb{top:2px;right:0}
+#svN:empty{display:none}
+#tgSaved[aria-pressed=true] svg{fill:#d6336c;stroke:#d6336c}
+.acctlink{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--tx);font:500 14px var(--bd);padding:12px 2px 2px;cursor:pointer}
+
+/* ---- full-screen search ---- */
+body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!important;z-index:160!important;background:var(--bg)!important;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 8px) 18px calc(env(safe-area-inset-bottom,0px) + 24px)!important;box-shadow:none!important;clip-path:none!important;margin:0}
+.searchbar .search{display:flex;align-items:center}
+.searchbar .search svg{left:2px}
+.searchbar .search input{border:0!important;border-radius:0!important;background:none!important;height:54px;padding:0 44px 0 38px;font-size:18px;box-shadow:none!important;outline:none}
+.srchx{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--tx);display:flex;align-items:center;justify-content:center}
+.srchRes{margin-top:18px}
+.srchRes h3{margin:22px 0 14px;font:700 15px var(--bd);letter-spacing:.16em;text-transform:uppercase}
+.sr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+@media(min-width:700px){.sr-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sr-c{all:unset;cursor:pointer;display:block;min-width:0}
+.sr-im{aspect-ratio:4/5;background:var(--fill);overflow:hidden}
+.sr-im img{width:100%;height:100%;object-fit:cover;display:block}
+.sr-c b{display:block;margin-top:8px;font:500 13.5px/1.35 var(--bd);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-c em{display:block;font-style:normal;color:var(--mu);font-size:12.5px;margin-top:2px}
+.sr-c span{display:block;font-weight:700;font-size:13.5px;margin-top:3px}
+.sr-none{color:var(--mu);padding:20px 2px}
 </style>
 </head>
 <body>
@@ -617,7 +761,7 @@ nav.wrap.tabs{display:none}
 
 <header class="top">
   <div class="wrap bar">
-    <div class="hbl"><button type="button" id="menuBtn" class="btn sm g ic" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hbl"><button type="button" id="menuBtn" class="btn sm g ic" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" id="srchBtn" class="btn sm g ic" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>
     <div class="lf">
       <a class="brand" href="#shop" aria-label="Home">
         <span class="logo" id="logo"></span>
@@ -625,9 +769,9 @@ nav.wrap.tabs{display:none}
       </a>
     </div>
     <div class="msgs">
-      <button type="button" id="srchBtn" class="btn sm g ic" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button type="button" id="thm" class="btn sm g ic" aria-label="Switch light or dark mode"></button>
       <button type="button" id="acctBtn" class="btn sm g ic" aria-label="My orders and profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+      <button type="button" id="tgSaved" class="btn sm g ic" aria-pressed="false" aria-label="Wishlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-9.3-9.1A5.4 5.4 0 0 1 12 6.3a5.4 5.4 0 0 1 9.3 5.1C19 16.1 12 20.5 12 20.5z"/></svg><i class="cb" id="svN"></i></button>
       <a id="cartBtn" href="#cart" class="btn sm cartb" aria-label="Open cart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1.2 12.2a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1L5 8z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></svg><span>Cart</span><i class="cb" id="cartN" style="display:none">0</i></a>
       <button type="button" class="litebtn" id="tgLite" aria-pressed="false" aria-label="Lite mode" title="Lite mode: uses less internet data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></button>
     </div>
@@ -651,8 +795,11 @@ nav.wrap.tabs{display:none}
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <label class="sr" for="q">Search items</label>
-        <input id="q" type="search" placeholder="Search brand, item or size" autocomplete="off">
+        <input id="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+        <button type="button" id="srchX" class="srchx" aria-label="Close search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
+      <button type="button" id="srchAcct" class="acctlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My orders &amp; profile</button>
+      <div id="srchRes" class="srchRes"></div>
     </div>
     <div id="heroB"></div>
     <div class="hero">
@@ -681,10 +828,6 @@ nav.wrap.tabs{display:none}
       </div>
       <div class="tg">
         <div class="seg" id="seg" role="group" aria-label="Availability"><button type="button" data-stock="" aria-pressed="true">All</button><button type="button" data-stock="in" aria-pressed="false">In stock</button><button type="button" data-stock="out" aria-pressed="false">Out of stock</button></div>
-        <button type="button" class="tgb" id="tgSaved" aria-pressed="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.5s-7-4.4-9.3-9.1A5.4 5.4 0 0 1 12 6.3a5.4 5.4 0 0 1 9.3 5.1C19 16.1 12 20.5 12 20.5z"/></svg>
-          Saved <span id="svN"></span>
-        </button>
       </div>
     </div>
     <div class="cnt"><span id="count"></span><button type="button" id="clear" style="display:none">Clear filters</button></div>
@@ -953,7 +1096,7 @@ document.addEventListener('input',e=>{if(e.target.closest('#orderForm,#bidBox,#o
 let saved=[];try{saved=JSON.parse(localStorage.getItem('shop-saved')||'[]')}catch(e){}
 function persist(){try{localStorage.setItem('shop-saved',JSON.stringify(saved))}catch(e){}}
 const isSaved=id=>saved.indexOf(String(id))>-1;
-function toggleSaved(id){id=String(id);const k=saved.indexOf(id);k>-1?saved.splice(k,1):saved.push(id);persist();$('#svN').textContent=saved.length?'('+saved.length+')':'';if(F.saved&&!saved.length)F.saved=false;sync()}
+function toggleSaved(id){id=String(id);const k=saved.indexOf(id);k>-1?saved.splice(k,1):saved.push(id);persist();$('#svN').textContent=saved.length||'';if(F.saved&&!saved.length)F.saved=false;sync()}
 
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -994,7 +1137,7 @@ function paintSite(){const s=SITE||{};
   if(cp){cp.textContent=f.on!==false&&f.text?f.text:''}}
 function alsoH(i){const w=(SITE&&SITE.also)||{};if(w.on===false||!SITE)return'';const n=Math.max(2,Math.min(8,+w.n||4));
   const L=items.filter(x=>x.id!==i.id&&stOf(x)!=='sold'&&showSt(x)).sort((a,b)=>(b.category===i.category)-(a.category===i.category)).slice(0,n);if(!L.length)return'';
-  return'<div class="also"><h3>'+esc(w.title||'You may also like')+'</h3><div class="ag">'+L.map(x=>{const im=x.thumb||(x.photos&&x.photos[0]);return'<button type="button" class="ac" data-also="'+esc(x.id)+'"><div class="im">'+(im&&!LITE?'<img loading="lazy"'+ia(im,320)+' alt="">':'')+'</div><b>'+esc([x.brand,x.title].filter(Boolean).join(' '))+'</b><span>'+ptText(x,0)+'</span></button>'}).join('')+'</div></div>'}
+  return'<div class="also"><h3>'+esc(w.title||'You may also like')+'</h3><div class="ag">'+L.map(x=>{const im=x.thumb||(x.photos&&x.photos[0]);return'<button type="button" class="ac" data-also="'+esc(x.id)+'"><div class="im">'+(im&&!LITE?'<img loading="lazy"'+ia(im,320)+' alt="">':'')+'</div>'+(x.brand?'<em class="ab">'+esc(x.brand)+'</em>':'')+'<b>'+esc(x.title||'')+'</b><span>'+ptText(x,0)+'</span></button>'}).join('')+'</div></div>'}
 let acctTab='o';
 function stTxt(no,at){const s=myStat[no];if(!s)return Date.now()-(+at||0)>2*864e5?'Closed':'Checking…';if(s.ob)return'Outbid';return s.s==='Pending'?'Waiting for review':s.s==='Accepted'?(s.dl==='To ship'?'To ship':s.dl==='Shipped'?'On the way':s.dl==='Delivered'?'Delivered':'Accepted'):s.s==='Denied'?'Denied':String(s.s||'')}
 let lastChk=0;
@@ -1031,7 +1174,7 @@ function paintText(){paintClosed();paintSite();
   $('#termsBox').innerHTML=TERMS.map((s,i)=>'<details class="tm"'+(i===0?' open':'')+'><summary>'+esc(s[0]||'Terms')+'</summary><ul>'+(s[1]||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
   const dm=$('#demo');
   if(demo){dm.style.display='block';dm.textContent='Preview with sample items. Your real items show here once shop-data.js or your live Google Apps Script feed loads.'}else dm.style.display='none';
-  $('#svN').textContent=saved.length?'('+saved.length+')':'';
+  $('#svN').textContent=saved.length||'';
 }
 
 /* ---------- pages ---------- */
@@ -1106,11 +1249,10 @@ function drawGrid(){ paintDash();paintEnd();paintGiftBan();
   const live=r.filter(i=>stOf(i)!=='sold'),sdl=r.filter(i=>stOf(i)==='sold'),allLive=live.length<=AVN,shown=live.slice(0,AVN).concat(allLive?sdl.slice(0,SOLDN):[]);moreSold(allLive?sdl.length:0);moreItems(live.length);
   $('#grid').innerHTML=shown.map(i=>{
     const n=(i.photos||[]).length,im=i.thumb||(i.photos&&i.photos[0])||'',sv=isSaved(i.id);
-    return '<div class="card'+(stOf(i)==='reserved'?' res':stOf(i)==='sold'?' sold':'')+'"><button type="button" class="open" data-id="'+esc(i.id)+'" aria-label="View '+esc([i.brand,i.title].filter(Boolean).join(' '))+', '+ptText(i)+'"><div class="ph">'+(im&&!LITE?'<img loading="lazy"'+ia(im,stOf(i)==='sold'?240:380)+' alt="">':'<div class="none">'+(im?'Photo hidden to save data':'No photo')+'</div>')+
+    return '<div class="card'+(stOf(i)==='reserved'?' res':stOf(i)==='sold'?' sold':'')+'"><div class="pw"><button type="button" class="open" tabindex="-1" data-id="'+esc(i.id)+'" aria-label="View '+esc([i.brand,i.title].filter(Boolean).join(' '))+', '+ptText(i)+'"><div class="ph">'+(im&&!LITE?'<img loading="lazy"'+ia(im,stOf(i)==='sold'?240:380)+' alt="">':'<div class="none">'+(im?'Photo hidden to save data':'No photo')+'</div>')+
       '<div class="bd">'+(stOf(i)==='available'&&+i.was>+i.price?'<span class="bdg sale">SALE</span>':'')+badgeH(i)+'</div>'+
-      (n>1?'<span class="np"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5L5 19"/></svg>'+n+'</span>':'')+'<span class="pt">'+wasTag(i)+ptText(i)+'</span></div>'+
-      '<div class="ci"><div class="br">'+esc(i.brand||'')+'</div><div class="ti">'+esc(i.title)+'</div><div class="mt">'+esc([i.size&&'Size '+i.size,(i.w&&i.l)?i.w+' × '+i.l+' in':'',i.condition,i.cr&&'Color '+i.cr].filter(Boolean).join(' · '))+'</div></div></button>'+
-      '<button type="button" class="heart" data-h="'+esc(i.id)+'" aria-pressed="'+sv+'" aria-label="'+(sv?'Remove from saved':'Save item')+'">'+heartSVG+'</button>'+addBtn(i)+'</div>'}).join('');
+      (n>1?'<span class="np"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5L5 19"/></svg>'+n+'</span>':'')+'</div></button>'+addBtn(i)+'</div><div class="cr"><button type="button" class="open" data-id="'+esc(i.id)+'"><div class="ci"><div class="br">'+esc(i.brand||'')+'</div><div class="ti">'+esc(i.title)+'</div><div class="pp">'+wasTag(i)+ptText(i)+'</div><div class="mt">'+esc([i.size&&'Size '+i.size,(i.w&&i.l)?i.w+' × '+i.l+' in':'',i.condition,i.cr&&'Color '+i.cr].filter(Boolean).join(' · '))+'</div></div></button>'+
+      '<button type="button" class="heart" data-h="'+esc(i.id)+'" aria-pressed="'+sv+'" aria-label="'+(sv?'Remove from wishlist':'Add to wishlist')+'">'+heartSVG+'</button></div></div>'}).join('');
 }
 function sync(){srchDot();drawChips();drawGrid();$('#tgSaved').setAttribute('aria-pressed',F.saved);document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stock===F.stock));$('#tgLite').setAttribute('aria-pressed',LITE)}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.cat=b.dataset.c;sync()});
@@ -1123,9 +1265,9 @@ $('#pMin').addEventListener('input',e=>{F.min=pv(e.target.value);drawGrid()});
 $('#pMax').addEventListener('input',e=>{F.max=pv(e.target.value);drawGrid()});
 function inSt(i){const t=stOf(i);return t!=='sold'&&t!=='reserved'}
 $('#seg').onclick=e=>{const b=e.target.closest('button[data-stock]');if(!b)return;F.stock=b.dataset.stock;sync();$('#clear').style.display=isActive()?'':'none'};
-$('#tgSaved').onclick=()=>{F.saved=!F.saved;sync()};
+$('#tgSaved').onclick=()=>{const go=()=>{F.saved=!F.saved;sync();if(F.saved&&!saved.length)toast('Your wishlist is empty. Tap the heart on an item to add it.')};if((location.hash||'#shop')!=='#shop'){location.hash='#shop';setTimeout(go,250)}else go()};
 $('#giftBan').addEventListener('click',e=>{if(e.target.closest('#giftBanBtn')){F.gift=!F.gift;sync();if(F.gift){try{$('#grid').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}}});
-$('#acctBtn').onclick=acctOpen;$('#acctOv').onclick=acctClose;
+$('#acctBtn').onclick=acctOpen;$('#srchAcct').onclick=acctOpen;$('#acctOv').onclick=acctClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#acct').classList.contains('on'))acctClose()});
 $('#acctPn').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
   if(a==='x')acctClose();else if(a==='o'||a==='p'){acctTab=a;acctDraw()}
@@ -1147,7 +1289,7 @@ let cur=null,curK=0;
 const row=(l,v)=>v||v===0?'<div class="r"><span>'+l+'</span><b>'+v+'</b></div>':'';
 function openItem(id,push){
   const i=items.filter(x=>String(x.id)===String(id))[0];if(!i)return;
-  cur=i;curK=0;setTimeout(loadMyBids,300);const phAll=i.photos&&i.photos.length?i.photos:(i.thumb?[i.thumb]:[]),ph=(LITE&&!LITE_OPEN[i.id])?phAll.slice(0,1):phAll;
+  cur=i;curK=0;recAdd(i.id);setTimeout(loadMyBids,300);const phAll=i.photos&&i.photos.length?i.photos:(i.thumb?[i.thumb]:[]),ph=(LITE&&!LITE_OPEN[i.id])?phAll.slice(0,1):phAll;
   const name=[i.brand,i.title].filter(Boolean).join(' ');
   const flaw=i.issue&&i.issue!=='None'?esc(i.issue):'';
   $('#shPn').innerHTML=
@@ -1155,11 +1297,11 @@ function openItem(id,push){
    '<div class="body"><div class="gal"><div class="car">'+saleChip(i)+'<div class="cs" id="cs">'+(ph.length?ph.map((p,k)=>'<img'+(k?' loading="lazy"':'')+ia(p,LITE?640:1000)+' alt="'+esc(i.title)+' photo '+(k+1)+'" data-k="'+k+'">').join(''):'<div class="none">No photo yet</div>')+'</div>'+
      (ph.length>1?'<span class="cn" id="cn">1 / '+ph.length+'</span><button type="button" class="nv l" id="cl" aria-label="Previous photo">‹</button><button type="button" class="nv r" id="cr" aria-label="Next photo">›</button>':'')+
      (ph.length?'<button type="button" class="xb" id="xb" aria-label="View full size"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>':'')+'</div>'+
-     (ph.length>1?'<div class="thumbs" id="th">'+ph.map((p,k)=>'<img loading="lazy"'+ia(p,160)+' data-k="'+k+'" class="'+(k?'':'on')+'" alt="">').join('')+'</div>':'')+(phAll.length>ph.length?'<button type="button" class="btn" data-litemore="'+esc(i.id)+'" style="margin:10px 0;width:100%">Load all '+phAll.length+' photos</button>':'')+'</div>'+
-   '<div class="det"><h2>'+esc(name)+'</h2><div class="pr"><span class="big"'+''+'>'+wasTag(i)+ptText(i,1)+'</span><span class="st '+stCls(i)+'">'+stLabel(i)+'</span></div>'+
+     (ph.length>1?'<div class="dots" id="dots">'+ph.map(()=>'<i></i>').join('')+'</div>':'')+(ph.length>1?'<div class="thumbs" id="th">'+ph.map((p,k)=>'<img loading="lazy"'+ia(p,160)+' data-k="'+k+'" class="'+(k?'':'on')+'" alt="">').join('')+'</div>':'')+(phAll.length>ph.length?'<button type="button" class="btn" data-litemore="'+esc(i.id)+'" style="margin:10px 0;width:100%">Load all '+phAll.length+' photos</button>':'')+'</div>'+
+   '<div class="det" id="det"><button type="button" class="dtH" id="dtH" aria-label="Show or hide details" aria-expanded="false"></button><h2>'+esc(i.title||name)+'</h2>'+(i.brand?'<div class="bnl">'+esc(i.brand)+'</div>':'')+'<div class="pr"><span class="big"'+''+'>'+wasTag(i)+ptText(i,1)+'</span><span class="st '+stCls(i)+'">'+stLabel(i)+'</span></div>'+
    (flaw?'<div class="flaw"><b>Flaws:</b> '+flaw+'</div>':'')+
    '<div class="rows">'+row('Size',esc(i.size))+row('Brand',esc(i.brand))+row('Category',esc(i.category))+row('Condition',esc(i.condition))+row('Color',esc(i.cr||''))+row('Width',i.w?esc(i.w)+' in':'')+row('Length',i.l?esc(i.l)+' in':'')+row('Item code',esc(i.id))+'</div>'+
-   endBox(i)+aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i)+(push===false&&window._landed!==false?'<div style="padding:14px 16px 28px"><button type="button" class="btn" id="shHome2" style="width:100%">Browse the whole shop</button></div>':'');
+   endBox(i)+aucBox(i)+(stOf(i)==='auction'?bidForm(i):'')+offBox(i)+(stOf(i)==='offer'?offerForm(i):'')+'<div class="order ordc"'+(stOf(i)==='auction'||stOf(i)==='offer'?' style="display:none"':'')+'><h3>Want this item?</h3><div class="cta" id="addw"></div><p class="note" style="margin:10px 0 0">'+orderNote(i)+'</p></div></div></div>'+alsoH(i)+(push===false&&window._landed!==false?'<div style="padding:14px 16px 28px"><button type="button" class="btn" id="shHome2" style="width:100%">Browse the whole shop</button></div>':'');
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#shPn').scrollTop=0;
   checkPage(i.id);
   if(push!==false)setHash('item-'+encodeURIComponent(i.id));
@@ -1169,12 +1311,40 @@ function wireSheet(ph){
   const cs=$('#cs');
   $('#shX').onclick=closeItem;
   const go=k=>{k=Math.max(0,Math.min(ph.length-1,k));cs.scrollTo({left:k*cs.clientWidth,behavior:'smooth'})};
-  cs.addEventListener('scroll',()=>{const k=Math.round(cs.scrollLeft/Math.max(1,cs.clientWidth));curK=k;const n=$('#cn');if(n)n.textContent=(k+1)+' / '+ph.length;$$('#th img').forEach((t,j)=>t.classList.toggle('on',j===k))});
+  cs.addEventListener('scroll',()=>{const k=Math.round(cs.scrollLeft/Math.max(1,cs.clientWidth));curK=k;$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===k));const n=$('#cn');if(n)n.textContent=(k+1)+' / '+ph.length;$$('#th img').forEach((t,j)=>t.classList.toggle('on',j===k))});
   if($('#cl')){$('#cl').onclick=()=>go(curK-1);$('#cr').onclick=()=>go(curK+1)}
   if($('#th'))$('#th').addEventListener('click',e=>{const t=e.target.closest('img');if(t)go(+t.dataset.k)});
   cs.addEventListener('click',e=>{const t=e.target.closest('img');if(t)openFS(ph,+t.dataset.k)});
   if($('#xb'))$('#xb').onclick=()=>openFS(ph,curK);
   paintAdd();fillBid();fillOff();tickCd();
+  const pn=$('#shPn'),det=$('#det'),H=$('#dtH');pn.classList.remove('dopen');
+  if(det&&H){const mob=()=>matchMedia('(max-width:899px)').matches;
+    const tg=o=>{const v=o===undefined?!det.classList.contains('open'):o;det.style.height=det.style.maxHeight=det.style.transition=det.style.overflow='';det.classList.toggle('open',v);pn.classList.toggle('dopen',v);H.setAttribute('aria-expanded',v)};
+    const h2=det.querySelector('h2');
+    /* drag the bar (or the title) up and down; tap still toggles */
+    const drag=el=>{let y0=0,t0=0,h0=0,hc=0,hm=0,was=false,on=false,my=0,py=0,pt=0,v=0;
+      el.addEventListener('pointerdown',e=>{if(!mob()||(e.pointerType==='mouse'&&e.button))return;
+        on=true;my=0;y0=py=e.clientY;t0=pt=Date.now();v=0;was=det.classList.contains('open');
+        det.style.transition='';det.style.height=det.style.maxHeight='';
+        h0=det.offsetHeight;det.classList.remove('open');hc=det.offsetHeight;det.classList.add('open');
+        det.style.maxHeight='none';det.style.height='auto';hm=Math.min(det.scrollHeight,Math.round(innerHeight*.78));if(hm<hc+80)hm=hc+80;
+        if(!was)h0=hc;det.style.height=h0+'px';det.style.overflow='hidden';
+        try{el.setPointerCapture(e.pointerId)}catch(x){}});
+      el.addEventListener('pointermove',e=>{if(!on)return;const dy=e.clientY-y0;my=Math.max(my,Math.abs(dy));
+        const n=Date.now();if(n>pt){v=(e.clientY-py)/(n-pt);py=e.clientY;pt=n}
+        if(my<6)return;pn.classList.add('dopen');
+        det.style.height=Math.max(hc,Math.min(hm,h0-dy))+'px'});
+      const end=e=>{if(!on)return;on=false;
+        if(my<6){tg(!was?true:false);return}
+        const dy=y0-e.clientY;let open;
+        if(v<-.4)open=true;else if(v>.4)open=false;else open=was?dy>-50:dy>50;
+        det.style.transition='height .22s ease';det.style.height=(open?hm:hc)+'px';
+        setTimeout(()=>tg(open),230)};
+      el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)};
+    drag(H);if(h2)drag(h2);
+    const t=cur&&stOf(cur);if(t==='auction'||t==='offer'){const b=document.createElement('button');b.type='button';b.className='btn dtGo';b.textContent=t==='auction'?'Bid or see details':'Make an offer';b.onclick=()=>tg(true);const pr=det.querySelector('.pr');if(pr)pr.after(b)}}
+  const gl=pn.querySelector('.gal'),pg=()=>{if(gl)pn.classList.toggle('pastgal',gl.getBoundingClientRect().bottom<innerHeight*.55)};pn.classList.remove('pastgal');pn.onscroll=pg;
+  const dd=$$('#dots i');if(dd.length&&'IntersectionObserver' in window){dd[0].classList.add('on');const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.k;curK=k;dd.forEach((d,j)=>d.classList.toggle('on',j===k))}})},{root:pn,threshold:[.5]});$$('#cs img').forEach(x=>io.observe(x))}
 }
 function closeItem(){window._landed=false;$('#sheet').classList.remove('on');document.body.style.overflow='';cur=null;if(/^#item-/.test(location.hash))setHash('shop')}
 $('#shBk').addEventListener('click',closeItem);
@@ -1487,7 +1657,8 @@ const isGift=i=>!!i&&stOf(i)==='give',paidSub=()=>cart.reduce((a,x)=>{const i=by
 function addCart(id){if(CLOSED){toast('The shop is closed right now.');return}const i=byId(id);if(!i||!canBuy(i)||inCart(id))return;if(isGift(i)&&giftN()>=giftMax()){toast(giftMax()?'You can have 1 free gift per order.':'Spend '+money(GIVE)+' on other items to unlock a free gift.',5000);return}setQty(id,1,1)}
 function delCart(id){cart=cart.filter(x=>x.id!==String(id));saveCart();cartChanged()}
 function cartChanged(){const b=$('#mk');if(b){b.disabled=false;delete b.dataset.busy}paintCart();drawGrid();paintAdd()}
-function addBtn(i){const t=stOf(i);if(CLOSED&&t!=='sold')return'<button type="button" class="addq" disabled>Shop closed</button>';if(t==='sold')return'<button type="button" class="addq" disabled>'+(i.free?'Claimed':'Sold')+'</button>';if(t==='reserved')return'<button type="button" class="addq" disabled>Reserved</button>';if(t==='auction')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Place a bid</button>';if(t==='offer')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Make an offer</button>';if(t==='give'&&!inCart(i.id)&&giftN()>=giftMax())return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Free with '+(GIVE>0?money(GIVE)+' spend':'any purchase')+'</button>';const c=inCart(i.id);return '<button type="button" class="addq'+(c?' in':'')+'" data-a="'+esc(i.id)+'"'+(i.res?' disabled':'')+'>'+(i.res?'Reserved':c?'In cart'+(qIn(i.id)>1?' ('+qIn(i.id)+')':'')+' ✓ View cart':t==='give'?'Add free gift':'Add to cart')+'</button>'}
+const bagAdd='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 11.5v5M9.5 14h5"/></svg>',bagIn='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 14l2 2 3.5-4"/></svg>';
+function addBtn(i){const t=stOf(i);if(CLOSED&&t!=='sold')return'<button type="button" class="addq" disabled>Shop closed</button>';if(t==='sold')return'<button type="button" class="addq" disabled>'+(i.free?'Claimed':'Sold')+'</button>';if(t==='reserved')return'<button type="button" class="addq" disabled>Reserved</button>';if(t==='auction')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Place a bid</button>';if(t==='offer')return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Make an offer</button>';if(t==='give'&&!inCart(i.id)&&giftN()>=giftMax())return'<button type="button" class="addq" data-o="'+esc(i.id)+'">Free with '+(GIVE>0?money(GIVE)+' spend':'any purchase')+'</button>';const c=inCart(i.id);return '<button type="button" class="addq'+(c?' in':'')+'" data-a="'+esc(i.id)+'"'+(i.res?' disabled':'')+' aria-label="'+(c?'In cart. View cart':t==='give'?'Add free gift':'Add to cart')+'">'+(c?bagIn:bagAdd)+'</button>'}
 function paintAdd(){const w=$('#addw');if(!w||!cur)return;
   const t=stOf(cur);if(t==='sold'||t==='reserved'||CLOSED){w.innerHTML='<button type="button" class="btn" disabled style="opacity:.5">'+(t==='sold'?(cur.free?'Claimed':'Sold'):t==='reserved'?'Reserved':'Shop closed')+'</button>';return}
   if(t==='offer'){w.innerHTML='';return}
@@ -1614,7 +1785,7 @@ function menuOpen(){let m=$('#menuD');
     '<button type="button" data-m="prod" aria-expanded="false"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Products</span><span class="ar">→</span></button><div class="msub" id="msub" hidden><button type="button" data-m="cat" data-c="">All products</button>'+(cats||[]).map(c=>'<button type="button" data-m="cat" data-c="'+esc(c)+'">'+esc(c)+'<i style="font-style:normal">'+catCount(c)+'</i></button>').join('')+'</div>'+
     (vis('#navSale')?'<button type="button" data-m="sale"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg>Sale!</span></button>':'')+(vis('#navAuc')?'<button type="button" data-m="auc"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6"/><path d="M11 7l6 6"/><path d="M12.5 5.5l5 5-8 8-5-5z"/><path d="M3 21h9"/></svg>Auction</span></button>':'')+(vis('#navEnd')?'<button type=\"button\" data-m=\"end\"><span class=\"ml\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4l6 6\"/><path d=\"M11 7l6 6\"/><path d=\"M12.5 5.5l5 5-8 8-5-5z\"/><path d=\"M3 21h9\"/></svg>Auction results</span></button>':'')+
     '<button type="button" data-m="page" data-h="how"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>How to order</span></button><button type="button" data-m="page" data-h="cart"><span class="ml"><span class="bw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1.2 12.2a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1L5 8z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></svg>'+(cn&&cn!=='0'?'<i class="cb">'+esc(cn)+'</i>':'')+'</span>Cart</span></button><button type="button" data-m="page" data-h="terms"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Terms &amp; policies</span></button><button type="button" data-m="about"><span class="ml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>About us</span></button></nav>'+
-    '<div class="mfoot"><button type="button" class="acc" data-m="acct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My orders &amp; profile</button><button type="button" class="acc" data-m="thm"><i class="ti" aria-hidden="true">'+(isDark()?SUN:MOON)+'</i>Light / dark mode</button><button type="button" class="acc" data-m="lite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Lite mode (saves data)</button><div class="soc">'+(($('#soc')||{}).innerHTML||'')+'</div></div></aside>';
+    '<div class="mfoot"><button type="button" class="acc" data-m="thm"><i class="ti" aria-hidden="true">'+(isDark()?SUN:MOON)+'</i>Light / dark mode</button><button type="button" class="acc" data-m="lite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Lite mode (saves data)</button><div class="soc">'+(($('#soc')||{}).innerHTML||'')+'</div></div></aside>';
   m.classList.add('on');document.body.style.overflow='hidden';$('#menuBtn').setAttribute('aria-expanded','true')}
 function menuClick(e){const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
   if(k==='prod'){const s=$('#msub'),o=s.hidden;s.hidden=!o;b.setAttribute('aria-expanded',o);b.querySelector('.ar').textContent=o?'↓':'→';return}
@@ -1648,7 +1819,17 @@ function aboutOpen(){let m=$('#aboutD');
   m.classList.add('on');document.body.style.overflow='hidden'}
 document.addEventListener('click',ev=>{if(ev.target.closest('#menuBtn'))menuOpen()});
 
-function srchSet(on){document.body.classList.toggle('srchOn',on);const b=$('#srchBtn');if(b)b.setAttribute('aria-expanded',on)}
+function srchSet(on){document.body.classList.toggle('srchOn',on);const b=$('#srchBtn');if(b)b.setAttribute('aria-expanded',on);
+  if(on){document.body.style.overflow='hidden';drawSrch()}else if(!$('#sheet').classList.contains('on')&&!$('#acct').classList.contains('on'))document.body.style.overflow=''}
+function recGet(){try{return JSON.parse(localStorage.getItem('shop-recent')||'[]')}catch(e){return[]}}
+function recAdd(id){id=String(id);let r=recGet().filter(x=>x!==id);r.unshift(id);try{localStorage.setItem('shop-recent',JSON.stringify(r.slice(0,10)))}catch(e){}}
+function srchCard(x){const im=x.thumb||(x.photos&&x.photos[0]);return'<button type="button" class="sr-c" data-sr="'+esc(x.id)+'"><div class="sr-im">'+(im&&!LITE?'<img loading="lazy"'+ia(im,320)+' alt="">':'')+'</div><b>'+esc(x.title||'')+'</b>'+(x.brand?'<em>'+esc(x.brand)+'</em>':'')+'<span>'+ptText(x,0)+'</span></button>'}
+function drawSrch(){const el=$('#srchRes');if(!el)return;const q=(F.q||'').trim();let L,t;
+  if(q){L=filtered().slice(0,24);t='Results'}else{L=recGet().map(byId).filter(Boolean);t='Recently viewed'}
+  el.innerHTML=L.length?'<h3>'+t+'</h3><div class="sr-g">'+L.map(srchCard).join('')+'</div>':(q?'<p class="sr-none">No items found for “'+esc(q)+'”.</p>':'')}
+document.addEventListener('click',ev=>{if(ev.target.closest('#srchX')){srchSet(false);return}const c=ev.target.closest('[data-sr]');if(c){srchSet(false);openItem(c.dataset.sr)}});
+document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='q')drawSrch()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target&&ev.target.id==='q'){ev.preventDefault();ev.target.blur();srchSet(false);const g=$('#grid');if(g&&g.scrollIntoView)setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),80)}});
 function srchDot(){const b=$('#srchBtn');if(b)b.classList.toggle('has',!!F.q)}
 document.addEventListener('click',ev=>{if(!ev.target.closest('#srchBtn'))return;
   const onShop=(location.hash||'#shop')==='#shop';

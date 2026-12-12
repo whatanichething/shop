@@ -1267,7 +1267,7 @@ function inSt(i){const t=stOf(i);return t!=='sold'&&t!=='reserved'}
 $('#seg').onclick=e=>{const b=e.target.closest('button[data-stock]');if(!b)return;F.stock=b.dataset.stock;sync();$('#clear').style.display=isActive()?'':'none'};
 $('#tgSaved').onclick=()=>{const go=()=>{F.saved=!F.saved;sync();if(F.saved&&!saved.length)toast('Your wishlist is empty. Tap the heart on an item to add it.')};if((location.hash||'#shop')!=='#shop'){location.hash='#shop';setTimeout(go,250)}else go()};
 $('#giftBan').addEventListener('click',e=>{if(e.target.closest('#giftBanBtn')){F.gift=!F.gift;sync();if(F.gift){try{$('#grid').scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}}});
-$('#acctBtn').onclick=acctOpen;$('#srchAcct').onclick=acctOpen;$('#acctOv').onclick=acctClose;
+$('#acctBtn').onclick=acctOpen;$('#srchAcct').onclick=()=>{srchSet(false);acctOpen()};$('#acctOv').onclick=acctClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#acct').classList.contains('on'))acctClose()});
 $('#acctPn').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
   if(a==='x')acctClose();else if(a==='o'||a==='p'){acctTab=a;acctDraw()}

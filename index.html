@@ -950,7 +950,7 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbwheAkeG2E65wnzSA3mqo2L5AXDuPupxCaaNVdtPLvDHZW6NxSq1QsoCLNk7fdwFQc/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbwAJ3yyU1vKHa3Q8n9ZdknFd7kyRrNfAx52b7rk3AMohw66nIxNuQaRg_JwXgol3cI/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'',
   tagline:'',
   currency:'₱',
@@ -1503,7 +1503,7 @@ function bidDraw(g,o,W,H,img){
   if(o.kind!=='offer'){g.strokeStyle='#a1a1aa';g.lineWidth=2;g.strokeRect(P+1,y,W-2*P-2,146);g.fillStyle='#27272a';font(700,16);g.fillText('BIDDING ENDS',P+22,y+34);font(700,26);g.fillText(o.ends,P+22,y+66);
   font(500,18);g.fillText('Time left when this image was made:',P+22,y+94);font(800,30);g.fillText(o.left,P+22,y+124);y+=146+34;}
   rule();lab(o.kind==='offer'?'BUYER':'BIDDER');y+=18;field('Name',o.name);field(o.pl||'Account',o.tel);y+=14;
-  const sl=(typeof D!=='undefined'&&D&&D.slip)||{},mt=o.kind==='offer'?(String(sl.offer||'').trim()||"Send this image to our official social media account so we can find your offer fast. An offer is not a purchase. It counts only after we accept it. We may accept more than one offer, so the item goes to the first buyer who pays."):o.saved?(String(sl.bid||'').trim()||"Keep this image as your copy. Sending it is optional. Your bid counts, and shows as the highest bid, only after we accept it. Your address is only asked from the winner."):'Please send this image to our official social media account before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.';return impBox(g,y,W,P,String(sl.title||'').trim()||'Important: message us',mt,font,wrap)}
+  const sl=(typeof D!=='undefined'&&D&&D.slip)||{},mt=o.kind==='offer'?(String(sl.offer||'').trim()||"Send this image to our official social media account so we can find your offer fast. An offer is not a purchase. It counts only after we accept it. We may accept more than one offer, so the item goes to the first buyer who pays."):o.saved?((/before bidding ends/i.test(sl.bid||'')?'':String(sl.bid||'').trim())||"Sending this image is optional. Your bid counts, and shows as the highest bid, only after we accept it. Questions? Message us on Facebook or Instagram. Your address is only asked from the winner."):'Please send this image to our official social media account before bidding ends. The highest bid may go up while you bid, so our team will review every bid. Your bid counts only after we confirm it.';return impBox(g,y,W,P,o.kind!=='offer'&&o.saved?'Your bid has been sent':(String(sl.title||'').trim()||'Important: message us'),mt,font,wrap)}
 async function makeBid(){if(CLOSED){toast('The shop is closed right now, so we cannot take bids.');return}
   const i=cur&&byId(cur.id),er=$('#bErr');
   if(!i||stOf(i)!=='auction'){toast('This item is no longer in an auction.');return}

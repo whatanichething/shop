@@ -313,7 +313,8 @@ footer nav a{margin-right:14px;text-decoration:none;font-weight:600}
 .soc{display:flex;gap:14px;margin-top:14px}
 .soc a{width:38px;height:38px;border-radius:50%;background:var(--fill);color:var(--tx);display:inline-flex;align-items:center;justify-content:center}
 .copy{margin:10px 0 0;color:var(--mu);font-size:13px}
-footer .soc,footer .copy{flex-basis:100%;margin-top:0}.soc:empty,.copy:empty{display:none}
+footer .soc,footer .copy{flex-basis:100%;margin-top:0}.soc:empty,.copy:empty,.dev:empty{display:none}
+.dev{margin:6px 0 0;color:var(--mu);font-size:12px;flex-basis:100%}.dev b{color:var(--tx)}.dev a{color:inherit;font-weight:600;text-decoration:underline}
 
 #acct{position:fixed;inset:0;z-index:110;display:none}#acct.on{display:block}
 .apn{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--tx);border-radius:22px 22px 0 0;max-width:640px;margin:0 auto;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
@@ -396,6 +397,7 @@ footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:14px
 footer .soc,footer .copy{flex-basis:auto;margin:0}
 footer .soc{justify-content:center;gap:12px}
 footer .soc a{width:44px;height:44px}
+footer .dev{flex-basis:auto;margin:0}
 @media(max-width:760px){footer{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}body.hasbar #toast{bottom:170px!important}}
 /* cart tab */
 .tabs a[data-p=cart] .tb{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--tag);color:var(--tagx);font:800 12px/20px var(--hd);padding:0 6px;margin-left:4px;font-style:normal;vertical-align:middle}
@@ -906,7 +908,7 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 <footer>
   <div class="wrap">
     <a class="brand" href="#shop"><span class="logo" id="logoF"></span><span class="bn"><b id="storeF"></b><small id="foot"></small></span></a>
-    <div class="soc" id="soc"></div><p class="copy" id="copy"></p>
+    <div class="soc" id="soc"></div><p class="copy" id="copy"></p><p class="dev" id="dev"></p>
   </div>
 </footer>
 
@@ -1134,7 +1136,10 @@ function paintSite(){const s=SITE||{};
       w.appendChild(tx);hb.appendChild(w)}}}
   const f=s.foot||{},soc=document.getElementById('soc'),cp=document.getElementById('copy');
   if(soc){soc.innerHTML='';if(f.on!==false)['fb','ig','tt'].forEach(k=>{const raw0=String(f[k]||(k==='fb'?FB:k==='ig'?IG:'')||'').trim(),raw=raw0&&!/^https?:\/\//i.test(raw0)&&/^(www\.|m\.me|fb\.me|facebook\.com|instagram\.com|tiktok\.com)/i.test(raw0)?'https://'+raw0:raw0,u=/^https?:\/\//i.test(raw)?raw:'';if(!u)return;const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener noreferrer';l.setAttribute('aria-label',SOC_NM[k]);l.innerHTML=SOC_IC[k];soc.appendChild(l)})}
-  if(cp){cp.textContent=f.on!==false&&f.text?f.text:''}}
+  if(cp){cp.textContent=f.on!==false&&f.text?f.text:''}
+  const dv=document.getElementById('dev'),d=f.dev||{};
+  if(dv){dv.textContent='';if(d.name){dv.appendChild(document.createTextNode('Developed by '));const b=document.createElement('b');b.textContent=d.name;dv.appendChild(b);
+    [['fb','Facebook'],['ig','Instagram'],['tt','TikTok'],['url','Website']].forEach(([k,n])=>{let r=String(d[k]||'').trim();if(r&&!/^https?:\/\//i.test(r)&&/\./.test(r))r='https://'+r;if(!/^https?:\/\//i.test(r))return;const a=document.createElement('a');a.href=r;a.target='_blank';a.rel='noopener noreferrer';a.textContent=n;dv.appendChild(document.createTextNode(' · '));dv.appendChild(a)})}}}
 function alsoH(i){const w=(SITE&&SITE.also)||{};if(w.on===false||!SITE)return'';const n=Math.max(2,Math.min(8,+w.n||4));
   const L=items.filter(x=>x.id!==i.id&&stOf(x)!=='sold'&&showSt(x)).sort((a,b)=>(b.category===i.category)-(a.category===i.category)).slice(0,n);if(!L.length)return'';
   return'<div class="also"><h3>'+esc(w.title||'You may also like')+'</h3><div class="ag">'+L.map(x=>{const im=x.thumb||(x.photos&&x.photos[0]);return'<button type="button" class="ac" data-also="'+esc(x.id)+'"><div class="im">'+(im&&!LITE?'<img loading="lazy"'+ia(im,320)+' alt="">':'')+'</div>'+(x.brand?'<em class="ab">'+esc(x.brand)+'</em>':'')+'<b>'+esc(x.title||'')+'</b><span>'+ptText(x,0)+'</span></button>'}).join('')+'</div></div>'}

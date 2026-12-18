@@ -204,13 +204,18 @@ footer nav a{margin-right:14px;text-decoration:none;font-weight:600}
 .shot{margin:10px 2px 0;font-size:13px;color:var(--mu)}
 
 /* full-size viewer */
-#fs{position:fixed;inset:0;z-index:300;background:#000;display:none;flex-direction:column}
+#fs{position:fixed;inset:0;z-index:300;background:#fff;display:none;flex-direction:column}
 #fs.on{display:flex}
-#fs .fc{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pinch-zoom}
-#fs .fc::-webkit-scrollbar{display:none}
-#fs .fc img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
-#fs .ft{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;color:#fff;font-size:14px;background:linear-gradient(#000a,transparent);pointer-events:none}
-#fs .ft button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px}
+#fs .fc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;background:#fff}
+#fs .fc img{display:block;width:100%;height:auto;margin:0;background:#fff}
+#fs .fth{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 64px);bottom:14px;width:46px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none;z-index:6;background:none;pointer-events:none}
+#fs .fth::-webkit-scrollbar{display:none}
+#fs .fth img{display:block;width:46px;height:46px;object-fit:cover;flex:0 0 auto;border:0;border-radius:3px;opacity:.85;cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#fs .fth img.on{opacity:1;outline:2px solid #fff;outline-offset:-2px}
+#fs .nv{display:none!important}
+#fs .ft{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;color:#111;font-size:14px;font-weight:600;background:none;pointer-events:none}
+#fs .ft span{background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;font-size:13px}
+#fs .ft button{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#111;font-size:20px}
 
 #demo{background:var(--warnbg);color:var(--warn);font-size:13.5px;padding:9px 14px;text-align:center;display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:400;max-width:90vw}
@@ -932,6 +937,7 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 <div id="fs" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="ft"><span id="fsn"></span><button type="button" id="fsx" aria-label="Close">✕</button></div>
   <div class="fc" id="fsc"></div>
+  <div class="fth" id="fst"></div>
   <button type="button" class="nv l" id="fsl" aria-label="Previous">‹</button>
   <button type="button" class="nv r" id="fsr" aria-label="Next">›</button>
 </div>
@@ -1361,13 +1367,24 @@ function closeItem(){window._landed=false;$('#sheet').classList.remove('on');doc
 $('#shBk').addEventListener('click',closeItem);
 
 /* ---------- full-size viewer ---------- */
-let fsA=[];
-function openFS(a,k){fsA=a;$('#fsc').innerHTML=a.map(p=>'<img'+ia(p,1600)+' alt="">').join('');$('#fs').classList.add('on');const c=$('#fsc');c.scrollLeft=k*c.clientWidth;$('#fsn').textContent=(k+1)+' / '+a.length;$('#fsl').style.visibility=$('#fsr').style.visibility=a.length>1?'':'hidden'}
+let fsA=[],fsUser=false,fsTarget=0;
+function fsSet(i){const n=$('#fsn');if(n)n.textContent=(i+1)+' / '+fsA.length;document.querySelectorAll('#fst img').forEach((t,j)=>t.classList.toggle('on',j===i));const t=document.querySelector('#fst img.on');if(t&&t.scrollIntoView&&!fsUser)try{t.scrollIntoView({block:'nearest'})}catch(e){}}
+function fsCur(){const c=$('#fsc'),im=[...c.querySelectorAll('img')];const y=c.scrollTop+c.clientHeight*0.35;let k=0;im.forEach((m,j)=>{if(m.offsetTop<=y)k=j});return k}
+function fsTo(i,smooth){const c=$('#fsc'),m=c.querySelectorAll('img')[i];if(m)c.scrollTo({top:m.offsetTop,behavior:smooth?'smooth':'auto'})}
+function openFS(a,k){fsA=a;fsUser=false;fsTarget=k||0;const c=$('#fsc');
+  c.innerHTML=a.map(p=>'<img'+ia(p,1600)+' alt="">').join('');
+  $('#fst').innerHTML=a.length>1?a.map((p,j)=>'<img'+ia(p,200)+' data-j="'+j+'" alt="">').join(''):'';
+  $('#fs').classList.add('on');c.scrollTop=0;
+  /* images load at different times and change the page height, so keep the chosen photo in place until the person scrolls */
+  const fix=()=>{if(!fsUser)fsTo(fsTarget,false)};
+  c.querySelectorAll('img').forEach(m=>{m.addEventListener('load',fix);m.addEventListener('error',fix)});
+  fix();fsSet(fsTarget)}
 const closeFS=()=>$('#fs').classList.remove('on');
 $('#fsx').onclick=closeFS;
-$('#fsc').addEventListener('scroll',()=>{const c=$('#fsc');$('#fsn').textContent=(Math.round(c.scrollLeft/Math.max(1,c.clientWidth))+1)+' / '+fsA.length});
-const fsGo=d=>{const c=$('#fsc');c.scrollTo({left:(Math.round(c.scrollLeft/c.clientWidth)+d)*c.clientWidth,behavior:'smooth'})};
-$('#fsl').onclick=()=>fsGo(-1);$('#fsr').onclick=()=>fsGo(1);
+['wheel','touchstart','mousedown','keydown'].forEach(ev=>$('#fsc').addEventListener(ev,()=>{fsUser=true},{passive:true}));
+$('#fsc').addEventListener('scroll',()=>fsSet(fsCur()));
+$('#fst').addEventListener('click',e=>{const t=e.target.closest('img');if(!t)return;fsUser=true;fsTo(+t.dataset.j,true)});
+const fsGo=d=>{fsUser=true;fsTo(Math.max(0,Math.min(fsA.length-1,fsCur()+d)),true)};
 document.addEventListener('keydown',e=>{
   if($('#fs').classList.contains('on')){if(e.key==='Escape')closeFS();else if(e.key==='ArrowLeft')fsGo(-1);else if(e.key==='ArrowRight')fsGo(1);return}
   if($('#sheet').classList.contains('on')&&e.key==='Escape')closeItem()});

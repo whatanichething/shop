@@ -951,7 +951,7 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/s/AKfycbxhtuSjhRbPex5T0aFvtk0OPl4Yn0gpcp26RXrB92oVTMMlizSw2jE_Nn_YjKSu3unm/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbwAJ3yyU1vKHa3Q8n9ZdknFd7kyRrNfAx52b7rk3AMohw66nIxNuQaRg_JwXgol3cI/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'',
   tagline:'',
   currency:'₱',
@@ -1570,7 +1570,7 @@ function msgCopy(no){const k=/^BID-/.test(no)?'bid':/^OFR-/.test(no)?'offer':'or
   try{navigator.clipboard.writeText(tx).then(()=>toast('Message copied. Paste it in Messenger.',4000),()=>toast('Please tell us your code '+no,4000))}catch(e){toast('Please tell us your code '+no,4000)}}
 /* share an item link */
 var noPage={};
-function pageUrl(id){return new URL('i/'+String(id).replace(/[^\w-]/g,'_')+'.html',location.href.split('#')[0]).href}
+function pageUrl(id){return new URL('i/'+String(id).replace(/[^\w-]/g,'_')+'.html?v=2',location.href.split('#')[0]).href}
 function checkPage(id){if(!/^https?:/.test(location.protocol))return;fetch(pageUrl(id),{method:'HEAD',cache:'no-store'}).then(r=>{noPage[id]=r.status===404}).catch(()=>{})}
 function shareItem(){if(!cur)return;const u=/^https?:/.test(location.protocol)&&!noPage[cur.id]?pageUrl(cur.id):location.href.split('#')[0]+'#item-'+encodeURIComponent(cur.id),nm=[cur.brand,cur.title].filter(Boolean).join(' ');
   if(navigator.share)navigator.share({title:nm,text:nm+' ('+cur.id+')',url:u}).catch(()=>{});else{try{navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u,6000))}catch(e){toast(u,6000)}}}

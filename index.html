@@ -756,6 +756,13 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 .sr-c em{display:block;font-style:normal;color:var(--mu);font-size:12.5px;margin-top:2px}
 .sr-c span{display:block;font-weight:700;font-size:13.5px;margin-top:3px}
 .sr-none{color:var(--mu);padding:20px 2px}
+
+/* photo arrows on a card while the cursor is on it (computers) */
+.pw{position:relative}
+.pnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:0;padding:0 0 3px;background:rgba(255,255,255,.94);color:#111;font:400 24px/1 var(--bd);display:none;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.25);cursor:pointer}
+.pnav.l{left:8px}.pnav.r{right:8px}
+.pnav:hover{background:#fff}.pnav:active{transform:translateY(-50%) scale(.94)}
+@media(hover:hover) and (pointer:fine){.card:hover .pnav,.card:focus-within .pnav{display:flex}}
 </style>
 </head>
 <body>
@@ -951,7 +958,7 @@ body.srchOn .searchbar{display:block!important;position:fixed!important;inset:0!
 <script>
 /* Backup text. Only used when shop-data.js has no value for these. */
 var CONFIG={
-  live:'https://script.google.com/macros/library/d/1N9pgoaWbHaN_56I4iQzuJPPHcH0LMXxAMvloMM28d46WlkCK0zOLj8KH/1',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
+  live:'https://script.google.com/macros/s/AKfycbxhtuSjhRbPex5T0aFvtk0OPl4Yn0gpcp26RXrB92oVTMMlizSw2jE_Nn_YjKSu3unm/exec',            // optional: your Apps Script link (the shop-data.js from the app already carries it)
   store:'',
   tagline:'',
   currency:'₱',
@@ -1283,6 +1290,7 @@ $('#moreSoldBtn').onclick=()=>{SOLDN+=40;drawGrid()};$('#moreItemsBtn').onclick=
 document.addEventListener('click',e=>{const b=e.target.closest('[data-litemore]');if(b){LITE_OPEN[b.dataset.litemore]=1;openItem(b.dataset.litemore,false)}const ao=e.target.closest('[data-also]');if(ao)openItem(ao.dataset.also)});
 $('#clear').onclick=()=>{Object.assign(F,{sale:false,q:'',cat:'',size:'',brand:'',min:'',max:'',stock:'',saved:false,auc:false,gift:false,ended:false});$('#q').value='';$('#size').value='';$('#brand').value='';$('#pMin').value='';$('#pMax').value='';sync()};
 $('#grid').addEventListener('click',e=>{
+  const pn=e.target.closest('.pnav');if(pn){pnStep(pn);return}
   const ad=e.target.closest('.addq');if(ad){if(ad.dataset.o){openItem(ad.dataset.o);return}if(inCart(ad.dataset.a))setHash('cart');else addCart(ad.dataset.a);return}
   const h=e.target.closest('.heart');if(h){toggleSaved(h.dataset.h);return}
   const c=e.target.closest('.open');if(c)openItem(c.dataset.id,true)});
@@ -1578,11 +1586,15 @@ document.getElementById('shPn').addEventListener('click',e=>{if(e.target.closest
 /* computers only: the cursor on a card fades to the item's second photo, and back when it leaves */
 (function(){const s=document.createElement('style');s.textContent='.card .ph{position:relative}.card .ph img.h2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease;pointer-events:none}.card .ph img.h2.on{opacity:1}';document.head.appendChild(s)})();
 const HV=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
-function hvPh(e,on){if(!HV||LITE)return;const c=e.target.closest('.card');if(!c||c.classList.contains('sold'))return;if(e.relatedTarget&&c.contains(e.relatedTarget))return;
-  const ph=c.querySelector('.ph');if(!ph)return;let im=ph.querySelector('img.h2');
-  if(on){if(!im){const o=c.querySelector('.open'),it=o&&items.filter(x=>String(x.id)===o.dataset.id)[0],p=it&&it.photos&&it.photos[1],f=ph.querySelector('img');if(!p||!f)return;
-      f.insertAdjacentHTML('afterend','<img class="h2"'+ia(p,380)+' alt="">');im=ph.querySelector('img.h2');im.onload=()=>{if(c.matches(':hover'))im.classList.add('on')}}else im.classList.add('on')}
-  else if(im)im.classList.remove('on')}
+function hvPh(e,on){if(!HV||LITE||!on)return;const c=e.target.closest('.card');if(!c||c.querySelector('.pnav'))return;
+  const o=c.querySelector('.open'),it=o&&items.filter(x=>String(x.id)===o.dataset.id)[0],pw=c.querySelector('.pw');
+  if(!it||!it.photos||it.photos.length<2||!pw)return;
+  pw.insertAdjacentHTML('beforeend','<button type="button" class="pnav l" data-pn="-1" aria-label="Previous photo">\u2039</button><button type="button" class="pnav r" data-pn="1" aria-label="Next photo">\u203a</button>')}
+function pnStep(b){const c=b.closest('.card'),o=c&&c.querySelector('.open'),it=o&&items.filter(x=>String(x.id)===o.dataset.id)[0];
+  if(!it||!it.photos||it.photos.length<2)return;const n=it.photos.length,k=((+c.dataset.pi||0)+(+b.dataset.pn)+n)%n;c.dataset.pi=k;
+  const im=c.querySelector('.ph>img:not(.h2)'),p=String(it.photos[k]);if(!im)return;delete im.dataset.t;
+  if(p.indexOf('gd:')===0){const id=p.slice(3);im.setAttribute('data-gd',id);im.src='https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w380'}else im.src=p;
+  const np=c.querySelector('.np');if(np&&np.lastChild)np.lastChild.nodeValue=(k+1)+'/'+n}
 $('#grid').addEventListener('mouseover',e=>hvPh(e,true));$('#grid').addEventListener('mouseout',e=>hvPh(e,false));
 let offURL=null;
 async function offImg(i,amt,nm,pf,ac,no){try{

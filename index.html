@@ -698,7 +698,7 @@ nav.wrap.tabs{display:none}
 
 /* ---- horizontal photos, compact panel, no details in grid ---- */
 .ci .mt{display:none}
-.det:not(.open)>.order:not(.ordc){display:none}
+@media(max-width:899px){.det:not(.open)>.order:not(.ordc){display:none}}
 @media(max-width:899px){
   .gal{position:relative!important}
   .cs{display:flex!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory!important;aspect-ratio:auto!important;height:calc(100svh - 300px);min-height:380px;max-height:none!important}
